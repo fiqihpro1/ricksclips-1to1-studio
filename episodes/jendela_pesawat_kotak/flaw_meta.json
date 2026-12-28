@@ -1,0 +1,13 @@
+{
+  "shots": [
+    { "a": 0,   "label": "s01_tarmac_hook" },
+    { "a": 36,  "label": "s02_macro_poster" },
+    { "a": 118, "label": "s03_cabin_selfie" },
+    { "a": 271, "label": "s04_high_altitude" },
+    { "a": 359, "label": "s05_window_pov" },
+    { "a": 445, "label": "s06_fuselage_cutaway" },
+    { "a": 610, "label": "s07_chaos_payoff" }
+  ],
+  "xfade": [],
+  "planned": []
+}

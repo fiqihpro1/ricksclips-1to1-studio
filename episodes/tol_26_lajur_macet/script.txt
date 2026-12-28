@@ -1,0 +1,95 @@
+Narrator: Setiap kali jalan tol macet, hampir semua orang langsung teriak satu resep ajaib: tambah saja lajurnya!
+Narrator: Masalahnya, di Amerika Serikat ada jalan tol raksasa selebar dua puluh enam lajur, dan anehnya tetap membeku total setiap jam pulang kerja.
+Budi: Lebar banget ini mah kayak lapangan bola! Tapi kok mobil gue masih jalan lebih pelan dari kura-kura?!
+Narrator: Sebaliknya, di tengah kota Seoul, Korea Selatan, pemerintah malah nekat meruntuhkan jalan tol layang enam lajur yang dilewati seratus enam puluh delapan ribu mobil setiap hari.
+Narrator: Semua pengamat meramalkan pusat kota akan lumpuh parah. Faktanya? Lalu lintas tidak kiamat, malah beradaptasi jauh lebih sehat.
+Narrator: Kok bisa menambah jalan justru bikin tambah macet, sedangkan menutup jalan malah bikin arus lebih lancar?
+Narrator: Ternyata masalah utamanya bukan kurang aspal, melainkan tiga jebakan matematika dan fisika yang menipu intuisi kita.
+Narrator: Kita mulai dari sebuah paradoks terkenal di Jerman tahun 1969.
+
+Narrator: Bayangkan kamu punya empat ribu mobil yang setiap pagi harus berangkat dari kota Awal menuju kota Tujuan.
+Narrator: Supaya gampang, cuma ada dua rute utama yang mirip bentuk belah ketupat.
+Narrator: Rute atas melewati jembatan sempit yang macetnya tergantung jumlah mobil, dengan waktu tempuh jumlah mobil dibagi seratus menit, lalu lanjut ke jalan tol lurus yang selalu memakan empat puluh lima menit.
+Narrator: Rute bawah kebalikannya: tol lurus empat puluh lima menit dulu, baru masuk jembatan sempit yang waktunya jumlah mobil dibagi seratus menit.
+Narrator: Sebelum ada jalan pintas, arus terbagi rata dua ribu mobil di atas dan dua ribu di bawah.
+Narrator: Jembatan sempitnya cuma makan dua puluh menit, ditambah tol lurus empat puluh lima menit. Jadi seluruh pengemudi sampai dengan tenang dalam enam puluh lima menit.
+Narrator: Lalu seorang pejabat kota ingin terlihat hebat. Dia membangun jalan pintas emas super cepat di tengah yang menghubungkan titik A langsung ke titik B, dengan waktu tempuh nol menit.
+Budi: Wah, ada jalan pintas nol menit! Yang lain biar macet, gue duluan lewat tengah ah!
+Narrator: Masalahnya, bukan cuma Budi yang merasa paling pintar di dunia. Semua empat ribu pengemudi berpikir persis sama!
+Narrator: Kalau kamu pakai hitungan teori permainan atau keseimbangan Nash, memilih jembatan A lalu belok lewat jalan pintas ke jembatan B selalu terlihat lebih cepat dibandingkan memilih jalur lama.
+Narrator: Hasilnya? Keempat ribu mobil menyerbu rute yang sama, melintasi dua jembatan sempit sekaligus!
+Narrator: Sekarang masing-masing jembatan menampung empat ribu mobil, artinya memakan waktu empat puluh menit di jembatan pertama, nol menit di jalan pintas, lalu empat puluh menit lagi di jembatan kedua.
+Narrator: Total waktu tempuh seluruh kota melompat dari enam puluh lima menit menjadi delapan puluh menit!
+Narrator: Nambah jalan gratis tanpa biaya malah merugikan setiap manusia sebanyak lima belas menit setiap pagi.
+Narrator: Inilah yang disebut Paradoks Braess, ditemukan matematikawan Jerman bernama Dietrich Braess pada tahun 1968.
+Narrator: Bukan cuma hitung-hitungan di papan tulis. Setahun kemudian, pada 1969, kota Stuttgart di Jerman membuka ruas jalan baru di pusat kota demi mengurai kemacetan.
+Narrator: Anehnya, lalu lintas justru berubah jadi neraka. Baru setelah pemerintah menyerah dan menutup kembali jalan baru itu, arus kendaraan kembali lancar!
+Narrator: Hal serupa pernah terjadi di New York saat peringatan Hari Bumi tahun 1990. Jalan sibuk Empat Puluh Dua ditutup total untuk festival.
+Narrator: Koran-koran meramalkan hari kiamat lalu lintas. Eh, begitu jalan ditutup, mobil-mobil menyebar rapi ke jalur lain dan kemacetan kawasan itu justru menurun drastis.
+Narrator: Mirip banget seperti jalan tikus di gang komplek saat jam pulang kantor di Jakarta: satu motor nemu celah, lima ratus motor ikut masuk, akhirnya dua arah mengunci rapat sambil klakson-klaksonan!
+Narrator: Jadi, kadang mengunci satu jalan pintas justru menyelamatkan seluruh jaringan.
+Narrator: Tapi bagaimana jika jalannya cuma satu lajur lurus, tanpa jalan pintas, tanpa lampu merah, dan tanpa kecelakaan sama sekali? Seharusnya lancar selamanya, kan?
+Narrator: Ternyata salah besar. Jawabannya dibuktikan eksperimen gila di Jepang berikut ini.
+
+Narrator: Pernah nggak kamu terjebak macet parah di jalan tol selama dua puluh menit, maju dikit berhenti lagi, lalu tiba-tiba di depan semuanya kosong melompong?
+Narrator: Tidak ada mobil mogok, tidak ada proyek galian, tidak ada pak ogah, bahkan tidak ada kucing lewat! Rasanya kayak kena prank hantu jalan raya.
+PakSlamet: Woi, yang di depan berhenti ngapain sih?! Kok di depan saya nggak ada apa-apa?!
+Narrator: Nah, tahun 2008, sekelompok fisikawan Jepang pimpinan Yuki Sugiyama menerbitkan bukti eksperimen terkenal di jurnal New Journal of Physics untuk membongkar hantu ini.
+Narrator: Caranya sederhana tapi jenius. Mereka membuat lintasan lingkaran satu lajur berkeliling dua ratus tiga puluh meter, persis seperti lintasan lari raksasa tanpa persimpangan dan tanpa lampu merah.
+Narrator: Di atas lintasan itu, mereka menempatkan tepat dua puluh dua mobil dengan jarak yang seragam.
+Narrator: Semua sopir diberi instruksi super jelas: melaju stabil di kecepatan tiga puluh kilometer per jam dan jaga jarak aman dengan mobil di depan.
+Narrator: Pada detik-detik awal, semuanya tampak sempurna seperti video iklan mobil. Arus mengalir mulus melingkari trek.
+Narrator: Tapi manusia bukan robot presisi. Baru berjalan sebentar, seorang sopir telat sadar kalau jaraknya sedikit merapat, lalu menyentuh pedal rem sepersekian detik saja.
+Narrator: Di sinilah malapetaka fisika dimulai! Mobil di belakang punya jeda reaksi manusia sekitar satu detik, jadi dia tidak ikut mengerem pelan, melainkan mengerem sedikit lebih dalam untuk berjaga-jaga.
+Narrator: Mobil ketiga mengerem lebih keras lagi. Mobil keempat panik dan menginjak rem makin dalam. Efek amplifikasi ini menjalar cepat ke belakang seperti domino raksasa!
+Narrator: Dalam hitungan menit, di lintasan lingkaran sempurna yang tidak punya satu pun hambatan luar, lahirlah kemacetan total berhenti-dan-jalan!
+Narrator: Bagian paling bikin melongo bukan cuma munculnya macet itu, melainkan arah geraknya.
+Narrator: Saat seluruh mobil berusaha terus maju searah lintasan, gumpalan kemacetan merah itu justru bergerak mundur berlawanan arah arus dengan kecepatan sekitar dua puluh kilometer per jam!
+Narrator: Artinya, waktu kamu baru keluar dari titik macet di tol dalam kota, kamu sebenarnya sedang meninggalkan gumpalan rem yang dibuat oleh mobil beberapa menit lalu—bahkan sopir penyebab pertamanya mungkin sudah sampai rumah dan lagi menyeruput teh hangat!
+Narrator: Bayangkan kalau efek gelombang kejut dua puluh dua mobil saja bisa sekuat itu, apa jadinya kalau kita memperlebar jalan tol menjadi dua puluh enam lajur penuh mobil yang saling berpindah jalur?
+Narrator: Di situlah cerita paling mahal di Houston dan paling nekat di Seoul terjadi.
+
+Narrator: Selamat datang di Katy Freeway, bagian dari jalur Interstate 10 di kota Houston, Amerika Serikat.
+Narrator: Antara tahun 2003 hingga 2008, otoritas transportasi Texas menggelontorkan biaya sekitar dua koma delapan miliar dolar Amerika—atau kurang lebih empat puluh lima triliun rupiah—untuk memperlebar ruas sepanjang sembilan belas kilometer ini.
+Narrator: Di titik terlebarnya, Katy Freeway menggila sampai dua puluh enam lajur jika digabung antara jalur utama, jalur khusus berbayar, dan jalan akses sampingnya!
+Narrator: Secara logika awam, aspal selebar itu seharusnya memusnahkan kemacetan selamanya. Awalnya memang terasa lega sebentar.
+Narrator: Tapi begitu data pemantauan dianalisis beberapa tahun kemudian, termasuk oleh laporan City Observatory berbasis data Houston TranStar, angkanya justru bikin pejabat transportasi tepok jidat.
+Narrator: Waktu tempuh perjalanan pagi hari malah naik tiga puluh persen lebih lama dibandingkan sebelum pelebaran!
+Narrator: Dan jam pulang kerja sore hari? Melonjak makin parah hingga lima puluh lima persen lebih lama!
+Budi: Empat puluh lima triliun rupiah cuma buat bikin tempat parkir terlebar di dunia ya, Bang?
+Narrator: Kenapa bencana ini bisa terjadi? Ada dua mesin utama yang bekerja diam-diam.
+Narrator: Pertama adalah hukum besi ekonomi transportasi bernama Induced Demand, atau permintaan yang terpicu.
+Narrator: Pada tahun 2011, dua ekonom Gilles Duranton dan Matthew Turner membuktikan Hukum Fundamental Kemacetan Jalan di Amerika dengan angka elastisitas mendekati satu koma nol.
+Narrator: Artinya, setiap kali kota menambah kapasitas lajur jalan sebesar sepuluh persen, volume kendaraan di jalan itu akan ikut membengkak sekitar sepuluh persen juga!
+Narrator: Begitu tol terasa lancar sesaat, orang yang tadinya naik bus pindah bawa mobil. Warga yang tadinya kerja dekat kantor berani pindah ke perumahan pinggir kota yang murah. Orang yang tadinya berangkat pagi sekali jadi berangkat bersamaan.
+Narrator: Kapasitas baru pun habis ditelan kendaraan baru, dan macet kembali tepat seperti semula—hanya saja sekarang jumlah mobil yang terjebak jauh lebih banyak!
+Narrator: Kedua adalah efek pindah lajur lintas jalur. Bayangkan seorang pengemudi berada di lajur paling kiri, lalu sadar gerbang keluarnya ada di ujung kanan melewati belasan lajur penuh mobil.
+Narrator: Satu kali memotong jalur saja memicu lima mobil di belakang menginjak rem, melahirkan puluhan gelombang hantu Sugiyama sekaligus! Belum lagi semua arus tetap mencekik di titik gerbang keluar yang sempit.
+Narrator: Sekarang mari terbang ke arah sebaliknya: Seoul, Korea Selatan, tahun 2003.
+Narrator: Di jantung kota Seoul, berdiri jalan tol layang enam lajur Cheonggyecheon sepanjang lima koma delapan kilometer yang membungkus sungai bersejarah di bawahnya.
+Narrator: Setiap hari, sekitar seratus dua puluh ribu hingga seratus enam puluh delapan ribu kendaraan melintasi koridor padat itu.
+Narrator: Wali kota Seoul saat itu mengambil keputusan paling gila: meruntuhkan total jalan tol layang tersebut dan membongkar beton penutup sungainya!
+Narrator: Para pengkritik yakin seratus persen kota Seoul akan lumpuh menjadi lautan klakson abadi.
+Narrator: Proyek pembongkaran dan restorasi berjalan dari Juli 2003 sampai Oktober 2005. Tapi kiamat macet itu tidak pernah datang!
+Narrator: Fenomena kebalikan Induced Demand bekerja nyata, dikenal sebagai Traffic Evaporation atau penguapan lalu lintas.
+Narrator: Sebagian mobil tidak berpindah ke jalan sebelah lalu bikin macet baru, melainkan menghilang dari jalan raya karena pemerintah langsung menyiapkan jalur bus cepat BRT serta memperkuat jaringan kereta bawah tanah!
+Narrator: Jutaan komuter sadar bahwa naik bus cepat di jalur khusus dan kereta yang tepat waktu jauh lebih cepat daripada duduk terjebak di setir.
+Narrator: Hasilnya? Di lokasi yang dulu dipenuhi asap knalpot dan beton kelabu, kini mengalir sungai biru bersih sepanjang lima koma delapan empat kilometer, suhu kawasan kota turun, dan masyarakat justru bergerak lebih efisien.
+
+Narrator: Kalau begitu, apakah kita tidak boleh membangun jalan sama sekali? Tentu tidak. Jalan penghubung antar daerah dan jalur logistik tetap mutlak dibutuhkan.
+Narrator: Namun dari Stuttgart, eksperimen lingkaran Jepang, Houston, hingga Seoul, ilmu rekayasa lalu lintas memberi kita tiga kunci nyata yang jauh lebih ampuh daripada sekadar mengecor aspal baru.
+Narrator: Pertama, memutus reaksi berantai gelombang rem. Menjaga jarak aman antar mobil dan memakai kecepatan rata-rata yang stabil justru memungkinkan jauh lebih banyak mobil melintas per jam daripada gas pol lalu rem mendadak.
+Narrator: Satu mobil penyeimbang atau sistem kendali kecepatan otomatis yang melaju kalem bisa menyerap gelombang macet hantu sebelum sempat meledak ke belakang.
+Narrator: Kedua, berhati-hati dengan jalan pintas dan pelebaran yang tidak menyentuh leher botol hilir.
+Narrator: Memperlebar pipa di tengah tetapi membiarkan ujung keluarnya tetap sekecil sedotan hanya membuat lebih banyak mobil antre di titik yang sama, bahkan memicu efek Braess yang memperburuk waktu tempuh seluruh kota.
+Narrator: Ketiga, memberi manusia pilihan yang lebih cepat daripada membawa mobil pribadi!
+Narrator: Lihat saja pelajaran Seoul saat meruntuhkan tol Cheonggyecheon. Kalau tol ditutup tanpa alternatif, orang pasti marah dan lumpuh.
+Narrator: Tetapi ketika jalur bus khusus bebas hambatan, kereta cepat tepat waktu, dan trotoar nyaman langsung hadir di saat bersamaan, jutaan orang dengan senang hati memarkir mobilnya di rumah.
+Narrator: Karena yang sebenarnya dibutuhkan komuter di Jakarta, Surabaya, Bandung, ataupun Houston bukanlah lebih banyak lajur beton—melainkan cara tercepat dan paling manusiawi untuk berpindah dari rumah ke tempat kerja!
+
+Narrator: Jadi sekarang semua teka-tekinya terjawab dengan jernih.
+Narrator: Masalah macet di jalan tol dua puluh enam lajur bukan karena kota kekurangan aspal, melainkan karena reaksi berantai rem manusia, paradoks jalan pintas yang memusatkan arus, dan permintaan baru yang selalu menelan lajur tambahan.
+Narrator: Kadang cara paling cerdas membuat jalanan lancar bukanlah membangun lebih lebar, melainkan mengatur ulang sistem pergerakannya secara menyeluruh.
+Budi: Berarti solusinya bukan tambah lajur ya... tapi tambah kereta sama jangan mepetin bemper depan!
+Narrator: Nah, sekarang giliran pendapatmu: di kota tempat tinggalmu sendiri, pelebaran jalan memang masih perlu, atau justru cuma memindah titik macet ke persimpangan berikutnya? Tulis di komentar di bawah!
+Narrator: Dan kalau kamu suka bedah paradoks teknik kota seperti ini, lanjut tonton kisah tiga proyek miliaran yang justru berubah jadi bencana di layar berikutnya.

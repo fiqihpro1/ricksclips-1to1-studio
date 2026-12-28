@@ -1,0 +1,431 @@
+{
+  "version": "1.0",
+  "categories": [
+    "biome",
+    "buildings",
+    "vehicles",
+    "animals",
+    "outfits",
+    "flora",
+    "furniture",
+    "props",
+    "weapons"
+  ],
+  "presets": {
+    "prehistoric_jungle": {
+      "era": "prehistoric",
+      "location_type": "rainforest",
+      "title": "Hutan Hujan Purba & Ekspedisi Rimba",
+      "description": "Rimba tropis lembab berkabut dengan pepohonan palem, pakis, kayu lapuk, daun gugur, serta fauna eksotis.",
+      "atmosphere": {
+        "mood": "golden_hour",
+        "hdri": "kloppenheim_06_puresky",
+        "bgColor": "#1c3329",
+        "fogColor": "#6a9e7e",
+        "fogDensity": 0.0028,
+        "keyLight": { "dir": [0.58, 0.76, 0.35], "color": "#ffdf9e", "intensity": 3.0 },
+        "rimLight": { "dir": [-0.55, 0.55, -0.62], "color": "#88ffd1", "intensity": 0.85 },
+        "weather": { "type": "leaves", "intensity": 0.85, "windSpeed": 1.35, "lightning": false }
+      },
+      "assetPacks": ["park", "rigged", "hdris_day"],
+      "extraModels": ["pachira_aquatica_01", "fern_02", "shrub_01", "fox", "parrot", "flamingo", "lantern_khronos"],
+      "assets": {
+        "biome": [{ "archetype": "rainforest", "texture": "aerial_grass_rock", "searchTerms": ["jungle ground", "moss rock"] }],
+        "buildings": [{ "archetype": "ancient_timber_house", "searchTerms": ["wooden jungle hut", "bamboo outpost"] }],
+        "vehicles": [{ "archetype": "horse_carriage", "searchTerms": ["wooden cart", "expedition wagon"] }],
+        "animals": [
+          { "archetype": "parrot", "catalogKey": "parrot", "searchTerms": ["tropical parrot"] },
+          { "archetype": "fox", "catalogKey": "fox", "searchTerms": ["jungle fox"] },
+          { "archetype": "flamingo", "catalogKey": "flamingo", "searchTerms": ["tropical bird"] }
+        ],
+        "outfits": ["casual_modern", "traditional_merchant"],
+        "flora": [
+          { "archetype": "palm_tree", "count": 16, "searchTerms": ["palm tree"] },
+          { "archetype": "leafy_tree", "count": 14, "searchTerms": ["rainforest tree"] },
+          { "archetype": "bushes", "catalogKey": "fern_02", "count": 48, "searchTerms": ["jungle fern"] },
+          { "archetype": "grass", "count": 560, "searchTerms": ["tall tropical grass"] },
+          { "archetype": "flowers", "count": 80, "searchTerms": ["wild jungle flower"] }
+        ],
+        "furniture": [
+          { "archetype": "crates", "searchTerms": ["wooden expedition crate"] },
+          { "archetype": "antique_table", "searchTerms": ["camp wooden table"] }
+        ],
+        "props": [
+          { "archetype": "torch", "searchTerms": ["wooden fire torch"] },
+          { "archetype": "lantern", "catalogKey": "lantern_khronos", "searchTerms": ["brass lantern"] }
+        ],
+        "weapons": [
+          { "archetype": "bow", "searchTerms": ["hunting wooden bow"] },
+          { "archetype": "spear", "searchTerms": ["wooden spear"] }
+        ]
+      }
+    },
+    "medieval_castle": {
+      "era": "medieval",
+      "location_type": "castle_fortress",
+      "title": "Benteng Kerajaan & Medan Ksatria Abad Pertengahan",
+      "description": "Kastil batu berbenteng di bukit berumput dengan kepulan asap perang, percikan api, kuda, kereta bangsawan, dan ksatria berbaju zirah.",
+      "atmosphere": {
+        "mood": "industrial_dusk",
+        "hdri": "kloppenheim_06_puresky",
+        "bgColor": "#2d2a3d",
+        "fogColor": "#725b6e",
+        "fogDensity": 0.0024,
+        "keyLight": { "dir": [-0.62, 0.56, 0.54], "color": "#ffbb7a", "intensity": 2.9 },
+        "rimLight": { "dir": [0.58, 0.62, -0.52], "color": "#9dc2ff", "intensity": 0.92 },
+        "weather": { "type": "battle_smoke", "intensity": 0.9, "windSpeed": 1.1, "lightning": false }
+      },
+      "assetPacks": ["park", "rigged", "hdris_day"],
+      "extraModels": ["horse", "Chandelier_01", "book_encyclopedia_set_01", "lantern_khronos"],
+      "assets": {
+        "biome": [{ "archetype": "castle_fortress", "texture": "aerial_grass_rock", "searchTerms": ["medieval cobblestone", "grass hill"] }],
+        "buildings": [
+          { "archetype": "stone_castle", "searchTerms": ["medieval stone castle"] },
+          { "archetype": "fortress_wall", "searchTerms": ["stone castle wall"] }
+        ],
+        "vehicles": [{ "archetype": "horse_carriage", "searchTerms": ["medieval wooden carriage"] }],
+        "animals": [
+          { "archetype": "horse", "catalogKey": "horse", "searchTerms": ["medieval knight horse"] },
+          { "archetype": "bird", "catalogKey": "stork", "searchTerms": ["flying hawk crow"] }
+        ],
+        "outfits": ["knight_armor", "royal_monarch"],
+        "flora": [
+          { "archetype": "leafy_tree", "count": 14, "searchTerms": ["oak tree"] },
+          { "archetype": "bushes", "count": 32, "searchTerms": ["shrub"] },
+          { "archetype": "grass", "count": 500, "searchTerms": ["meadow grass"] },
+          { "archetype": "rocks", "count": 28, "searchTerms": ["stone boulder"] }
+        ],
+        "furniture": [
+          { "archetype": "royal_throne", "searchTerms": ["medieval king throne"] },
+          { "archetype": "antique_table", "searchTerms": ["oak banquet table"] }
+        ],
+        "props": [
+          { "archetype": "torch", "searchTerms": ["medieval wall torch"] },
+          { "archetype": "treasure_chest", "searchTerms": ["wooden iron chest"] }
+        ],
+        "weapons": [
+          { "archetype": "sword", "searchTerms": ["medieval knight sword"] },
+          { "archetype": "shield", "searchTerms": ["heraldic heater shield"] },
+          { "archetype": "spear", "searchTerms": ["knight halberd spear"] },
+          { "archetype": "axe", "searchTerms": ["battle axe"] }
+        ]
+      }
+    },
+    "pirate_stormy_sea": {
+      "era": "pirate",
+      "location_type": "stormy_sea",
+      "title": "Lautan Badai Bajak Laut & Kapal Layar",
+      "description": "Gelombang samudra berombak tinggi dengan kilat badai, hujan deras, kapal layar kayu terombang-ambing, peti harta, dan meriam.",
+      "atmosphere": {
+        "mood": "night_street",
+        "hdri": "rogland_moonlit_night",
+        "bgColor": "#0c1b2e",
+        "fogColor": "#162d47",
+        "fogDensity": 0.0022,
+        "keyLight": { "dir": [-0.5, 0.72, 0.48], "color": "#a8d2ff", "intensity": 2.35 },
+        "rimLight": { "dir": [0.62, 0.48, -0.6], "color": "#ffd088", "intensity": 1.05 },
+        "weather": { "type": "rain", "intensity": 1.0, "windSpeed": 2.4, "lightning": true }
+      },
+      "assetPacks": ["core", "rigged", "hdris_night"],
+      "extraModels": ["Barrel_01", "lantern_khronos", "parrot"],
+      "assets": {
+        "biome": [{ "archetype": "stormy_sea", "texture": "weathered_brown_planks", "searchTerms": ["storm ocean water"] }],
+        "buildings": [{ "archetype": "sailing_ship_deck", "searchTerms": ["wooden pirate ship deck"] }],
+        "vehicles": [{ "archetype": "pirate_ship", "searchTerms": ["pirate galleon ship"] }],
+        "animals": [
+          { "archetype": "shark", "searchTerms": ["great white shark"] },
+          { "archetype": "bird", "catalogKey": "parrot", "searchTerms": ["seagull parrot"] }
+        ],
+        "outfits": ["pirate_captain", "traditional_merchant"],
+        "flora": [
+          { "archetype": "rocks", "count": 18, "searchTerms": ["wet sea cliff rock"] }
+        ],
+        "furniture": [
+          { "archetype": "crates", "catalogKey": "Barrel_01", "searchTerms": ["wooden rum barrel"] },
+          { "archetype": "antique_table", "searchTerms": ["captain chart table"] }
+        ],
+        "props": [
+          { "archetype": "lantern", "catalogKey": "lantern_khronos", "searchTerms": ["ship brass lantern"] },
+          { "archetype": "treasure_chest", "searchTerms": ["pirate gold chest"] }
+        ],
+        "weapons": [
+          { "archetype": "sword", "searchTerms": ["pirate cutlass sword"] },
+          { "archetype": "pistol", "searchTerms": ["flintlock pistol"] },
+          { "archetype": "cannon", "searchTerms": ["naval ship cannon"] }
+        ]
+      }
+    },
+    "traditional_market": {
+      "era": "traditional",
+      "location_type": "village_market",
+      "title": "Pasar Rakyat Nusantara & Ruko Klasik",
+      "description": "Lapangan batu pasar tradisional yang ramai dengan tenda belang, lentera gantung, kabel listrik, pedati, hewan ternak, dan jeriken minyak.",
+      "atmosphere": {
+        "mood": "day_street",
+        "hdri": "spruit_sunrise",
+        "bgColor": "#96c7ec",
+        "fogColor": "#d7e6f4",
+        "fogDensity": 0.0022,
+        "keyLight": { "dir": [0.6, 0.78, 0.38], "color": "#fff0cc", "intensity": 3.05 },
+        "rimLight": { "dir": [-0.6, 0.52, -0.58], "color": "#ffd18c", "intensity": 0.78 },
+        "weather": { "type": "dust", "intensity": 0.45, "windSpeed": 0.85, "lightning": false }
+      },
+      "assetPacks": ["core", "cafe", "hdris_day"],
+      "extraModels": ["Barrel_01", "lantern_khronos", "cardboard_box_01", "painted_wooden_bench"],
+      "assets": {
+        "biome": [{ "archetype": "village_market", "texture": "PavingStones153", "searchTerms": ["cobblestone square"] }],
+        "buildings": [
+          { "archetype": "traditional_market", "searchTerms": ["traditional market stall"] },
+          { "archetype": "ancient_timber_house", "searchTerms": ["wooden village shophouse"] }
+        ],
+        "vehicles": [
+          { "archetype": "horse_carriage", "searchTerms": ["wooden market cart"] },
+          { "archetype": "motorcycle", "catalogKey": "carbon_bike", "searchTerms": ["village motorbike"] }
+        ],
+        "animals": [
+          { "archetype": "dog", "searchTerms": ["street dog"] },
+          { "archetype": "livestock", "searchTerms": ["village goat cow"] }
+        ],
+        "outfits": ["traditional_merchant", "casual_modern"],
+        "flora": [
+          { "archetype": "leafy_tree", "count": 10, "searchTerms": ["banyan mango tree"] },
+          { "archetype": "flowers", "count": 50, "searchTerms": ["potted flowers"] },
+          { "archetype": "grass", "count": 260, "searchTerms": ["roadside grass"] }
+        ],
+        "furniture": [
+          { "archetype": "antique_table", "searchTerms": ["wooden market counter"] },
+          { "archetype": "crates", "searchTerms": ["bamboo crate barrel"] }
+        ],
+        "props": [
+          { "archetype": "oil_bottle", "searchTerms": ["cooking oil bottle jerrycan"] },
+          { "archetype": "jerrycan", "searchTerms": ["metal fuel jerrycan"] },
+          { "archetype": "hammer", "searchTerms": ["wooden carpenter hammer"] },
+          { "archetype": "lantern", "catalogKey": "lantern_khronos", "searchTerms": ["market hanging lantern"] }
+        ],
+        "weapons": [
+          { "archetype": "axe", "searchTerms": ["woodcutter axe"] }
+        ]
+      }
+    },
+    "desert_caravan": {
+      "era": "ancient_desert",
+      "location_type": "desert",
+      "title": "Gurun Pasir Emas, Benteng Tanah & Konvoi Militer",
+      "description": "Bukit pasir simplex yang berangin, bangunan bata gurun, kaktus, tank gurun, helikopter patroli, serta aksi tembakan senapan.",
+      "atmosphere": {
+        "mood": "rooftop_sunset",
+        "hdri": "kloppenheim_06_puresky",
+        "bgColor": "#e0a56b",
+        "fogColor": "#e8bf8e",
+        "fogDensity": 0.0024,
+        "keyLight": { "dir": [-0.7, 0.45, 0.55], "color": "#ffc682", "intensity": 3.15 },
+        "rimLight": { "dir": [0.68, 0.5, -0.54], "color": "#94d4ff", "intensity": 0.88 },
+        "weather": { "type": "dust", "intensity": 0.95, "windSpeed": 1.9, "lightning": false }
+      },
+      "assetPacks": ["core", "rigged", "hdris_day"],
+      "extraModels": ["exploding_barrel", "cardboard_box_01", "soldier"],
+      "assets": {
+        "biome": [{ "archetype": "desert", "texture": "PavingStones153", "searchTerms": ["sand dunes"] }],
+        "buildings": [{ "archetype": "desert_adobe", "searchTerms": ["mud brick adobe fort"] }],
+        "vehicles": [
+          { "archetype": "tank", "searchTerms": ["desert battle tank"] },
+          { "archetype": "helicopter", "searchTerms": ["patrol helicopter"] }
+        ],
+        "animals": [
+          { "archetype": "horse", "catalogKey": "horse", "searchTerms": ["desert horse"] },
+          { "archetype": "bird", "catalogKey": "stork", "searchTerms": ["desert vulture hawk"] }
+        ],
+        "outfits": ["military_soldier", "traditional_merchant"],
+        "flora": [
+          { "archetype": "cactus", "count": 28, "searchTerms": ["desert saguaro cactus"] },
+          { "archetype": "rocks", "count": 40, "searchTerms": ["sandstone rock"] }
+        ],
+        "furniture": [
+          { "archetype": "crates", "searchTerms": ["military ammo crate"] },
+          { "archetype": "antique_table", "searchTerms": ["field camp table"] }
+        ],
+        "props": [
+          { "archetype": "jerrycan", "searchTerms": ["olive fuel jerrycan"] },
+          { "archetype": "wrench", "searchTerms": ["steel mechanic wrench"] }
+        ],
+        "weapons": [
+          { "archetype": "rifle", "searchTerms": ["tactical assault rifle"] },
+          { "archetype": "pistol", "searchTerms": ["combat pistol"] }
+        ]
+      }
+    },
+    "snow_mountain": {
+      "era": "alpine",
+      "location_type": "snow_mountain",
+      "title": "Puncak Bersalju & Kabin Kayu Alpen",
+      "description": "Pegunungan salju bertabur pinus beku, hujan salju lembut, kabin kayu beratap tebal, pesawat terbang lintas puncak, dan tim penyelamat.",
+      "atmosphere": {
+        "mood": "rooftop_day",
+        "hdri": "kloppenheim_06_puresky",
+        "bgColor": "#badbf5",
+        "fogColor": "#dceefa",
+        "fogDensity": 0.0021,
+        "keyLight": { "dir": [0.55, 0.72, 0.42], "color": "#fff8eb", "intensity": 3.05 },
+        "rimLight": { "dir": [-0.62, 0.48, -0.6], "color": "#80cbff", "intensity": 0.9 },
+        "weather": { "type": "snow", "intensity": 1.0, "windSpeed": 1.1, "lightning": false }
+      },
+      "assetPacks": ["core", "vehicles", "hdris_day"],
+      "extraModels": ["aerobatic_plane", "lantern_khronos", "wooden_bookshelf_worn"],
+      "assets": {
+        "biome": [{ "archetype": "snow_mountain", "texture": "concrete_wall_008", "searchTerms": ["alpine snow ridge"] }],
+        "buildings": [{ "archetype": "alpine_cabin", "searchTerms": ["snowy log cabin"] }],
+        "vehicles": [
+          { "archetype": "airplane", "catalogKey": "aerobatic_plane", "searchTerms": ["bush rescue plane"] },
+          { "archetype": "helicopter", "searchTerms": ["mountain rescue chopper"] }
+        ],
+        "animals": [
+          { "archetype": "dog", "searchTerms": ["husky rescue dog"] },
+          { "archetype": "fox", "catalogKey": "fox", "searchTerms": ["arctic fox"] }
+        ],
+        "outfits": ["doctor_medic", "casual_modern"],
+        "flora": [
+          { "archetype": "snow_pine", "count": 26, "searchTerms": ["snow pine tree"] },
+          { "archetype": "rocks", "count": 32, "searchTerms": ["frosted boulder"] }
+        ],
+        "furniture": [
+          { "archetype": "bed", "searchTerms": ["wooden cabin bed"] },
+          { "archetype": "bookshelf", "catalogKey": "wooden_bookshelf_worn", "searchTerms": ["timber bookshelf"] }
+        ],
+        "props": [
+          { "archetype": "lantern", "catalogKey": "lantern_khronos", "searchTerms": ["storm lantern"] },
+          { "archetype": "mug", "catalogKey": "coffee_mug", "searchTerms": ["hot cocoa mug"] }
+        ],
+        "weapons": [
+          { "archetype": "axe", "searchTerms": ["ice mountain axe"] }
+        ]
+      }
+    },
+    "tropical_beach": {
+      "era": "coastal",
+      "location_type": "beach",
+      "title": "Pantai Tropis Berombak & Dermaga Nelayan",
+      "description": "Pantai pasir hangat menghadap laut toska berombak tenang, deretan pohon kelapa melambai, perahu kayu, ikan berenang, dan kafe pantai.",
+      "atmosphere": {
+        "mood": "day_street",
+        "hdri": "kloppenheim_06_puresky",
+        "bgColor": "#79c4f2",
+        "fogColor": "#c4e7fa",
+        "fogDensity": 0.0018,
+        "keyLight": { "dir": [0.62, 0.78, 0.4], "color": "#fff4d9", "intensity": 3.15 },
+        "rimLight": { "dir": [-0.5, 0.6, -0.62], "color": "#87f5ff", "intensity": 0.8 },
+        "weather": { "type": "none", "intensity": 0.0, "windSpeed": 0.9, "lightning": false }
+      },
+      "assetPacks": ["core", "cafe", "hdris_day"],
+      "extraModels": ["outdoor_table_chair_set_01", "Barrel_01", "parrot", "flamingo"],
+      "assets": {
+        "biome": [{ "archetype": "beach", "texture": "PavingStones153", "searchTerms": ["tropical sandy beach"] }],
+        "buildings": [{ "archetype": "traditional_market", "searchTerms": ["beachside timber shack"] }],
+        "vehicles": [{ "archetype": "pirate_ship", "searchTerms": ["wooden fishing boat"] }],
+        "animals": [
+          { "archetype": "fish_school", "searchTerms": ["tropical fish"] },
+          { "archetype": "flamingo", "catalogKey": "flamingo", "searchTerms": ["coastal bird"] }
+        ],
+        "outfits": ["casual_modern", "traditional_merchant"],
+        "flora": [
+          { "archetype": "palm_tree", "count": 20, "searchTerms": ["coconut palm tree"] },
+          { "archetype": "bushes", "count": 28, "searchTerms": ["coastal bush"] },
+          { "archetype": "grass", "count": 320, "searchTerms": ["beach grass"] }
+        ],
+        "furniture": [
+          { "archetype": "cafe_chair", "catalogKey": "outdoor_table_chair_set_01", "searchTerms": ["beach lounge chair"] }
+        ],
+        "props": [
+          { "archetype": "mug", "catalogKey": "coffee_mug", "searchTerms": ["cold drink cup"] },
+          { "archetype": "phone", "searchTerms": ["smartphone"] }
+        ],
+        "weapons": [
+          { "archetype": "spear", "searchTerms": ["fishing harpoon"] }
+        ]
+      }
+    },
+    "modern_metro_cafe": {
+      "era": "modern",
+      "location_type": "metro_city",
+      "title": "Jalanan Kota Metropolitan & Kafe Neon Malam",
+      "description": "Trotoar kota modern beraspal 2K PBR dengan ruko kafe bercahaya neon, kabel udara, mobil sport Ferrari, motor, sofa, laptop, dan aparat patroli.",
+      "atmosphere": {
+        "mood": "station_night",
+        "hdri": "shanghai_bund",
+        "bgColor": "#0f1b33",
+        "fogColor": "#1d2c4f",
+        "fogDensity": 0.0026,
+        "keyLight": { "dir": [-0.46, 0.7, 0.54], "color": "#9ce6ff", "intensity": 2.2 },
+        "rimLight": { "dir": [0.55, 0.52, -0.64], "color": "#ff9966", "intensity": 0.98 },
+        "weather": { "type": "none", "intensity": 0.0, "windSpeed": 0.6, "lightning": false }
+      },
+      "assetPacks": ["core", "downtown", "cafe", "vehicles", "hdris_night"],
+      "extraModels": ["ferrari", "carbon_bike", "Sofa_01", "CoffeeTable_01", "classic_laptop", "coffee_mug"],
+      "assets": {
+        "biome": [{ "archetype": "metro_city", "texture": "asphalt_02", "searchTerms": ["urban asphalt street"] }],
+        "buildings": [{ "archetype": "modern_cafe", "searchTerms": ["modern neon cafe building"] }],
+        "vehicles": [
+          { "archetype": "modern_car", "catalogKey": "ferrari", "searchTerms": ["sports car"] },
+          { "archetype": "motorcycle", "catalogKey": "carbon_bike", "searchTerms": ["street motorcycle"] }
+        ],
+        "animals": [{ "archetype": "cat", "searchTerms": ["urban stray cat"] }],
+        "outfits": ["police_tactical", "casual_modern"],
+        "flora": [
+          { "archetype": "leafy_tree", "count": 8, "searchTerms": ["city avenue tree"] },
+          { "archetype": "bushes", "count": 24, "searchTerms": ["planter shrub"] }
+        ],
+        "furniture": [
+          { "archetype": "modern_sofa", "catalogKey": "Sofa_01", "searchTerms": ["modern cafe sofa"] },
+          { "archetype": "cafe_chair", "catalogKey": "GreenChair_01", "searchTerms": ["cafe chair"] },
+          { "archetype": "wardrobe", "searchTerms": ["display cabinet"] }
+        ],
+        "props": [
+          { "archetype": "mug", "catalogKey": "coffee_mug", "searchTerms": ["ceramic coffee mug"] },
+          { "archetype": "laptop", "catalogKey": "classic_laptop", "searchTerms": ["modern laptop"] },
+          { "archetype": "phone", "searchTerms": ["smartphone"] },
+          { "archetype": "wrench", "searchTerms": ["repair wrench"] }
+        ],
+        "weapons": [
+          { "archetype": "pistol", "searchTerms": ["police service pistol"] }
+        ]
+      }
+    },
+    "scifi_space_station": {
+      "era": "scifi",
+      "location_type": "outer_space",
+      "title": "Stasiun Orbit & Laboratorium Riset Masa Depan",
+      "description": "Dek logam futuristik di orbit luar angkasa dengan laboratorium berpendar cyan, pesawat ulang-alik melayang, astronot, dan senjata plasma laser.",
+      "atmosphere": {
+        "mood": "space_orbit",
+        "hdri": "dikhololo_night",
+        "bgColor": "#030714",
+        "fogColor": "#0a1733",
+        "fogDensity": 0.0005,
+        "keyLight": { "dir": [0.65, 0.58, 0.48], "color": "#eef7ff", "intensity": 3.2 },
+        "rimLight": { "dir": [-0.6, 0.48, -0.62], "color": "#38bdf8", "intensity": 1.15 },
+        "weather": { "type": "sparks", "intensity": 0.75, "windSpeed": 0.8, "lightning": false }
+      },
+      "assetPacks": ["scifi", "space", "rigged", "hdris_scifi"],
+      "extraModels": ["robot_expressive", "nasa_astronaut", "primary_ion_drive", "classic_laptop"],
+      "assets": {
+        "biome": [{ "archetype": "outer_space", "texture": "Metal064", "searchTerms": ["orbital sci-fi deck"] }],
+        "buildings": [{ "archetype": "scifi_lab", "searchTerms": ["futuristic sci-fi lab"] }],
+        "vehicles": [{ "archetype": "spaceship", "catalogKey": "primary_ion_drive", "searchTerms": ["sci-fi starfighter"] }],
+        "animals": [{ "archetype": "bird", "catalogKey": "robot_expressive", "searchTerms": ["companion drone"] }],
+        "outfits": ["astronaut_eva", "cyberpunk_runner"],
+        "flora": [{ "archetype": "rocks", "count": 16, "searchTerms": ["space asteroid rock"] }],
+        "furniture": [
+          { "archetype": "scifi_console", "searchTerms": ["hologram control console"] },
+          { "archetype": "bed", "searchTerms": ["stasis pod bed"] }
+        ],
+        "props": [
+          { "archetype": "laptop", "catalogKey": "classic_laptop", "searchTerms": ["cyber terminal"] },
+          { "archetype": "wrench", "searchTerms": ["plasma hydro-spanner"] }
+        ],
+        "weapons": [
+          { "archetype": "laser_sword", "searchTerms": ["energy laser sword"] },
+          { "archetype": "plasma_rifle", "searchTerms": ["sci-fi plasma rifle"] }
+        ]
+      }
+    }
+  }
+}

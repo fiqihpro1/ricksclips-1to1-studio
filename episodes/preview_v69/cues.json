@@ -1,0 +1,22 @@
+[
+  { "f": 0,   "sfx": "artisticdude_swishes__swish_1", "db": -8 },
+  { "f": 24,  "sfx": "kenney_impact__footstep_wood_000", "db": -14 },
+  { "f": 36,  "sfx": "kenney_interface__switch_004", "db": -8 },
+  { "f": 52,  "sfx": "kenney_interface__click_001", "db": -11 },
+  { "f": 79,  "sfx": "artisticdude_swishes__swish_10", "db": -9 },
+  { "f": 103, "sfx": "bf_cartoon_bounce__bounceyofrankie", "db": -9 },
+  { "f": 126, "sfx": "kenney_interface__drop_001", "db": -12 },
+  { "f": 160, "sfx": "artisticdude_swishes__swish_11", "db": -9 },
+  { "f": 184, "sfx": "kenney_impact__footstep_wood_001", "db": -13 },
+  { "f": 201, "sfx": "kenney_interface__switch_002", "db": -10 },
+  { "f": 223, "sfx": "kenney_interface__drop_002", "db": -9 },
+  { "f": 256, "sfx": "universal_combat_scifi__thunder_crack", "db": -6 },
+  { "f": 287, "sfx": "kenney_interface__switch_001", "db": -8 },
+  { "f": 307, "sfx": "universal_combat_scifi__sword_clash", "db": -11 },
+  { "f": 339, "sfx": "rubberduck_water_40__splash_01", "db": -11 },
+  { "f": 350, "sfx": "artisticdude_swishes__swish_12", "db": -9 },
+  { "f": 378, "sfx": "kenney_impact__footstep_wood_002", "db": -13 },
+  { "f": 400, "sfx": "kenney_interface__click_002", "db": -11 },
+  { "f": 424, "sfx": "kenney_impact__impactmetal_heavy_000", "db": -6 },
+  { "f": 438, "sfx": "kenney_impact__impactbell_heavy_000", "db": -9 }
+]

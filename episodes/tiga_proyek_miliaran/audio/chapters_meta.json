@@ -1,0 +1,80 @@
+{
+  "total_words": 1779,
+  "final_dur_s": 520.19,
+  "final_frames": 15616,
+  "wps": 3.42,
+  "chapters": [
+    {
+      "id": "ch0_hook",
+      "title": "Gedung 4 Triliun Lelehin Mobil",
+      "raw_start_s": 0.0,
+      "raw_dur_s": 38.311,
+      "word_count": 97,
+      "start_s": 0.0,
+      "end_s": 30.84,
+      "start_f": 0,
+      "end_f": 925,
+      "mmss": "00:00"
+    },
+    {
+      "id": "ch1_walkie_talkie",
+      "title": "Efek Kaca Pembesar London",
+      "raw_start_s": 38.531,
+      "raw_dur_s": 158.254,
+      "word_count": 436,
+      "start_s": 30.96,
+      "end_s": 161.62,
+      "start_f": 929,
+      "end_f": 4849,
+      "mmss": "00:30"
+    },
+    {
+      "id": "ch2_tacoma_narrows",
+      "title": "Jembatan 1940 Kalah Angin",
+      "raw_start_s": 197.005,
+      "raw_dur_s": 157.121,
+      "word_count": 468,
+      "start_s": 161.84,
+      "end_s": 293.98,
+      "start_f": 4855,
+      "end_f": 8819,
+      "mmss": "02:41"
+    },
+    {
+      "id": "ch3_jalan_musik",
+      "title": "Jalan Musik Bikin Warga Stres",
+      "raw_start_s": 354.346,
+      "raw_dur_s": 137.063,
+      "word_count": 401,
+      "start_s": 294.24,
+      "end_s": 409.24,
+      "start_f": 8827,
+      "end_f": 12277,
+      "mmss": "04:54"
+    },
+    {
+      "id": "ch4_millennium_bridge",
+      "title": "Jembatan London Tutup Tiga Hari",
+      "raw_start_s": 491.629,
+      "raw_dur_s": 95.771,
+      "word_count": 261,
+      "start_s": 409.4,
+      "end_s": 489.9,
+      "start_f": 12282,
+      "end_f": 14697,
+      "mmss": "06:49"
+    },
+    {
+      "id": "ch5_outro",
+      "title": "Pola Sama Tiga Blunder",
+      "raw_start_s": 587.62,
+      "raw_dur_s": 40.38,
+      "word_count": 116,
+      "start_s": 490.06,
+      "end_s": 519.92,
+      "start_f": 14702,
+      "end_f": 15598,
+      "mmss": "08:10"
+    }
+  ]
+}

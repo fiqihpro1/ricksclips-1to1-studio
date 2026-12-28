@@ -1,0 +1,13 @@
+{
+  "shots": [
+    { "a": 0,   "label": "s01_plaza_passing" },
+    { "a": 36,  "label": "s02_macro_poster" },
+    { "a": 122, "label": "s03_ots_mocker" },
+    { "a": 278, "label": "s04_sprint_glass_crash" },
+    { "a": 416, "label": "s05_airlock_cutaway" },
+    { "a": 553, "label": "s06a_rotor_pov" },
+    { "a": 632, "label": "s06b_splat_recovery_loop" }
+  ],
+  "xfade": [],
+  "planned": [[398, 415], [504, 514]]
+}

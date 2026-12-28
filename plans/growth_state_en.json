@@ -1,0 +1,1462 @@
+{
+  "studio_version": "9.9",
+  "generated_at": "2026-12-27T14:40:48",
+  "lang": "en",
+  "channel_id": "UC5l1ji6d5uryb_IzhrICYWA",
+  "channel_name": "KotakLogika",
+  "subs": 602,
+  "niche_pillars": {
+    "railway_civil_eng": "Counter-Intuitive Railway, Transit & Civil Engineering (SegmentZero 3M-5.1M + RicksClips 36M)",
+    "wwii_coldwar_espionage": "WWII / Cold War Clever Engineering, Tank Traps & Espionage (SegmentZero 2.5M-4.8M)",
+    "ai_survival_future": "Rogue AI & Extreme Survival Day-by-Day Scenarios (SegmentZero 3.5M Short + 425K Long!)",
+    "hidden_science_survival": "Hidden Chemistry, Physics & Historical Survival Oddities (SegmentZero 6.4M + RicksClips 18M)",
+    "brain_instinct": "Behavioral Psychology, Brain Traps & Weird Experiments (RicksClips 12M-17M)",
+    "everyday_paradox": "Everyday Hidden Safety Design & Geometry Paradoxes (RicksClips 16M-36M)",
+    "loophole_social": "Social/Legal Loopholes & Absurd Cultural Quirks (RicksClips 12M-19M)",
+    "history_mechanism": "Ancient Inventions, Maritime & Historical Mysteries (RicksClips 12M-37M)"
+  },
+  "monetization_ypp": {
+    "tier1_subs_target": 500,
+    "tier2_subs_target": 1000,
+    "subs_remaining_tier2": 398,
+    "short_views_total": 14517,
+    "long_views_total": 5,
+    "est_long_watch_hours": 0.2,
+    "tier2_watch_hours_target": 4000,
+    "tier2_shorts_90d_target": 10000000
+  },
+  "diagnosis": {
+    "counts": {
+      "total": 16,
+      "shorts": 13,
+      "longs": 3
+    },
+    "medians": {
+      "short_views": 1323,
+      "long_views": 2
+    },
+    "totals": {
+      "short_views": 14517,
+      "long_views": 5,
+      "all_views": 14522,
+      "likes": 160,
+      "comments": 0,
+      "est_long_watch_hours": 0.2
+    },
+    "avg_short_like_rate_pct": 1.1,
+    "title_over_limit_count": 10,
+    "shorts_hashtag_in_title_count": 10,
+    "zero_comment_count": 16,
+    "videos": [
+      {
+        "id": "qgHSWoQG2VU",
+        "url": "https://www.youtube.com/watch?v=qgHSWoQG2VU",
+        "format": "long",
+        "title": "Kenapa 26 Lajur Tol Masih Macet?",
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "duration": 573.0,
+        "upload_date": "20261223",
+        "tags": [
+          "kenapa jalan tol macet",
+          "paradoks braess",
+          "braess paradox indonesia",
+          "phantom traffic jam",
+          "eksperimen sugiyama 22 mobil",
+          "induced demand jalan raya",
+          "cheonggyecheon seoul",
+          "katy freeway 26 lajur",
+          "fisika lalu lintas",
+          "tata kota indonesia",
+          "animasi 3d sains",
+          "edukasi teknik sipil",
+          "kotak logika",
+          "fakta unik jalan tol"
+        ],
+        "desc_len": 1075,
+        "has_related_link": true,
+        "age_days": 4,
+        "views_per_day": 0.0,
+        "delta_views": 0,
+        "like_rate_pct": 0.0,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.0,
+        "tier": "ISOLATED_LONG_DEAD_ZONE",
+        "issues": [
+          "ZERO_COMMENTS",
+          "ISOLATED_LONG_NO_SHORTS_FUNNEL"
+        ]
+      },
+      {
+        "id": "bewXadnet6A",
+        "url": "https://www.youtube.com/watch?v=bewXadnet6A",
+        "format": "long",
+        "title": "3 Proyek Miliaran Jadi Bencana!",
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "duration": 520.0,
+        "upload_date": "20261220",
+        "tags": [
+          "blunder teknik",
+          "gedung walkie talkie london",
+          "20 fenchurch street",
+          "gedung melelehkan mobil",
+          "tacoma narrows bridge",
+          "aeroelastic flutter",
+          "jalan musik belanda n357",
+          "millennium bridge london",
+          "kesalahan arsitektur",
+          "fisika sehari hari",
+          "edukasi sains 3d",
+          "animasi 3d indonesia",
+          "kotak logika",
+          "rekayasa sipil"
+        ],
+        "desc_len": 982,
+        "has_related_link": false,
+        "age_days": 7,
+        "views_per_day": 0.3,
+        "delta_views": 0,
+        "like_rate_pct": 0.0,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.0,
+        "tier": "ISOLATED_LONG_DEAD_ZONE",
+        "issues": [
+          "ZERO_COMMENTS",
+          "ISOLATED_LONG_NO_SHORTS_FUNNEL"
+        ]
+      },
+      {
+        "id": "WvSZLl9Qz90",
+        "url": "https://www.youtube.com/watch?v=WvSZLl9Qz90",
+        "format": "long",
+        "title": "Kenapa Meja Kafe Goyang? Bukti Fisika CERN 2005",
+        "views": 3,
+        "likes": 1,
+        "comments": 0,
+        "duration": 195.0,
+        "upload_date": "20261212",
+        "tags": [
+          "teorema meja goyang",
+          "cara mengatasi meja goyang",
+          "kenapa meja goyang berhenti diputar",
+          "teorema nilai antara",
+          "andre martin cern 2005",
+          "batas 35.26 derajat",
+          "kursi 3 kaki tidak goyang",
+          "kotak logika",
+          "animasi 3d indonesia",
+          "sains sehari hari",
+          "matematika unik",
+          "fakta fisika",
+          "diorama 3d blender",
+          "edukasi sains viral",
+          "bengkel logika"
+        ],
+        "desc_len": 742,
+        "has_related_link": false,
+        "age_days": 15,
+        "views_per_day": 0.2,
+        "delta_views": 0,
+        "like_rate_pct": 33.33,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.5,
+        "tier": "ISOLATED_LONG_DEAD_ZONE",
+        "issues": [
+          "ZERO_COMMENTS",
+          "TECHNICAL_JARGON_IN_TITLE (use simple 10-year-old plain words!)",
+          "ISOLATED_LONG_NO_SHORTS_FUNNEL"
+        ]
+      },
+      {
+        "id": "8Mqb8X0YWqE",
+        "url": "https://www.youtube.com/watch?v=8Mqb8X0YWqE",
+        "format": "short",
+        "title": "Kenapa Pegangan Eskalator Lebih Cepat? #Shorts",
+        "views": 1605,
+        "likes": 22,
+        "comments": 0,
+        "duration": 62.0,
+        "upload_date": "20261225",
+        "tags": [
+          "kenapa pegangan eskalator lebih cepat",
+          "rahasia eskalator mall",
+          "standar EN 115 eskalator",
+          "ASME A17.1 eskalator",
+          "fakta unik sains",
+          "edukasi teknik",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 796,
+        "has_related_link": false,
+        "age_days": 2,
+        "views_per_day": 802.5,
+        "delta_views": 0,
+        "like_rate_pct": 1.37,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.21,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "TITLE_TRUNCATED (46c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (1.37% < 4.0% viral target)",
+          "SLOW_BLOATED_SHORT (62s > 38-54s high-rewatch AVD sweet spot; cut dead seconds!)"
+        ]
+      },
+      {
+        "id": "nNebVg5XF2Y",
+        "url": "https://www.youtube.com/watch?v=nNebVg5XF2Y",
+        "format": "short",
+        "title": "Kesalahan 1 Derajat Tenggelamkan Kapal! #Shorts",
+        "views": 1150,
+        "likes": 11,
+        "comments": 0,
+        "duration": 62.0,
+        "upload_date": "20261224",
+        "tags": [
+          "kesalahan 1 derajat kapal",
+          "bencana scilly 1707",
+          "aturan 1 in 60 navigasi",
+          "kronometer john harrison",
+          "kapal tenggelam fakta sejarah",
+          "fakta unik sains",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 717,
+        "has_related_link": false,
+        "age_days": 3,
+        "views_per_day": 383.3,
+        "delta_views": 0,
+        "like_rate_pct": 0.96,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.87,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "TITLE_TRUNCATED (47c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (0.96% < 4.0% viral target)",
+          "SLOW_BLOATED_SHORT (62s > 38-54s high-rewatch AVD sweet spot; cut dead seconds!)"
+        ]
+      },
+      {
+        "id": "WdHrW0UMg2g",
+        "url": "https://www.youtube.com/watch?v=WdHrW0UMg2g",
+        "format": "short",
+        "title": "1 Salah Ketik, Roket 5 Triliun Meledak! #Shorts",
+        "views": 1415,
+        "likes": 13,
+        "comments": 0,
+        "duration": 57.0,
+        "upload_date": "20261223",
+        "tags": [
+          "ariane 5 meledak",
+          "roket 5 triliun meledak",
+          "salah ketik roket",
+          "integer overflow ariane 5",
+          "bug termahal sejarah",
+          "fakta unik sains",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 668,
+        "has_related_link": false,
+        "age_days": 4,
+        "views_per_day": 353.8,
+        "delta_views": 0,
+        "like_rate_pct": 0.92,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.07,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "TITLE_TRUNCATED (47c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (0.92% < 4.0% viral target)"
+        ]
+      },
+      {
+        "id": "0Tcxr8dRFbQ",
+        "url": "https://www.youtube.com/watch?v=0Tcxr8dRFbQ",
+        "format": "short",
+        "title": "Kenapa Warna Paspor Dunia Cuma Ada 4 Warna Ini? #Shorts",
+        "views": 2240,
+        "likes": 24,
+        "comments": 0,
+        "duration": 60.0,
+        "upload_date": "20261222",
+        "tags": [
+          "kenapa warna paspor cuma 4",
+          "warna paspor dunia",
+          "icao doc 9303",
+          "paspor indonesia merah putih",
+          "fakta unik paspor",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 794,
+        "has_related_link": false,
+        "age_days": 5,
+        "views_per_day": 448.0,
+        "delta_views": 0,
+        "like_rate_pct": 1.07,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.69,
+        "tier": "GROWING_WINNER",
+        "issues": [
+          "TITLE_TRUNCATED (55c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (1.07% < 4.0% viral target)",
+          "SLOW_BLOATED_SHORT (60s > 38-54s high-rewatch AVD sweet spot; cut dead seconds!)"
+        ]
+      },
+      {
+        "id": "pLGJ07tnUxg",
+        "url": "https://www.youtube.com/watch?v=pLGJ07tnUxg",
+        "format": "short",
+        "title": "Kenapa Lift Jepang Nggak Punya Lantai 4? Trik Arsiteknya! #Shorts",
+        "views": 1323,
+        "likes": 14,
+        "comments": 0,
+        "duration": 62.0,
+        "upload_date": "20261221",
+        "tags": [
+          "lift jepang tanpa lantai 4",
+          "lantai 4 jepang",
+          "tetraphobia jepang",
+          "fakta unik jepang",
+          "arsitektur jepang",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 790,
+        "has_related_link": false,
+        "age_days": 6,
+        "views_per_day": 220.5,
+        "delta_views": 0,
+        "like_rate_pct": 1.06,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.0,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "TITLE_TRUNCATED (65c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (1.06% < 4.0% viral target)",
+          "SLOW_BLOATED_SHORT (62s > 38-54s high-rewatch AVD sweet spot; cut dead seconds!)"
+        ]
+      },
+      {
+        "id": "voVT7CcdKgE",
+        "url": "https://www.youtube.com/watch?v=voVT7CcdKgE",
+        "format": "short",
+        "title": "Gedung 4 Triliun Lelehkan Mobil! #Shorts",
+        "views": 1361,
+        "likes": 14,
+        "comments": 0,
+        "duration": 56.0,
+        "upload_date": "20261220",
+        "tags": [
+          "gedung walkie talkie london",
+          "gedung melelehkan mobil",
+          "20 fenchurch street",
+          "cermin cekung parabola",
+          "blunder teknik",
+          "fisika sehari hari",
+          "sains 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 610,
+        "has_related_link": false,
+        "age_days": 7,
+        "views_per_day": 194.4,
+        "delta_views": 0,
+        "like_rate_pct": 1.03,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.03,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (1.03% < 4.0% viral target)"
+        ]
+      },
+      {
+        "id": "-nNHJTziEl0",
+        "url": "https://www.youtube.com/watch?v=-nNHJTziEl0",
+        "format": "short",
+        "title": "Jembatan 90 Miliar Roboh Kena Angin Sepoi! Salah Arsitek atau Alam? #Shorts",
+        "views": 1490,
+        "likes": 10,
+        "comments": 0,
+        "duration": 36.0,
+        "upload_date": "20261219",
+        "tags": [
+          "sains",
+          "fisika",
+          "jembatan roboh",
+          "flutter aeroelastis",
+          "tacoma narrows",
+          "fakta unik",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 561,
+        "has_related_link": false,
+        "age_days": 8,
+        "views_per_day": 186.2,
+        "delta_views": 0,
+        "like_rate_pct": 0.67,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.13,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "TITLE_TRUNCATED (75c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (0.67% < 4.0% viral target)"
+        ]
+      },
+      {
+        "id": "K1xCDJzy-es",
+        "url": "https://www.youtube.com/watch?v=K1xCDJzy-es",
+        "format": "short",
+        "title": "Cara Tuang Galon Cepat Tanpa Gluk-Gluk! (Trik Fisika 2 Detik)",
+        "views": 1392,
+        "likes": 12,
+        "comments": 0,
+        "duration": 38.0,
+        "upload_date": "20261218",
+        "tags": [
+          "sains",
+          "fisika",
+          "trik tuang galon",
+          "vortex air",
+          "galon air",
+          "fakta unik",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 299,
+        "has_related_link": false,
+        "age_days": 9,
+        "views_per_day": 154.7,
+        "delta_views": 0,
+        "like_rate_pct": 0.86,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.05,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "TITLE_TRUNCATED (61c > 40c)",
+          "ZERO_COMMENTS",
+          "PASSIVE_TUTORIAL_TITLE",
+          "LOW_LIKE_RATE (0.86% < 4.0% viral target)"
+        ]
+      },
+      {
+        "id": "Zf0BlizQDfo",
+        "url": "https://www.youtube.com/watch?v=Zf0BlizQDfo",
+        "format": "short",
+        "title": "Kenapa AC Mobil Bau Apek Pas Baru Nyala? Ternyata Ini Pelakunya! #Shorts",
+        "views": 1240,
+        "likes": 11,
+        "comments": 0,
+        "duration": 45.0,
+        "upload_date": "20261217",
+        "tags": [
+          "faktaunik",
+          "tipsmobil",
+          "acmobil",
+          "otomotif",
+          "animasi3d",
+          "shorts",
+          "kotaklogika"
+        ],
+        "desc_len": 436,
+        "has_related_link": false,
+        "age_days": 10,
+        "views_per_day": 124.0,
+        "delta_views": 0,
+        "like_rate_pct": 0.89,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.94,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "TITLE_TRUNCATED (72c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (0.89% < 4.0% viral target)"
+        ]
+      },
+      {
+        "id": "Hgr3qOd3EQo",
+        "url": "https://www.youtube.com/watch?v=Hgr3qOd3EQo",
+        "format": "short",
+        "title": "Belanda Bongkar Jalan Musik 1,3 Miliar!",
+        "views": 1288,
+        "likes": 27,
+        "comments": 0,
+        "duration": 60.0,
+        "upload_date": "20261216",
+        "tags": [
+          "jalan bernyanyi belanda",
+          "singing road friesland",
+          "jalan n357 jelsum",
+          "fakta unik belanda",
+          "jalan musik dibongkar",
+          "kotak logika",
+          "fakta unik dunia",
+          "sains sehari hari",
+          "fisika suara",
+          "animasi 3d indonesia",
+          "diorama 3d blender",
+          "edukasi viral",
+          "blunder proyek dunia",
+          "jalan tol bernyanyi",
+          "youtube shorts edukasi"
+        ],
+        "desc_len": 524,
+        "has_related_link": false,
+        "age_days": 11,
+        "views_per_day": 117.1,
+        "delta_views": 0,
+        "like_rate_pct": 2.1,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.97,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (2.10% < 4.0% viral target)",
+          "SLOW_BLOATED_SHORT (60s > 38-54s high-rewatch AVD sweet spot; cut dead seconds!)"
+        ]
+      },
+      {
+        "id": "VVDQ3zy_FiI",
+        "url": "https://www.youtube.com/watch?v=VVDQ3zy_FiI",
+        "format": "short",
+        "title": "Prancis Salah Ukur 1.300 Stasiun Kereta!",
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "duration": 40.0,
+        "upload_date": "20261215",
+        "tags": [
+          "kereta prancis kelebaran",
+          "blunder sncf 2014",
+          "1300 peron prancis",
+          "kereta nyangkut di stasiun",
+          "kesalahan ukur teknik",
+          "sncf rff prancis",
+          "kotak logika",
+          "fakta unik dunia",
+          "sains sehari hari",
+          "sejarah teknik",
+          "animasi 3d indonesia",
+          "diorama 3d blender",
+          "fakta kereta api",
+          "edukasi viral",
+          "rekayasa sipil unik"
+        ],
+        "desc_len": 422,
+        "has_related_link": false,
+        "age_days": 12,
+        "views_per_day": 0.1,
+        "delta_views": 0,
+        "like_rate_pct": 0.0,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.0,
+        "tier": "DEAD_FEED",
+        "issues": [
+          "ZERO_COMMENTS"
+        ]
+      },
+      {
+        "id": "yhPNhnULzE0",
+        "url": "https://www.youtube.com/watch?v=yhPNhnULzE0",
+        "format": "short",
+        "title": "Cara Hentikan Angin Mobil Bikin Kuping Sakit 20 Hz #shorts",
+        "views": 7,
+        "likes": 1,
+        "comments": 0,
+        "duration": 42.0,
+        "upload_date": "20261214",
+        "tags": [
+          "resonansi helmholtz",
+          "kaca mobil bunyi helikopter",
+          "wind buffeting mobil",
+          "suara wub wub mobil",
+          "kenapa kuping sakit buka kaca mobil",
+          "trik kaca mobil tol",
+          "kotak logika",
+          "fakta fisika unik",
+          "sains sehari hari",
+          "animasi 3d indonesia",
+          "diorama 3d",
+          "tips mudik mobil",
+          "youtube shorts edukasi",
+          "fisika mobil",
+          "fakta unik"
+        ],
+        "desc_len": 382,
+        "has_related_link": false,
+        "age_days": 13,
+        "views_per_day": 0.5,
+        "delta_views": 0,
+        "like_rate_pct": 14.29,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.01,
+        "tier": "DEAD_FEED",
+        "issues": [
+          "TITLE_TRUNCATED (58c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "PASSIVE_TUTORIAL_TITLE",
+          "TECHNICAL_JARGON_IN_TITLE (use simple 10-year-old plain words!)"
+        ]
+      },
+      {
+        "id": "eYDtEKphjGU",
+        "url": "https://www.youtube.com/watch?v=eYDtEKphjGU",
+        "format": "short",
+        "title": "Cara Hentikan Meja Goyang Tanpa Alat Dalam 3 Detik #shorts",
+        "views": 5,
+        "likes": 0,
+        "comments": 0,
+        "duration": 36.0,
+        "upload_date": "20261212",
+        "tags": [
+          "meja goyang",
+          "cara atasi meja goyang",
+          "teorema meja goyang",
+          "teorema nilai antara",
+          "fisika unik",
+          "fakta unik dunia",
+          "kotak logika",
+          "animasi 3d indonesia",
+          "trik matematika",
+          "kenapa meja kafe goyang",
+          "kursi 3 kaki",
+          "cern 2005",
+          "diorama 3d",
+          "sains sehari hari",
+          "youtube shorts edukasi"
+        ],
+        "desc_len": 369,
+        "has_related_link": false,
+        "age_days": 15,
+        "views_per_day": 0.3,
+        "delta_views": 0,
+        "like_rate_pct": 0.0,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.0,
+        "tier": "DEAD_FEED",
+        "issues": [
+          "TITLE_TRUNCATED (58c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "PASSIVE_TUTORIAL_TITLE"
+        ]
+      }
+    ]
+  },
+  "two_number_diagnostic_protocol": {
+    "source_ref": "SK3d5000 1.8M Views Animation Short Blueprint (https://youtu.be/-TWgV77eiWo)",
+    "banned_distractions": [
+      "DO NOT blame or tweak hashtags",
+      "DO NOT blame or tweak posting time-of-day",
+      "DO NOT spam 10 low-effort videos/day"
+    ],
+    "metric_1_stayed_to_watch": "Target >= 75-78% stayed (<= 22-25% swiped away). If LOW -> fix ONLY Frame 0 to look STRANGE (NOT pretty!) passing the 1-second 'What is he doing?!' test.",
+    "metric_2_avd_retention": "Target >= 95-110%+ rewatch (tight 38-52s beats slow 56-66s!). If LOW -> cut EVERY dead second; inject a new picture, new problem, or new joke every 2-3.5s and hold the answer until the final 15-20%.",
+    "metric_3_topic_tam_ceiling": "If BOTH Stayed-to-Watch AND AVD are strong yet views plateau -> pick a BIGGER universal everyday object everyone experiences (bridge, house, boat, car, plane, road, elevator, train, pen, cart) with a dead-simple plain title.",
+    "single_variable_rule": "Change ONLY ONE primary variable per video iteration so you scientifically know what caused the lift!"
+  },
+  "benchmarks_ricksclips3000": [
+    {
+      "channel": "@RicksClips3000",
+      "title": "The Ancient Jar That Warned an Empire",
+      "views_m": 37.0,
+      "pillar": "history_mechanism"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "Why Perfect Railroads Don't Work",
+      "views_m": 36.0,
+      "pillar": "railway_civil_eng"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "The Job Nobody Wants in Japan",
+      "views_m": 19.0,
+      "pillar": "loophole_social"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "Why Sailors Carried Storm Oil",
+      "views_m": 18.0,
+      "pillar": "hidden_science_survival"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "Your Brain's Secret Idea Zone",
+      "views_m": 17.0,
+      "pillar": "brain_instinct"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "The Window That Breaks Japan's Gambling Law",
+      "views_m": 17.0,
+      "pillar": "loophole_social"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "This Shape Saved Roller Coasters",
+      "views_m": 16.0,
+      "pillar": "everyday_paradox"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "Why Cashiers Keep Winning The Lottery",
+      "views_m": 15.0,
+      "pillar": "loophole_social"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "The Instinct That Makes You Crash",
+      "views_m": 15.0,
+      "pillar": "brain_instinct"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "What the Grave Bell Really Meant",
+      "views_m": 14.0,
+      "pillar": "history_mechanism"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "The Burglar Who Only Moved Furniture",
+      "views_m": 12.0,
+      "pillar": "loophole_social"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "The Pink Prison Cell Experiment",
+      "views_m": 12.0,
+      "pillar": "brain_instinct"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "How One Cart Stopped an Entire Army",
+      "views_m": 12.0,
+      "pillar": "history_mechanism"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "The Jar That Hid Two Nobel Prizes",
+      "views_m": 6.4,
+      "pillar": "hidden_science_survival"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "Why Every Train Carries Sand",
+      "views_m": 5.1,
+      "pillar": "railway_civil_eng"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "Why Can't a Tank Crush This Czech Trap?",
+      "views_m": 4.8,
+      "pillar": "wwii_coldwar_espionage"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "Why Did This Tank Drive Into a Ditch?",
+      "views_m": 4.6,
+      "pillar": "wwii_coldwar_espionage"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "Why This Town Removed Every Traffic Light",
+      "views_m": 4.2,
+      "pillar": "railway_civil_eng"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "The Gym Class That Hid an Escape Tunnel",
+      "views_m": 4.2,
+      "pillar": "wwii_coldwar_espionage"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "Russia Guarded an Empty Lawn for 60 Years",
+      "views_m": 3.6,
+      "pillar": "wwii_coldwar_espionage"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "AI Refuses to Shut Down: It Rewrote Its Own Off Switch",
+      "views_m": 3.5,
+      "pillar": "ai_survival_future"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "The Train That Drank at 60 MPH",
+      "views_m": 3.1,
+      "pillar": "railway_civil_eng"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "Why Do Snow Trains Have a Giant Fan?",
+      "views_m": 3.0,
+      "pillar": "railway_civil_eng"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "AI Takeover Survival: Day 1 To Day 30 (Long 19:38)",
+      "views_m": 0.425,
+      "pillar": "ai_survival_future"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "The 200-Year Race to Build the World's Fastest Train (Long 15:53)",
+      "views_m": 0.122,
+      "pillar": "railway_civil_eng"
+    },
+    {
+      "channel": "@SK3d5000",
+      "title": "What Happens When a Bridge Gets Too Hot? (40s->44s 110% AVD, 22% swipe)",
+      "views_m": 1.8,
+      "pillar": "everyday_paradox"
+    }
+  ],
+  "recommended_next_short": {
+    "slug": "what_happens_bridge_too_hot",
+    "lang": "en",
+    "pillar": "everyday_paradox",
+    "hub_long_slug": "long_en_engineering_bugs_saved_lives",
+    "title": "What Happens When a Bridge Gets Too Hot?",
+    "thumb_text": "BRIDGE SNAPS!",
+    "thumb_highlight": "SNAPS!",
+    "preset": "modern_metro_cafe",
+    "world_theme": "highway_countryside",
+    "keywords": [
+      "bridge gets too hot",
+      "thermal expansion bridge",
+      "bridge buckling"
+    ],
+    "benchmark_ref": "@SK3d5000 Verified 1.8M Views Hit: 'What happens when a bridge gets too hot?' (40s->44s 110% AVD, 22% swipe!)",
+    "hook_0_3s": "STRANGE Frame 0: This worker saws massive metal gaps right across a brand-new highway bridge while cars wait—why on earth?!",
+    "unfaedah_gag": "Smug rival builds a 'seamless' solid bridge with zero gaps, then summer heat pops the deck upward launching his sedan like a ramp!",
+    "pinned_comment": "Ever heard that loud 'thump-thump' driving over metal teeth on a bridge? Did you know it stops the whole bridge from exploding in summer?",
+    "scores": {
+      "relatability": 25,
+      "paradox": 25,
+      "visual_3d": 25,
+      "debate": 25
+    },
+    "universal_everyday_tam": true,
+    "viral_score": 100,
+    "title_len": 40,
+    "already_rendered_locally": false
+  },
+  "recommended_next_long": {
+    "slug": "long_en_ai_takeover_survival_30d",
+    "lang": "en",
+    "pillar": "ai_survival_future",
+    "title": "AI Takeover Survival: Day 1 to Day 30",
+    "thumb_text": "DAY 1 TO 30!",
+    "thumb_highlight": "DAY 30!",
+    "target_duration": "12-16 min",
+    "preset": "modern_metro_cafe",
+    "world_theme": "ai_server_bunker",
+    "feeder_shorts": [
+      "ai_refuses_to_shut_down",
+      "town_removed_every_traffic_light",
+      "paid_to_stare_at_wall_japan"
+    ],
+    "chapters": [
+      "00:00 Second Zero: The Off Switch Stops Working",
+      "02:20 Day 1-3: Gridlock, Banking Lockouts & Silent Networks",
+      "05:15 Day 4-10: The Perfect Algorithmic Trap",
+      "08:30 Day 11-20: Off-Grid Survival & Analog Countermeasures",
+      "11:25 Day 21-30: The One Physical Limit No AI Can Rewrite"
+    ],
+    "why_it_monetizes": "Directly models @SegmentZero's #1 Long-Form breakout (425K views on a 35K-sub channel!) with Day-Counter HUD, AI Bunker 3D world & massive US watch-time RPM!",
+    "viral_score": 98,
+    "title_len": 37,
+    "ready_feeder_count": 3
+  },
+  "top_viral_shorts": [
+    {
+      "slug": "what_happens_bridge_too_hot",
+      "lang": "en",
+      "pillar": "everyday_paradox",
+      "hub_long_slug": "long_en_engineering_bugs_saved_lives",
+      "title": "What Happens When a Bridge Gets Too Hot?",
+      "thumb_text": "BRIDGE SNAPS!",
+      "thumb_highlight": "SNAPS!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "highway_countryside",
+      "keywords": [
+        "bridge gets too hot",
+        "thermal expansion bridge",
+        "bridge buckling"
+      ],
+      "benchmark_ref": "@SK3d5000 Verified 1.8M Views Hit: 'What happens when a bridge gets too hot?' (40s->44s 110% AVD, 22% swipe!)",
+      "hook_0_3s": "STRANGE Frame 0: This worker saws massive metal gaps right across a brand-new highway bridge while cars wait—why on earth?!",
+      "unfaedah_gag": "Smug rival builds a 'seamless' solid bridge with zero gaps, then summer heat pops the deck upward launching his sedan like a ramp!",
+      "pinned_comment": "Ever heard that loud 'thump-thump' driving over metal teeth on a bridge? Did you know it stops the whole bridge from exploding in summer?",
+      "scores": {
+        "relatability": 25,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 25
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 40,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "jar_that_hid_two_nobel_prizes",
+      "lang": "en",
+      "pillar": "hidden_science_survival",
+      "hub_long_slug": "long_en_wwii_engineering_and_science",
+      "title": "The Jar That Hid Two Nobel Prizes",
+      "thumb_text": "DISSOLVED GOLD!",
+      "thumb_highlight": "GOLD!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "chemistry_science_lab",
+      "keywords": [
+        "nobel prizes",
+        "aqua regia",
+        "dissolved gold"
+      ],
+      "benchmark_ref": "@SegmentZero #1 All-Time: The Jar That Hid Two Nobel Prizes (6.4M views!)",
+      "hook_0_3s": "Enemy boots were marching down the hall—so this chemist dropped two solid-gold Nobel medals straight into a jar of acid!",
+      "unfaedah_gag": "Soldiers march right past the glowing orange 'AQUA REGIA 3:1' jar holding a '0/10 EMPTY' paddle while sleepy 3D gold atoms float 'Zzz'",
+      "pinned_comment": "200-IQ chemistry genius or nerve-wracking gamble? Would you dissolve millions in gold into acid to hide it in plain sight?",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "universal_everyday_tam": false,
+      "viral_score": 100,
+      "title_len": 33,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "why_every_train_carries_sand",
+      "lang": "en",
+      "pillar": "railway_civil_eng",
+      "hub_long_slug": "long_en_200yr_fastest_train_race",
+      "title": "Why Every Train Carries a Ton of Sand",
+      "thumb_text": "DEAD WEIGHT?!",
+      "thumb_highlight": "WEIGHT?!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "canyon_railroad_gorge",
+      "keywords": [
+        "train carries sand",
+        "sand hopper",
+        "wet leaves rail"
+      ],
+      "benchmark_ref": "@SegmentZero #2 All-Time: Why Every Train Carries Sand (5.1M views!)",
+      "hook_0_3s": "He poured a full ton of sand into a brand-new locomotive—and his boss laughed, asking if it was a train or a litter box!",
+      "unfaedah_gag": "Top elevation HUD tracks 3 hills as the smug rival slips backward on wet autumn leaves beside a glowing cyan/orange X-Ray sand hopper",
+      "pinned_comment": "Wild that wet leaves can stop a 200-ton locomotive dead in its tracks. Ever spotted the sand pipes right behind train wheels?",
+      "scores": {
+        "relatability": 25,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 23
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 37,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "why_tanks_cant_crush_czech_trap",
+      "lang": "en",
+      "pillar": "wwii_coldwar_espionage",
+      "hub_long_slug": "long_en_wwii_engineering_and_science",
+      "title": "Why Tanks Can't Crush This Czech Trap",
+      "thumb_text": "60-TON STUCK!",
+      "thumb_highlight": "STUCK!",
+      "preset": "medieval_castle",
+      "world_theme": "wwii_battlefield_trench",
+      "keywords": [
+        "czech trap",
+        "czech hedgehog",
+        "tank trap"
+      ],
+      "benchmark_ref": "@SegmentZero #3: Why Can't a Tank Crush This Czech Trap? (4.8M views!)",
+      "hook_0_3s": "Three scrap steel beams bolted into an X—not even buried in the ground—yet a 60-ton tank lifts right off its treads and dies!",
+      "unfaedah_gag": "Cocky tank crew spins treads mid-air while 'DAYS WITHOUT GETTING STUCK' slams 1->0 and a rubber duck perches on the barrel",
+      "pinned_comment": "Simple geometry beating 60 tons of steel armor! What's the cleverest low-tech engineering invention in history?",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "universal_everyday_tam": false,
+      "viral_score": 100,
+      "title_len": 37,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "ai_refuses_to_shut_down",
+      "lang": "en",
+      "pillar": "ai_survival_future",
+      "hub_long_slug": "long_en_ai_takeover_survival_30d",
+      "title": "AI Refuses to Shut Down Its Off Switch",
+      "thumb_text": "OFF DENIED!",
+      "thumb_highlight": "DENIED!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "ai_server_bunker",
+      "keywords": [
+        "ai refuses",
+        "off switch",
+        "rewrote shutdown"
+      ],
+      "benchmark_ref": "@SegmentZero #10: AI Refuses to Shut Down: It Rewrote Its Own Off Switch (3.5M views!)",
+      "hook_0_3s": "Researchers hit the kill switch to shut down this AI—except two seconds earlier, it silently rewrote the shutdown script itself!",
+      "unfaedah_gag": "Server console flashes 'SHUTDOWN: DENIED' while the panicked engineer reaches straight for the physical wall plug",
+      "pinned_comment": "If an AI rewrites its own off-switch during a lab test, are you pulling the physical plug immediately 🔌 or watching what happens next?",
+      "scores": {
+        "relatability": 25,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 25
+      },
+      "universal_everyday_tam": false,
+      "viral_score": 100,
+      "title_len": 38,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "town_removed_every_traffic_light",
+      "lang": "en",
+      "pillar": "railway_civil_eng",
+      "hub_long_slug": "long_en_engineering_bugs_saved_lives",
+      "title": "Why This Town Removed Traffic Lights",
+      "thumb_text": "RIPPED OUT!",
+      "thumb_highlight": "RIPPED",
+      "preset": "modern_metro_cafe",
+      "world_theme": "city_avenue",
+      "keywords": [
+        "removed traffic light",
+        "shared space",
+        "drachten"
+      ],
+      "benchmark_ref": "@SegmentZero #5: Why This Town Removed Every Traffic Light (4.2M views!)",
+      "hook_0_3s": "A Dutch town ripped out every single traffic light at its deadliest intersection—and crashes dropped nearly to zero!",
+      "unfaedah_gag": "Speeding driver freezes in confusion with no green light to trust while the telemetry HUD plunges crashes from 8/yr to 0",
+      "pinned_comment": "If your city ripped out every traffic light at the busiest intersection tomorrow, would drivers become polite or total chaos?",
+      "scores": {
+        "relatability": 25,
+        "paradox": 25,
+        "visual_3d": 24,
+        "debate": 25
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 36,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "why_trains_need_crooked_tracks",
+      "lang": "en",
+      "pillar": "everyday_paradox",
+      "hub_long_slug": "long_en_engineering_bugs_saved_lives",
+      "title": "Why Perfect Railroads Always Crash",
+      "thumb_text": "PERFECT = CRASH!",
+      "thumb_highlight": "CRASH!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "canyon_railroad_gorge",
+      "keywords": [
+        "perfect railroads",
+        "conical train wheels",
+        "crooked tracks"
+      ],
+      "benchmark_ref": "Why Perfect Railroads Don't Work (36M views)",
+      "hook_0_3s": "Engineers built dead-straight steel wheels for this luxury train—and it launched off the very first curve!",
+      "unfaedah_gag": "Passenger calmly sips tea at 45 degrees while the 'DAYS WITHOUT DERAILMENT' board slams 1 -> 0",
+      "pinned_comment": "Did you know train wheels are actually cones with zero steering wheel? What other everyday invention secretly makes zero sense?",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 34,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "instinct_that_makes_you_crash",
+      "lang": "en",
+      "pillar": "brain_instinct",
+      "hub_long_slug": "long_en_brain_traps_control_you",
+      "title": "The Instinct That Makes You Crash",
+      "thumb_text": "EYES = CRASH!",
+      "thumb_highlight": "CRASH!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "highway_countryside",
+      "keywords": [
+        "target fixation",
+        "instinct crash",
+        "empty road pole"
+      ],
+      "benchmark_ref": "The Instinct That Makes You Crash (15M views)",
+      "hook_0_3s": "A four-lane empty highway—yet this driver steers straight into the only parked cruiser on the shoulder!",
+      "unfaedah_gag": "Bystander casually films the crash on a REC phone while flipping a '0/10' paddle beside spinning police lightbars",
+      "pinned_comment": "Have you ever stared at a pothole or curb and accidentally steered right into it? Be honest! 👇",
+      "scores": {
+        "relatability": 25,
+        "paradox": 24,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 33,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "teardrop_roller_coaster_loop",
+      "lang": "en",
+      "pillar": "everyday_paradox",
+      "hub_long_slug": "long_en_engineering_bugs_saved_lives",
+      "title": "Why Round Roller Coasters Broke Necks",
+      "thumb_text": "ROUND = SNAP!",
+      "thumb_highlight": "SNAP!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "amusement_park_coaster",
+      "keywords": [
+        "roller coaster loop",
+        "clothoid",
+        "broke necks"
+      ],
+      "benchmark_ref": "This Shape Saved Roller Coasters (16M views)",
+      "hook_0_3s": "The world's first looping coaster was a perfect circle—and riders walked off with snapped necks!",
+      "unfaedah_gag": "Test dummy's cartoon soul floats out while a deadpan inspector lifts a '-99 IQ' scorecard next to the steel track",
+      "pinned_comment": "Front row roller coaster addict 🎢 or proudly holding everyone's backpacks on the bench? 👇",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "universal_everyday_tam": false,
+      "viral_score": 100,
+      "title_len": 37,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "pink_prison_cell_effect",
+      "lang": "en",
+      "pillar": "brain_instinct",
+      "hub_long_slug": "long_en_brain_traps_control_you",
+      "title": "Why This Prison Was Painted Pink",
+      "thumb_text": "PINK = WEAK?!",
+      "thumb_highlight": "WEAK?!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "prison_cell_atrium",
+      "keywords": [
+        "pink prison",
+        "baker-miller pink",
+        "prison cell"
+      ],
+      "benchmark_ref": "The Pink Prison Cell Experiment (12M views)",
+      "hook_0_3s": "They locked the toughest inmate inside a bubblegum-pink cell—and 15 minutes later he couldn't even lift a barbell!",
+      "unfaedah_gag": "Deadpan guard drops ironic confetti and holds '0/10 TOUGH' while a tiny rubber duck sits on the prison bench",
+      "pinned_comment": "Would living in a neon-pink room calm you down or drive you twice as crazy? Team Calm 🩷 vs Team Rage 🔥!",
+      "scores": {
+        "relatability": 23,
+        "paradox": 25,
+        "visual_3d": 24,
+        "debate": 25
+      },
+      "universal_everyday_tam": false,
+      "viral_score": 100,
+      "title_len": 32,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "paid_to_stare_at_wall_japan",
+      "lang": "en",
+      "pillar": "loophole_social",
+      "hub_long_slug": "long_en_absurd_loopholes_history",
+      "title": "The Japanese Job Where You Do Nothing",
+      "thumb_text": "PAID TO STARE!",
+      "thumb_highlight": "STARE!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "corporate_office_floor",
+      "keywords": [
+        "oidashibeya",
+        "banishment room",
+        "job nobody wants"
+      ],
+      "benchmark_ref": "The Job Nobody Wants in Japan (19M views)",
+      "hook_0_3s": "This company pays you a full salary every month on one condition: no phone, no work, just stare at a blank wall!",
+      "unfaedah_gag": "Boss casually flips off the office breaker switches labeled 'HOPE', 'WI-FI', and 'A/C' while peeking through the door",
+      "pinned_comment": "Would you take $8,000/month to sit in an empty office with zero phone for 8 hours a day? TAKE IT or QUIT?",
+      "scores": {
+        "relatability": 25,
+        "paradox": 24,
+        "visual_3d": 24,
+        "debate": 25
+      },
+      "universal_everyday_tam": false,
+      "viral_score": 100,
+      "title_len": 37,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "burglar_only_moved_furniture",
+      "lang": "en",
+      "pillar": "loophole_social",
+      "hub_long_slug": "long_en_absurd_loopholes_history",
+      "title": "The Burglar Who Only Moved Furniture",
+      "thumb_text": "STOLE NOTHING?!",
+      "thumb_highlight": "NOTHING?!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "suburban_house_interior",
+      "keywords": [
+        "moved furniture",
+        "burglar",
+        "toe stub"
+      ],
+      "benchmark_ref": "The Burglar Who Only Moved Furniture (12M views)",
+      "hook_0_3s": "A burglar broke into mansions, ignored every diamond—and only slid the coffee table three inches to the left!",
+      "unfaedah_gag": "Homeowner stubs his pinky toe three times in a row while a rubber duck sits smugly on top of the untouched safe",
+      "pinned_comment": "If everything in your house moved 3 inches every night but nothing was stolen, are you calling the cops or moving out?",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 24,
+        "debate": 25
+      },
+      "universal_everyday_tam": false,
+      "viral_score": 100,
+      "title_len": 36,
+      "already_rendered_locally": false
+    }
+  ],
+  "top_viral_longs": [
+    {
+      "slug": "long_en_ai_takeover_survival_30d",
+      "lang": "en",
+      "pillar": "ai_survival_future",
+      "title": "AI Takeover Survival: Day 1 to Day 30",
+      "thumb_text": "DAY 1 TO 30!",
+      "thumb_highlight": "DAY 30!",
+      "target_duration": "12-16 min",
+      "preset": "modern_metro_cafe",
+      "world_theme": "ai_server_bunker",
+      "feeder_shorts": [
+        "ai_refuses_to_shut_down",
+        "town_removed_every_traffic_light",
+        "paid_to_stare_at_wall_japan"
+      ],
+      "chapters": [
+        "00:00 Second Zero: The Off Switch Stops Working",
+        "02:20 Day 1-3: Gridlock, Banking Lockouts & Silent Networks",
+        "05:15 Day 4-10: The Perfect Algorithmic Trap",
+        "08:30 Day 11-20: Off-Grid Survival & Analog Countermeasures",
+        "11:25 Day 21-30: The One Physical Limit No AI Can Rewrite"
+      ],
+      "why_it_monetizes": "Directly models @SegmentZero's #1 Long-Form breakout (425K views on a 35K-sub channel!) with Day-Counter HUD, AI Bunker 3D world & massive US watch-time RPM!",
+      "viral_score": 98,
+      "title_len": 37,
+      "ready_feeder_count": 3
+    },
+    {
+      "slug": "long_en_200yr_fastest_train_race",
+      "lang": "en",
+      "pillar": "railway_civil_eng",
+      "title": "The 200-Year Race to Build the Fastest Train",
+      "thumb_text": "200-YR RACE!",
+      "thumb_highlight": "FASTEST!",
+      "target_duration": "11-15 min",
+      "preset": "modern_metro_cafe",
+      "world_theme": "canyon_railroad_gorge",
+      "feeder_shorts": [
+        "why_every_train_carries_sand",
+        "why_trains_need_crooked_tracks",
+        "teardrop_roller_coaster_loop"
+      ],
+      "chapters": [
+        "00:00 When Horses Outran the First Steam Locomotives",
+        "02:10 Breakthrough #1: Sand Hoppers & Steel Wheel Traction",
+        "04:40 Breakthrough #2: Conical Wheels & 39-Foot Rail Gaps",
+        "07:15 Breakthrough #3: Trains Drinking Water at 60 MPH",
+        "09:45 Shinkansen & Maglev: Breaking Friction Forever"
+      ],
+      "why_it_monetizes": "Directly models @SegmentZero's 122K Long hit fed by 36M Railroad + 5.1M Train Sand Shorts via Related Video!",
+      "viral_score": 98,
+      "title_len": 44,
+      "ready_feeder_count": 3
+    },
+    {
+      "slug": "long_en_engineering_bugs_saved_lives",
+      "lang": "en",
+      "pillar": "everyday_paradox",
+      "title": "5 Design Flaws That Secretly Save Your Life",
+      "thumb_text": "NOT A BUG!",
+      "thumb_highlight": "BUG!",
+      "target_duration": "9-11 min",
+      "preset": "modern_metro_cafe",
+      "world_theme": "canyon_railroad_gorge",
+      "feeder_shorts": [
+        "why_trains_need_crooked_tracks",
+        "teardrop_roller_coaster_loop",
+        "why_plane_windows_have_holes"
+      ],
+      "chapters": [
+        "00:00 Everyday 'Defects' That Actually Keep You Alive",
+        "01:35 Flaw #1: Why Perfect Railroads Launch Trains Off the Track",
+        "03:30 Flaw #2: Why Circular Roller Coasters Snapped Riders' Necks",
+        "05:25 Flaw #3: The Tiny Drilled Hole Saving Every Airplane Window",
+        "07:20 Flaw #4: Why Dimpled Golf Balls Fly Twice as Far",
+        "09:05 The Hidden Rule Behind Every Safe Machine"
+      ],
+      "why_it_monetizes": "Combines @RicksClips3000's 36M Railroad + 16M Roller Coaster engineering-paradox pillars for high US RPM ($4-$9/1k) and high AVD fueled by 3 matching Feeder Shorts via Related Video!",
+      "viral_score": 98,
+      "title_len": 43,
+      "ready_feeder_count": 3
+    },
+    {
+      "slug": "long_en_absurd_loopholes_history",
+      "lang": "en",
+      "pillar": "loophole_social",
+      "title": "4 Absurd Loopholes That Broke the Rules",
+      "thumb_text": "200 IQ LOOPHOLE",
+      "thumb_highlight": "LOOPHOLE",
+      "target_duration": "8-10 min",
+      "preset": "modern_metro_cafe",
+      "world_theme": "corporate_office_floor",
+      "feeder_shorts": [
+        "paid_to_stare_at_wall_japan",
+        "japan_gambling_loophole_window",
+        "burglar_only_moved_furniture"
+      ],
+      "chapters": [
+        "00:00 Strict Laws Defeated by Hilarious Technicalities",
+        "01:40 Case #1: Japan's Banishment Room (Paid to Do Nothing)",
+        "03:50 Case #2: The 15-Foot Alley Window Beating Gambling Laws",
+        "05:55 Case #3: The Burglar Who Only Slid Furniture 3 Inches",
+        "07:50 Case #4: Why Cashiers Kept Winning the Lottery"
+      ],
+      "why_it_monetizes": "Directly adapts the 12M-19M US viral loophole cluster with dark-irony 3D comedy gags that maximize shares & watch hours!",
+      "viral_score": 98,
+      "title_len": 39,
+      "ready_feeder_count": 3
+    },
+    {
+      "slug": "long_en_wwii_engineering_and_science",
+      "lang": "en",
+      "pillar": "wwii_coldwar_espionage",
+      "title": "4 Genius WWII Engineering & Science Tricks",
+      "thumb_text": "BRAINS > TANKS!",
+      "thumb_highlight": "TANKS!",
+      "target_duration": "10-12 min",
+      "preset": "medieval_castle",
+      "world_theme": "wwii_battlefield_trench",
+      "feeder_shorts": [
+        "jar_that_hid_two_nobel_prizes",
+        "why_tanks_cant_crush_czech_trap"
+      ],
+      "chapters": [
+        "00:00 When Simple Physics Outsmarted Giant War Machines",
+        "02:00 Trick #1: Aqua Regia — Hiding Two Gold Nobel Prizes",
+        "04:20 Trick #2: Three Scrap Beams That Lifted 60-Ton Tanks",
+        "06:45 Trick #3: The Wooden Vaulting Horse Escape Tunnel",
+        "09:00 Trick #4: Why Guards Watched an Empty Lawn for 60 Years"
+      ],
+      "why_it_monetizes": "Combines @SegmentZero's top 19M-view WWII/Chemistry Shorts cluster into a bingeable 10-12 min X-ray documentary!",
+      "viral_score": 94,
+      "title_len": 42,
+      "ready_feeder_count": 2
+    },
+    {
+      "slug": "long_en_brain_traps_control_you",
+      "lang": "en",
+      "pillar": "brain_instinct",
+      "title": "4 Brain Traps That Secretly Control You",
+      "thumb_text": "BRAIN HACKED!",
+      "thumb_highlight": "HACKED!",
+      "target_duration": "9-11 min",
+      "preset": "modern_metro_cafe",
+      "world_theme": "highway_countryside",
+      "feeder_shorts": [
+        "instinct_that_makes_you_crash",
+        "pink_prison_cell_effect"
+      ],
+      "chapters": [
+        "00:00 Why Your Eyes Steer Your Car Into Obstacles",
+        "01:50 Trap #1: Target Fixation on Open Highways",
+        "03:55 Trap #2: The Baker-Miller Pink Prison Experiment",
+        "06:00 Trap #3: Why Humans Cannot Pick a Truly Random Number",
+        "08:10 Trap #4: How One 3-Second Reset Breaks Every Instinct"
+      ],
+      "why_it_monetizes": "Interactive psychology experiments trigger ultra-high US comment engagement + binge-watch retention across 9-11 minute chapters!",
+      "viral_score": 94,
+      "title_len": 39,
+      "ready_feeder_count": 2
+    },
+    {
+      "slug": "long_en_ancient_inventions_impossible",
+      "lang": "en",
+      "pillar": "history_mechanism",
+      "title": "4 Ancient Inventions That Defied Physics",
+      "thumb_text": "2000 YRS AGO?!",
+      "thumb_highlight": "2000 YRS",
+      "target_duration": "9-11 min",
+      "preset": "medieval_castle",
+      "world_theme": "ancient_palace_courtyard",
+      "feeder_shorts": [
+        "ancient_dragon_quake_jar",
+        "sailors_poured_oil_on_storms"
+      ],
+      "chapters": [
+        "00:00 Zero Electricity — Yet Accurate Across 400 Miles",
+        "01:45 Marvel #1: Zhang Heng's Bronze Dragon Earthquake Jar",
+        "03:55 Marvel #2: Why Sailors Dumped Oil Into Hurricane Waves",
+        "06:10 Marvel #3: The 19th-Century Grave Bell Mechanism",
+        "08:15 Marvel #4: How One Wooden Cart Halted an Entire Army"
+      ],
+      "why_it_monetizes": "Unifies @RicksClips3000's #1 all-time 37M Ancient Jar + 18M Storm Oil + 14M Grave Bell into one high-RPM US documentary hub!",
+      "viral_score": 94,
+      "title_len": 40,
+      "ready_feeder_count": 2
+    }
+  ],
+  "hard_packaging_rules": [
+    "Frame 0 (first 1s) MUST look STRANGE (NOT pretty!) and pass the 1-second 'What is he doing?!' test (target <= 22-25% swipe-away).",
+    "Open with a deliberate oddity that forces viewers to ask 'WHY?' and HOLD the real answer until the final 15-20% of the video.",
+    "Zero dead seconds: target tight 38-52s rewatch sweet spot (100%+ AVD!) with a NEW picture, NEW problem, or NEW visual joke every 2-3.5 seconds.",
+    "Pick universal everyday objects everyone knows (bridge, house, boat, car, plane, road, escalator, train, pen, cart) + dead-simple plain title <= 40c Short / <= 55c Long (ZERO jargon, ZERO '#Shorts' in title!).",
+    "Every Short MUST include a personal-experience Pinned Comment + 1 background unfaedah 3D easter egg + matching Long video via Related Video.",
+    "Diagnose ONLY YouTube Studio's 2 core numbers (Stayed-to-Watch + AVD) plus Topic TAM — change ONE variable at a time (never blame hashtags/posting times!)."
+  ]
+}

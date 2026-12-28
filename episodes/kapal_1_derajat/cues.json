@@ -1,0 +1,417 @@
+[
+  {
+    "t": 0.0,
+    "sfx": "kenney_impact__impactwood_heavy_000",
+    "gain": 0.72
+  },
+  {
+    "t": 0.02,
+    "sfx": "rubberduck_water_40__splash_01",
+    "gain": 0.58
+  },
+  {
+    "t": 0.85,
+    "sfx": "artisticdude_swishes__swish_1",
+    "gain": 0.45
+  },
+  {
+    "t": 1.45,
+    "sfx": "kenney_rpg__creak1",
+    "gain": 0.5
+  },
+  {
+    "t": 2.15,
+    "sfx": "rubberduck_water_40__splash_03",
+    "gain": 0.55
+  },
+  {
+    "t": 2.82,
+    "sfx": "universal_combat_scifi__thunder_crack",
+    "gain": 0.52
+  },
+  {
+    "t": 3.24,
+    "sfx": "kenney_impact__impactwood_heavy_002",
+    "gain": 0.78
+  },
+  {
+    "t": 3.86,
+    "sfx": "artisticdude_swishes__swish_3",
+    "gain": 0.48
+  },
+  {
+    "t": 4.55,
+    "sfx": "rubberduck_water_40__loop_water_01",
+    "gain": 0.25
+  },
+  {
+    "t": 5.25,
+    "sfx": "kenney_interface__tick_001",
+    "gain": 0.55
+  },
+  {
+    "t": 5.68,
+    "sfx": "kenney_rpg__metalclick",
+    "gain": 0.58
+  },
+  {
+    "t": 6.25,
+    "sfx": "kenney_interface__tick_002",
+    "gain": 0.52
+  },
+  {
+    "t": 6.68,
+    "sfx": "kenney_interface__error_001",
+    "gain": 0.48
+  },
+  {
+    "t": 7.42,
+    "sfx": "artisticdude_swishes__swish_4",
+    "gain": 0.46
+  },
+  {
+    "t": 8.15,
+    "sfx": "kenney_interface__tick_004",
+    "gain": 0.48
+  },
+  {
+    "t": 8.95,
+    "sfx": "kenney_interface__click_001",
+    "gain": 0.46
+  },
+  {
+    "t": 9.75,
+    "sfx": "kenney_interface__error_003",
+    "gain": 0.5
+  },
+  {
+    "t": 10.55,
+    "sfx": "rubberduck_water_40__splash_05",
+    "gain": 0.5
+  },
+  {
+    "t": 11.15,
+    "sfx": "kenney_rpg__creak2",
+    "gain": 0.48
+  },
+  {
+    "t": 11.8,
+    "sfx": "artisticdude_swishes__swish_5",
+    "gain": 0.48
+  },
+  {
+    "t": 12.6,
+    "sfx": "kenney_impact__footstep_wood_000",
+    "gain": 0.4
+  },
+  {
+    "t": 13.35,
+    "sfx": "artisticdude_swishes__swish_7",
+    "gain": 0.45
+  },
+  {
+    "t": 14.15,
+    "sfx": "ez_boings__bing_01_0",
+    "gain": 0.48
+  },
+  {
+    "t": 14.98,
+    "sfx": "rubberduck_water_40__splash_08",
+    "gain": 0.65
+  },
+  {
+    "t": 15.45,
+    "sfx": "bart_squeak_toys__squeak_toy_squeak1",
+    "gain": 0.42
+  },
+  {
+    "t": 15.9,
+    "sfx": "artisticdude_swishes__swish_6",
+    "gain": 0.46
+  },
+  {
+    "t": 16.65,
+    "sfx": "kenney_rpg__metalclick",
+    "gain": 0.44
+  },
+  {
+    "t": 17.38,
+    "sfx": "kenney_impact__impactwood_light_001",
+    "gain": 0.48
+  },
+  {
+    "t": 18.1,
+    "sfx": "ez_boings__bing_02",
+    "gain": 0.44
+  },
+  {
+    "t": 18.86,
+    "sfx": "antoine_nature__ambientnaturestormrainthunder",
+    "gain": 0.3
+  },
+  {
+    "t": 19.35,
+    "sfx": "universal_combat_scifi__thunder_crack",
+    "gain": 0.68
+  },
+  {
+    "t": 20.2,
+    "sfx": "kenney_rpg__creak3",
+    "gain": 0.55
+  },
+  {
+    "t": 21.1,
+    "sfx": "rubberduck_water_40__splash_06",
+    "gain": 0.58
+  },
+  {
+    "t": 21.95,
+    "sfx": "kenney_impact__impactbell_heavy_000",
+    "gain": 0.62
+  },
+  {
+    "t": 22.9,
+    "sfx": "ylmir_rain__1",
+    "gain": 0.36
+  },
+  {
+    "t": 23.8,
+    "sfx": "kenney_rpg__creak1",
+    "gain": 0.55
+  },
+  {
+    "t": 24.75,
+    "sfx": "rubberduck_water_40__splash_10",
+    "gain": 0.56
+  },
+  {
+    "t": 25.6,
+    "sfx": "universal_combat_scifi__thunder_crack",
+    "gain": 0.54
+  },
+  {
+    "t": 26.34,
+    "sfx": "artisticdude_swishes__swish_8",
+    "gain": 0.5
+  },
+  {
+    "t": 27.05,
+    "sfx": "kenney_impact__impactbell_heavy_002",
+    "gain": 0.65
+  },
+  {
+    "t": 27.85,
+    "sfx": "rubberduck_water_40__splash_02",
+    "gain": 0.56
+  },
+  {
+    "t": 28.58,
+    "sfx": "artisticdude_swishes__swish_9",
+    "gain": 0.48
+  },
+  {
+    "t": 29.4,
+    "sfx": "kenney_rpg__creak2",
+    "gain": 0.58
+  },
+  {
+    "t": 30.3,
+    "sfx": "universal_combat_scifi__cannon_boom",
+    "gain": 0.72
+  },
+  {
+    "t": 31.2,
+    "sfx": "kenney_impact__impactwood_heavy_001",
+    "gain": 0.78
+  },
+  {
+    "t": 31.7,
+    "sfx": "rubberduck_water_40__splash_12",
+    "gain": 0.72
+  },
+  {
+    "t": 32.36,
+    "sfx": "kenney_impact__impactwood_heavy_003",
+    "gain": 0.8
+  },
+  {
+    "t": 33.1,
+    "sfx": "universal_combat_scifi__thunder_crack",
+    "gain": 0.62
+  },
+  {
+    "t": 34.0,
+    "sfx": "kenney_impact__impactbell_heavy_004",
+    "gain": 0.58
+  },
+  {
+    "t": 34.9,
+    "sfx": "rubberduck_water_40__loop_water_02",
+    "gain": 0.28
+  },
+  {
+    "t": 35.58,
+    "sfx": "artisticdude_swishes__swish_10",
+    "gain": 0.48
+  },
+  {
+    "t": 36.35,
+    "sfx": "kenney_interface__tick_001",
+    "gain": 0.5
+  },
+  {
+    "t": 37.15,
+    "sfx": "kenney_interface__click_003",
+    "gain": 0.5
+  },
+  {
+    "t": 37.95,
+    "sfx": "kenney_interface__tick_002",
+    "gain": 0.52
+  },
+  {
+    "t": 38.64,
+    "sfx": "artisticdude_swishes__swish_11",
+    "gain": 0.52
+  },
+  {
+    "t": 39.4,
+    "sfx": "kenney_interface__tick_004",
+    "gain": 0.5
+  },
+  {
+    "t": 40.15,
+    "sfx": "kenney_interface__error_002",
+    "gain": 0.54
+  },
+  {
+    "t": 41.0,
+    "sfx": "kenney_rpg__metalclick",
+    "gain": 0.52
+  },
+  {
+    "t": 42.04,
+    "sfx": "artisticdude_swishes__swish_12",
+    "gain": 0.5
+  },
+  {
+    "t": 42.9,
+    "sfx": "kenney_interface__tick_001",
+    "gain": 0.52
+  },
+  {
+    "t": 43.75,
+    "sfx": "kenney_interface__error_005",
+    "gain": 0.54
+  },
+  {
+    "t": 44.65,
+    "sfx": "kenney_impact__impactwood_heavy_004",
+    "gain": 0.76
+  },
+  {
+    "t": 45.36,
+    "sfx": "kenney_impact__impactwood_medium_001",
+    "gain": 0.7
+  },
+  {
+    "t": 46.0,
+    "sfx": "rubberduck_water_40__splash_14",
+    "gain": 0.66
+  },
+  {
+    "t": 46.75,
+    "sfx": "rubberduck_water_40__bubble_01",
+    "gain": 0.52
+  },
+  {
+    "t": 47.35,
+    "sfx": "rubberduck_water_40__loop_bubbles_1",
+    "gain": 0.42
+  },
+  {
+    "t": 48.1,
+    "sfx": "kenney_rpg__creak3",
+    "gain": 0.6
+  },
+  {
+    "t": 48.72,
+    "sfx": "artisticdude_swishes__swish_13",
+    "gain": 0.5
+  },
+  {
+    "t": 49.65,
+    "sfx": "kenney_rpg__handlecoins",
+    "gain": 0.55
+  },
+  {
+    "t": 50.55,
+    "sfx": "kenney_rpg__handlecoins2",
+    "gain": 0.54
+  },
+  {
+    "t": 51.45,
+    "sfx": "kenney_interface__tick_001",
+    "gain": 0.5
+  },
+  {
+    "t": 52.3,
+    "sfx": "kenney_interface__tick_002",
+    "gain": 0.5
+  },
+  {
+    "t": 53.04,
+    "sfx": "artisticdude_swishes__swish_2",
+    "gain": 0.48
+  },
+  {
+    "t": 53.9,
+    "sfx": "kenney_rpg__metalclick",
+    "gain": 0.52
+  },
+  {
+    "t": 54.7,
+    "sfx": "kenney_interface__tick_004",
+    "gain": 0.5
+  },
+  {
+    "t": 55.55,
+    "sfx": "kenney_interface__click_004",
+    "gain": 0.48
+  },
+  {
+    "t": 56.34,
+    "sfx": "artisticdude_swishes__swish_4",
+    "gain": 0.46
+  },
+  {
+    "t": 57.15,
+    "sfx": "aeva_boing__boing",
+    "gain": 0.5
+  },
+  {
+    "t": 58.05,
+    "sfx": "bart_squeak_toys__squeak_toy_squeak2",
+    "gain": 0.44
+  },
+  {
+    "t": 58.85,
+    "sfx": "kenney_impact__footstep_wood_002",
+    "gain": 0.44
+  },
+  {
+    "t": 59.46,
+    "sfx": "artisticdude_swishes__swish_1",
+    "gain": 0.48
+  },
+  {
+    "t": 60.35,
+    "sfx": "rubberduck_water_40__splash_04",
+    "gain": 0.52
+  },
+  {
+    "t": 61.15,
+    "sfx": "kenney_impact__impactbell_heavy_001",
+    "gain": 0.56
+  }
+]

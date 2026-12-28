@@ -1,0 +1,23 @@
+Narrator: Bayangkan kamu punya empat ribu mobil yang setiap pagi harus berangkat dari kota Awal menuju kota Tujuan.
+Narrator: Supaya gampang, cuma ada dua rute utama yang mirip bentuk belah ketupat.
+Narrator: Rute atas melewati jembatan sempit yang macetnya tergantung jumlah mobil, dengan waktu tempuh jumlah mobil dibagi seratus menit, lalu lanjut ke jalan tol lurus yang selalu memakan empat puluh lima menit.
+Narrator: Rute bawah kebalikannya: tol lurus empat puluh lima menit dulu, baru masuk jembatan sempit yang waktunya jumlah mobil dibagi seratus menit.
+Narrator: Sebelum ada jalan pintas, arus terbagi rata dua ribu mobil di atas dan dua ribu di bawah.
+Narrator: Jembatan sempitnya cuma makan dua puluh menit, ditambah tol lurus empat puluh lima menit. Jadi seluruh pengemudi sampai dengan tenang dalam enam puluh lima menit.
+Narrator: Lalu seorang pejabat kota ingin terlihat hebat. Dia membangun jalan pintas emas super cepat di tengah yang menghubungkan titik A langsung ke titik B, dengan waktu tempuh nol menit.
+Budi: Wah, ada jalan pintas nol menit! Yang lain biar macet, gue duluan lewat tengah ah!
+Narrator: Masalahnya, bukan cuma Budi yang merasa paling pintar di dunia. Semua empat ribu pengemudi berpikir persis sama!
+Narrator: Kalau kamu pakai hitungan teori permainan atau keseimbangan Nash, memilih jembatan A lalu belok lewat jalan pintas ke jembatan B selalu terlihat lebih cepat dibandingkan memilih jalur lama.
+Narrator: Hasilnya? Keempat ribu mobil menyerbu rute yang sama, melintasi dua jembatan sempit sekaligus!
+Narrator: Sekarang masing-masing jembatan menampung empat ribu mobil, artinya memakan waktu empat puluh menit di jembatan pertama, nol menit di jalan pintas, lalu empat puluh menit lagi di jembatan kedua.
+Narrator: Total waktu tempuh seluruh kota melompat dari enam puluh lima menit menjadi delapan puluh menit!
+Narrator: Nambah jalan gratis tanpa biaya malah merugikan setiap manusia sebanyak lima belas menit setiap pagi.
+Narrator: Inilah yang disebut Paradoks Braess, ditemukan matematikawan Jerman bernama Dietrich Braess pada tahun 1968.
+Narrator: Bukan cuma hitung-hitungan di papan tulis. Setahun kemudian, pada 1969, kota Stuttgart di Jerman membuka ruas jalan baru di pusat kota demi mengurai kemacetan.
+Narrator: Anehnya, lalu lintas justru berubah jadi neraka. Baru setelah pemerintah menyerah dan menutup kembali jalan baru itu, arus kendaraan kembali lancar!
+Narrator: Hal serupa pernah terjadi di New York saat peringatan Hari Bumi tahun 1990. Jalan sibuk Empat Puluh Dua ditutup total untuk festival.
+Narrator: Koran-koran meramalkan hari kiamat lalu lintas. Eh, begitu jalan ditutup, mobil-mobil menyebar rapi ke jalur lain dan kemacetan kawasan itu justru menurun drastis.
+Narrator: Mirip banget seperti jalan tikus di gang komplek saat jam pulang kantor di Jakarta: satu motor nemu celah, lima ratus motor ikut masuk, akhirnya dua arah mengunci rapat sambil klakson-klaksonan!
+Narrator: Jadi, kadang mengunci satu jalan pintas justru menyelamatkan seluruh jaringan.
+Narrator: Tapi bagaimana jika jalannya cuma satu lajur lurus, tanpa jalan pintas, tanpa lampu merah, dan tanpa kecelakaan sama sekali? Seharusnya lancar selamanya, kan?
+Narrator: Ternyata salah besar. Jawabannya dibuktikan eksperimen gila di Jepang berikut ini.

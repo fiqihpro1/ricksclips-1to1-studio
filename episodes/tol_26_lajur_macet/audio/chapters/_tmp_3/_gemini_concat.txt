@@ -1,0 +1,5 @@
+file 'C:/Users/WINDOWS 11/Downloads/Praktikum Database/ricksclips-1to1-studio/episodes/tol_26_lajur_macet/audio/chapters/_tmp_3/_gemini_chunk_000.wav'
+file 'C:/Users/WINDOWS 11/Downloads/Praktikum Database/ricksclips-1to1-studio/episodes/tol_26_lajur_macet/audio/chapters/_tmp_3/_gemini_gap.wav'
+file 'C:/Users/WINDOWS 11/Downloads/Praktikum Database/ricksclips-1to1-studio/episodes/tol_26_lajur_macet/audio/chapters/_tmp_3/_gemini_chunk_001.wav'
+file 'C:/Users/WINDOWS 11/Downloads/Praktikum Database/ricksclips-1to1-studio/episodes/tol_26_lajur_macet/audio/chapters/_tmp_3/_gemini_gap.wav'
+file 'C:/Users/WINDOWS 11/Downloads/Praktikum Database/ricksclips-1to1-studio/episodes/tol_26_lajur_macet/audio/chapters/_tmp_3/_gemini_chunk_002.wav'

@@ -1,0 +1,51 @@
+# Secrets & local credentials (NEVER commit!)
+.env
+.env.*
+!.env.example
+*secret*
+*cookie*
+*credentials*
+
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+npm_install.log
+*.log
+
+# Heavy rendered outputs, bundles & Blender temp files
+out/
+episodes/*/out/
+episodes/*/bundle*/
+episodes/**/audio/_*
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.mp4
+*.mov
+*.mkv
+*.blend
+*.blend1
+*.blend2
+*.hdr
+*.exr
+*.glb
+*.gltf
+
+# Large downloaded external 3D/HDRI/SFX/BGM packs (fetch locally via scripts)
+public/photoreal_assets/
+public/game_assets/
+public/models/
+public/hdri/
+public/hdris/
+public/textures/
+public/assets/
+assets/sfx/
+assets/bgm/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini

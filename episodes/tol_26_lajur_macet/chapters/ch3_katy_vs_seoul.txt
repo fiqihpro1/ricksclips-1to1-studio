@@ -1,0 +1,26 @@
+Narrator: Selamat datang di Katy Freeway, bagian dari jalur Interstate 10 di kota Houston, Amerika Serikat.
+Narrator: Antara tahun 2003 hingga 2008, otoritas transportasi Texas menggelontorkan biaya sekitar dua koma delapan miliar dolar Amerika—atau kurang lebih empat puluh lima triliun rupiah—untuk memperlebar ruas sepanjang sembilan belas kilometer ini.
+Narrator: Di titik terlebarnya, Katy Freeway menggila sampai dua puluh enam lajur jika digabung antara jalur utama, jalur khusus berbayar, dan jalan akses sampingnya!
+Narrator: Secara logika awam, aspal selebar itu seharusnya memusnahkan kemacetan selamanya. Awalnya memang terasa lega sebentar.
+Narrator: Tapi begitu data pemantauan dianalisis beberapa tahun kemudian, termasuk oleh laporan City Observatory berbasis data Houston TranStar, angkanya justru bikin pejabat transportasi tepok jidat.
+Narrator: Waktu tempuh perjalanan pagi hari malah naik tiga puluh persen lebih lama dibandingkan sebelum pelebaran!
+Narrator: Dan jam pulang kerja sore hari? Melonjak makin parah hingga lima puluh lima persen lebih lama!
+Budi: Empat puluh lima triliun rupiah cuma buat bikin tempat parkir terlebar di dunia ya, Bang?
+Narrator: Kenapa bencana ini bisa terjadi? Ada dua mesin utama yang bekerja diam-diam.
+Narrator: Pertama adalah hukum besi ekonomi transportasi bernama Induced Demand, atau permintaan yang terpicu.
+Narrator: Pada tahun 2011, dua ekonom Gilles Duranton dan Matthew Turner membuktikan Hukum Fundamental Kemacetan Jalan di Amerika dengan angka elastisitas mendekati satu koma nol.
+Narrator: Artinya, setiap kali kota menambah kapasitas lajur jalan sebesar sepuluh persen, volume kendaraan di jalan itu akan ikut membengkak sekitar sepuluh persen juga!
+Narrator: Begitu tol terasa lancar sesaat, orang yang tadinya naik bus pindah bawa mobil. Warga yang tadinya kerja dekat kantor berani pindah ke perumahan pinggir kota yang murah. Orang yang tadinya berangkat pagi sekali jadi berangkat bersamaan.
+Narrator: Kapasitas baru pun habis ditelan kendaraan baru, dan macet kembali tepat seperti semula—hanya saja sekarang jumlah mobil yang terjebak jauh lebih banyak!
+Narrator: Kedua adalah efek pindah lajur lintas jalur. Bayangkan seorang pengemudi berada di lajur paling kiri, lalu sadar gerbang keluarnya ada di ujung kanan melewati belasan lajur penuh mobil.
+Narrator: Satu kali memotong jalur saja memicu lima mobil di belakang menginjak rem, melahirkan puluhan gelombang hantu Sugiyama sekaligus! Belum lagi semua arus tetap mencekik di titik gerbang keluar yang sempit.
+Narrator: Sekarang mari terbang ke arah sebaliknya: Seoul, Korea Selatan, tahun 2003.
+Narrator: Di jantung kota Seoul, berdiri jalan tol layang enam lajur Cheonggyecheon sepanjang lima koma delapan kilometer yang membungkus sungai bersejarah di bawahnya.
+Narrator: Setiap hari, sekitar seratus dua puluh ribu hingga seratus enam puluh delapan ribu kendaraan melintasi koridor padat itu.
+Narrator: Wali kota Seoul saat itu mengambil keputusan paling gila: meruntuhkan total jalan tol layang tersebut dan membongkar beton penutup sungainya!
+Narrator: Para pengkritik yakin seratus persen kota Seoul akan lumpuh menjadi lautan klakson abadi.
+Narrator: Proyek pembongkaran dan restorasi berjalan dari Juli 2003 sampai Oktober 2005. Tapi kiamat macet itu tidak pernah datang!
+Narrator: Fenomena kebalikan Induced Demand bekerja nyata, dikenal sebagai Traffic Evaporation atau penguapan lalu lintas.
+Narrator: Sebagian mobil tidak berpindah ke jalan sebelah lalu bikin macet baru, melainkan menghilang dari jalan raya karena pemerintah langsung menyiapkan jalur bus cepat BRT serta memperkuat jaringan kereta bawah tanah!
+Narrator: Jutaan komuter sadar bahwa naik bus cepat di jalur khusus dan kereta yang tepat waktu jauh lebih cepat daripada duduk terjebak di setir.
+Narrator: Hasilnya? Di lokasi yang dulu dipenuhi asap knalpot dan beton kelabu, kini mengalir sungai biru bersih sepanjang lima koma delapan empat kilometer, suhu kawasan kota turun, dan masyarakat justru bergerak lebih efisien.

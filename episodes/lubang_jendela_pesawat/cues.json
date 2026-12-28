@@ -1,0 +1,337 @@
+[
+ {
+  "f": 0,
+  "sfx": "artisticdude_swishes__swish_1",
+  "db": -12
+ },
+ {
+  "f": 0,
+  "sfx": "kenney_interface__glass_001",
+  "db": -14
+ },
+ {
+  "f": 34,
+  "sfx": "kenney_interface__drop_001",
+  "db": -14
+ },
+ {
+  "f": 65,
+  "sfx": "universal_combat_scifi__prop_plane",
+  "db": -20
+ },
+ {
+  "f": 87,
+  "sfx": "kenney_rpg__creak1",
+  "db": -16
+ },
+ {
+  "f": 115,
+  "sfx": "artisticdude_swishes__swish_2",
+  "db": -14
+ },
+ {
+  "f": 148,
+  "sfx": "kenney_interface__glass_002",
+  "db": -16
+ },
+ {
+  "f": 182,
+  "sfx": "kenney_interface__switch_004",
+  "db": -13
+ },
+ {
+  "f": 214,
+  "sfx": "kenney_interface__drop_001",
+  "db": -15
+ },
+ {
+  "f": 230,
+  "sfx": "artisticdude_swishes__swish_10",
+  "db": -13
+ },
+ {
+  "f": 262,
+  "sfx": "kenney_interface__error_004",
+  "db": -16
+ },
+ {
+  "f": 289,
+  "sfx": "kenney_interface__glass_001",
+  "db": -14
+ },
+ {
+  "f": 322,
+  "sfx": "record_scratch__160909_raccoonanimator_scratch_speed",
+  "db": -15
+ },
+ {
+  "f": 350,
+  "sfx": "ez_boings__bing_02",
+  "db": -15
+ },
+ {
+  "f": 378,
+  "sfx": "artisticdude_swishes__swish_11",
+  "db": -12
+ },
+ {
+  "f": 403,
+  "sfx": "artisticdude_swishes__swish_12",
+  "db": -13
+ },
+ {
+  "f": 433,
+  "sfx": "kenney_rpg__cloth2",
+  "db": -16
+ },
+ {
+  "f": 464,
+  "sfx": "kenney_impact__impactsoft_medium_001",
+  "db": -14
+ },
+ {
+  "f": 484,
+  "sfx": "kevin_rimshot__kdum_keesh",
+  "db": -16
+ },
+ {
+  "f": 497,
+  "sfx": "artisticdude_swishes__swish_1",
+  "db": -13
+ },
+ {
+  "f": 523,
+  "sfx": "kenney_rpg__clothbelt",
+  "db": -15
+ },
+ {
+  "f": 551,
+  "sfx": "kenney_impact__impactsoft_medium_001",
+  "db": -13
+ },
+ {
+  "f": 565,
+  "sfx": "kenney_interface__tick_002",
+  "db": -13
+ },
+ {
+  "f": 583,
+  "sfx": "aeva_boing__boing",
+  "db": -16
+ },
+ {
+  "f": 603,
+  "sfx": "artisticdude_swishes__swish_2",
+  "db": -13
+ },
+ {
+  "f": 626,
+  "sfx": "kenney_interface__drop_001",
+  "db": -14
+ },
+ {
+  "f": 651,
+  "sfx": "kenney_rpg__cloth2",
+  "db": -15
+ },
+ {
+  "f": 667,
+  "sfx": "universal_combat_scifi__prop_plane",
+  "db": -17
+ },
+ {
+  "f": 694,
+  "sfx": "artisticdude_swishes__swish_10",
+  "db": -13
+ },
+ {
+  "f": 712,
+  "sfx": "kenney_rpg__creak1",
+  "db": -13
+ },
+ {
+  "f": 745,
+  "sfx": "kenney_rpg__clothbelt",
+  "db": -16
+ },
+ {
+  "f": 761,
+  "sfx": "kenney_interface__tick_002",
+  "db": -12
+ },
+ {
+  "f": 779,
+  "sfx": "kenney_interface__tick_002",
+  "db": -12
+ },
+ {
+  "f": 797,
+  "sfx": "kenney_interface__tick_002",
+  "db": -11
+ },
+ {
+  "f": 824,
+  "sfx": "joedeshon_slide_whistle__79671_joedeshon_slide_whistle_down_01",
+  "db": -18
+ },
+ {
+  "f": 854,
+  "sfx": "artisticdude_swishes__swish_11",
+  "db": -13
+ },
+ {
+  "f": 882,
+  "sfx": "kenney_interface__click_002",
+  "db": -14
+ },
+ {
+  "f": 916,
+  "sfx": "kenney_impact__impactsoft_medium_001",
+  "db": -15
+ },
+ {
+  "f": 951,
+  "sfx": "artisticdude_swishes__swish_12",
+  "db": -13
+ },
+ {
+  "f": 973,
+  "sfx": "kenney_interface__drop_001",
+  "db": -14
+ },
+ {
+  "f": 1004,
+  "sfx": "kenney_interface__confirmation_002",
+  "db": -16
+ },
+ {
+  "f": 1029,
+  "sfx": "kenney_interface__question_002",
+  "db": -13
+ },
+ {
+  "f": 1069,
+  "sfx": "artisticdude_swishes__swish_1",
+  "db": -12
+ },
+ {
+  "f": 1104,
+  "sfx": "kenney_interface__click_002",
+  "db": -13
+ },
+ {
+  "f": 1127,
+  "sfx": "kenney_interface__glass_001",
+  "db": -14
+ },
+ {
+  "f": 1155,
+  "sfx": "kenney_interface__confirmation_002",
+  "db": -17
+ },
+ {
+  "f": 1175,
+  "sfx": "artisticdude_swishes__swish_2",
+  "db": -15
+ },
+ {
+  "f": 1217,
+  "sfx": "artisticdude_swishes__swish_10",
+  "db": -16
+ },
+ {
+  "f": 1242,
+  "sfx": "kenney_interface__tick_002",
+  "db": -16
+ },
+ {
+  "f": 1281,
+  "sfx": "kenney_interface__glass_002",
+  "db": -16
+ },
+ {
+  "f": 1311,
+  "sfx": "kenney_impact__impactsoft_heavy_002",
+  "db": -12
+ },
+ {
+  "f": 1337,
+  "sfx": "kenney_rpg__metallatch",
+  "db": -15
+ },
+ {
+  "f": 1376,
+  "sfx": "kenney_interface__switch_004",
+  "db": -16
+ },
+ {
+  "f": 1409,
+  "sfx": "artisticdude_swishes__swish_11",
+  "db": -15
+ },
+ {
+  "f": 1442,
+  "sfx": "rubberduck_water_40__splash_04",
+  "db": -19
+ },
+ {
+  "f": 1494,
+  "sfx": "kenney_interface__confirmation_002",
+  "db": -16
+ },
+ {
+  "f": 1507,
+  "sfx": "artisticdude_swishes__swish_12",
+  "db": -14
+ },
+ {
+  "f": 1529,
+  "sfx": "kenney_rpg__cloth2",
+  "db": -13
+ },
+ {
+  "f": 1548,
+  "sfx": "kenney_rpg__cloth2",
+  "db": -14
+ },
+ {
+  "f": 1582,
+  "sfx": "kenney_interface__drop_001",
+  "db": -14
+ },
+ {
+  "f": 1603,
+  "sfx": "artisticdude_swishes__swish_1",
+  "db": -13
+ },
+ {
+  "f": 1615,
+  "sfx": "aeva_boing__boing",
+  "db": -16
+ },
+ {
+  "f": 1649,
+  "sfx": "rubberduck_water_40__splash_04",
+  "db": -11
+ },
+ {
+  "f": 1669,
+  "sfx": "ez_boings__bing_02",
+  "db": -14
+ },
+ {
+  "f": 1684,
+  "sfx": "artisticdude_swishes__swish_2",
+  "db": -16
+ },
+ {
+  "f": 1703,
+  "sfx": "kenney_interface__glass_001",
+  "db": -14
+ },
+ {
+  "f": 1730,
+  "sfx": "kenney_interface__glass_002",
+  "db": -16
+ }
+]

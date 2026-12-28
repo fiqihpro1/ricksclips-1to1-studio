@@ -1,0 +1,13 @@
+{
+  "shots": [
+    { "a": 0,   "label": "s01_station_hook" },
+    { "a": 36,  "label": "s02_macro_poster" },
+    { "a": 129, "label": "s03_ots_mocker" },
+    { "a": 281, "label": "s04_topdown_storm" },
+    { "a": 425, "label": "s05_ballast_cutaway" },
+    { "a": 543, "label": "s06a_track_pov" },
+    { "a": 634, "label": "s06b_payoff_loop" }
+  ],
+  "xfade": [],
+  "planned": [[281, 424], [543, 633], [656, 672]]
+}

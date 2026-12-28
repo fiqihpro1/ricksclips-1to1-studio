@@ -1,0 +1,64 @@
+{
+  "generated_on": "2026-12-20",
+  "upcoming_week": {
+    "week_start": "2026-12-27",
+    "week_end": "2027-01-02"
+  },
+  "format_scope": "youtube_long_only",
+  "channel_id": "UC5l1ji6d5uryb_IzhrICYWA",
+  "channel_snapshot": {
+    "status": "ok",
+    "channel_title": "KotakLogika - Videos",
+    "format_scope": "youtube_long_only",
+    "long_count": 1,
+    "videos": [
+      {
+        "id": "WvSZLl9Qz90",
+        "title": "Kenapa Meja Kafe Goyang? Bukti Fisika CERN 2005",
+        "view_count": 2,
+        "duration": 196,
+        "url": "https://www.youtube.com/watch?v=WvSZLl9Qz90"
+      }
+    ]
+  },
+  "existing_episodes": [
+    "ac_mobil_bau",
+    "cermin_lift",
+    "denda_telat",
+    "gedung_4t_leleh_mobil",
+    "jembatan_1940_flutter",
+    "jembatan_angin_90m",
+    "jembatan_london_3hari",
+    "penutup_mata_bajak_laut",
+    "spike_effect",
+    "tiga_blunder_miliaran",
+    "tiga_proyek_miliaran",
+    "tuang_galon_vortex",
+    "universal_showcase",
+    "world_showcase",
+    "world_showcase_v6"
+  ],
+  "available_3d_presets": [
+    "prehistoric_jungle",
+    "medieval_castle",
+    "pirate_stormy_sea",
+    "traditional_market",
+    "desert_caravan",
+    "snow_mountain",
+    "tropical_beach",
+    "modern_metro_cafe",
+    "scifi_space_station"
+  ],
+  "learning_memory_files": [
+    "C:\\Users\\WINDOWS 11\\Videos\\DioramaShorts\\CHANNEL_LEARNING_MEMORY.json",
+    "C:\\Users\\WINDOWS 11\\Videos\\DioramaShorts\\LEARNING_RULES.md"
+  ],
+  "required_deliverables": [
+    "YouTube Long (16:9, 8-12 min) performance diagnosis ONLY — no Shorts analysis",
+    "3 analyzed YouTube Long (8-12 min, 16:9) video concepts with curiosity gap, mechanism proof, retention curve & 3-act/5-act chapter outline",
+    "Title + 1280x720 Thumbnail pairing for each concept (checked for mobile truncation <=40-55 chars, zero duplicated text, strong visual contrast)",
+    "Hook scripts (first 30 seconds) using proven formulas + SEO description/tags/keywords + pinned dividing-question comment",
+    "Long-to-Long binge-loop strategy (end-screen next-video pairing, playlist series, pinned link — NO Shorts)",
+    "Day-by-day YouTube Long production & upload calendar (Sunday through Saturday) using 'ricksclips long id: <topic>'"
+  ]
+}

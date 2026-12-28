@@ -1,0 +1,80 @@
+{
+  "total_words": 1879,
+  "final_dur_s": 572.88,
+  "final_frames": 17196,
+  "wps": 3.28,
+  "chapters": [
+    {
+      "id": "ch0_hook",
+      "title": "Bongkar Tol Malah Lancar?",
+      "raw_start_s": 0.0,
+      "raw_dur_s": 53.591,
+      "word_count": 141,
+      "start_s": 0.0,
+      "end_s": 42.14,
+      "start_f": 0,
+      "end_f": 1264,
+      "mmss": "00:00"
+    },
+    {
+      "id": "ch1_braess_stuttgart",
+      "title": "Jebakan Matematika Jalan Pintas",
+      "raw_start_s": 53.831,
+      "raw_dur_s": 175.154,
+      "word_count": 462,
+      "start_s": 42.7,
+      "end_s": 178.42,
+      "start_f": 1281,
+      "end_f": 5353,
+      "mmss": "00:42"
+    },
+    {
+      "id": "ch2_sugiyama_ring",
+      "title": "Eksperimen 22 Mobil Melingkar",
+      "raw_start_s": 229.225,
+      "raw_dur_s": 139.287,
+      "word_count": 377,
+      "start_s": 178.42,
+      "end_s": 286.94,
+      "start_f": 5353,
+      "end_f": 8608,
+      "mmss": "02:58"
+    },
+    {
+      "id": "ch3_katy_vs_seoul",
+      "title": "Misteri Tol 26 Lajur",
+      "raw_start_s": 368.751,
+      "raw_dur_s": 234.622,
+      "word_count": 543,
+      "start_s": 287.12,
+      "end_s": 464.12,
+      "start_f": 8614,
+      "end_f": 13924,
+      "mmss": "04:47"
+    },
+    {
+      "id": "ch4_solusi_kota",
+      "title": "Solusi Nyata Bikin Lancar",
+      "raw_start_s": 603.614,
+      "raw_dur_s": 93.341,
+      "word_count": 231,
+      "start_s": 464.34,
+      "end_s": 533.14,
+      "start_f": 13930,
+      "end_f": 15994,
+      "mmss": "07:44"
+    },
+    {
+      "id": "ch5_outro",
+      "title": "Pertanyaan Debat Macet",
+      "raw_start_s": 697.194,
+      "raw_dur_s": 49.816,
+      "word_count": 125,
+      "start_s": 533.32,
+      "end_s": 572.78,
+      "start_f": 16000,
+      "end_f": 17183,
+      "mmss": "08:53"
+    }
+  ]
+}

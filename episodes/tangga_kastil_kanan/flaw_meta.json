@@ -1,0 +1,13 @@
+{
+  "shots": [
+    { "a": 0,   "label": "s01_courtyard_hook" },
+    { "a": 36,  "label": "s02_macro_blueprint" },
+    { "a": 118, "label": "s03_mock_knight" },
+    { "a": 231, "label": "s04_night_siege" },
+    { "a": 332, "label": "s05_stair_cutaway" },
+    { "a": 455, "label": "s06a_attacker_pov" },
+    { "a": 530, "label": "s06b_payoff_reverse" }
+  ],
+  "xfade": [],
+  "planned": []
+}

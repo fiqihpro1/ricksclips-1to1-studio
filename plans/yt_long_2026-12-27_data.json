@@ -1,0 +1,80 @@
+{
+  "studio_version": "9.9",
+  "generated_on": "2026-12-27",
+  "upcoming_week": {
+    "week_start": "2027-01-03",
+    "week_end": "2027-01-09"
+  },
+  "format_scope": "youtube_long_only",
+  "channel_id": "UC5l1ji6d5uryb_IzhrICYWA",
+  "channel_snapshot": {
+    "status": "skipped",
+    "videos": []
+  },
+  "existing_episodes": [
+    "ac_mobil_bau",
+    "batu_rel_kereta",
+    "bentuk_penyelamat_roller_coaster",
+    "cermin_lift",
+    "denda_telat",
+    "eskalator_pegangan_cepat",
+    "gedung_4t_leleh_mobil",
+    "insting_bikin_nabrak",
+    "jebakan_tank_besi_silang",
+    "jembatan_1940_flutter",
+    "jembatan_angin_90m",
+    "jembatan_london_3hari",
+    "jendela_pesawat_kotak",
+    "kapal_1_derajat",
+    "kenapa_kereta_bawa_pasir",
+    "kota_hapus_semua_lampu_merah",
+    "lift_tanpa_lantai_4",
+    "lubang_jendela_pesawat",
+    "lubang_tutup_gorong",
+    "penutup_mata_bajak_laut",
+    "pintu_putar_mall",
+    "preview_v69",
+    "roket_5t_salah_ketik",
+    "spike_effect",
+    "tangga_kastil_kanan",
+    "tiga_blunder_miliaran",
+    "tiga_proyek_miliaran",
+    "tol_26_lajur_macet",
+    "tuang_galon_vortex",
+    "universal_showcase",
+    "warna_paspor_4",
+    "world_showcase",
+    "world_showcase_v6"
+  ],
+  "available_3d_presets": [
+    "prehistoric_jungle",
+    "medieval_castle",
+    "pirate_stormy_sea",
+    "traditional_market",
+    "desert_caravan",
+    "snow_mountain",
+    "tropical_beach",
+    "modern_metro_cafe",
+    "scifi_space_station"
+  ],
+  "learning_memory_files": [
+    "C:\\Users\\WINDOWS 11\\Videos\\DioramaShorts\\CHANNEL_LEARNING_MEMORY.json",
+    "C:\\Users\\WINDOWS 11\\Videos\\DioramaShorts\\LEARNING_RULES.md"
+  ],
+  "viral_retention_rules_v99": {
+    "source_ref": "SK3d5000 1.8M Viral Animation Formula (https://youtu.be/-TWgV77eiWo)",
+    "rule_1_strange_first_frame_and_thumb": "Thumbnail & Frame 0 must look STRANGE (NOT pretty!) — pass the 1-second 'What is he doing?!' test.",
+    "rule_2_open_why_delayed_answer": "Open with a deliberate oddity that forces viewers to ask 'WHY?' and hold the true payoff answer until the final chapter.",
+    "rule_3_zero_dead_seconds": "Cut every slow/boring section; keep a fresh visual reveal, problem escalation, or physical 3D comedy gag arriving continuously.",
+    "rule_4_universal_everyday_tam_and_plain_title": "Choose universal everyday objects/experiences everyone knows (bridges, houses, boats, cars, planes, roads, trains, elevators, money) with dead-simple plain titles <=52c and ZERO jargon.",
+    "rule_5_two_number_single_variable_iteration": "Diagnose ONLY CTR/First-Impression + AVD/Retention (plus Topic TAM) and change ONE variable at a time — NEVER blame hashtags or upload timing."
+  },
+  "required_deliverables": [
+    "YouTube Long (16:9, 8-12 min) performance diagnosis ONLY using the 2-Number + Single-Variable framework — no Shorts analysis, no hashtag/posting-time excuses",
+    "3 analyzed YouTube Long (8-12 min, 16:9) video concepts on universal everyday mass-reach topics with strange-frame-0 spec, delayed-'WHY?' answer, zero-dead-seconds retention curve & 3-act/5-act chapter outline",
+    "Dead-simple Plain Title + Strange 1280x720 Thumbnail pairing for each concept (<=52 chars, zero jargon, zero duplicated text, passes 1-second curiosity test)",
+    "Hook scripts (first 30 seconds) planting an open 'WHY?' question + SEO description/tags/keywords + personal-experience pinned comment",
+    "Long-to-Long binge-loop strategy (end-screen next-video pairing, playlist series, pinned link — NO Shorts)",
+    "Day-by-day YouTube Long production & upload calendar (Sunday through Saturday) using 'ricksclips long id: <topic>'"
+  ]
+}

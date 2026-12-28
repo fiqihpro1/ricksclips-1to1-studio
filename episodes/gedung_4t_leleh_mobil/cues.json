@@ -1,0 +1,412 @@
+[
+ {
+  "f": 0,
+  "sfx": "artisticdude_swishes__swish_6",
+  "db": -8.5
+ },
+ {
+  "f": 1,
+  "sfx": "kenney_interface__switch_004",
+  "db": -12.0
+ },
+ {
+  "f": 16,
+  "sfx": "artisticdude_swishes__swish_2",
+  "db": -18.5
+ },
+ {
+  "f": 49,
+  "sfx": "antum_fire__fire_1",
+  "db": -15.0
+ },
+ {
+  "f": 60,
+  "sfx": "looneybits_car_door__door_closing",
+  "db": -17.0
+ },
+ {
+  "f": 85,
+  "sfx": "kenney_interface__select_005",
+  "db": -19.1
+ },
+ {
+  "f": 109,
+  "sfx": "kenney_interface__select_007",
+  "db": -21.7
+ },
+ {
+  "f": 131,
+  "sfx": "kenney_interface__select_003",
+  "db": -21.5
+ },
+ {
+  "f": 153,
+  "sfx": "artisticdude_swishes__swish_12",
+  "db": -18.5
+ },
+ {
+  "f": 177,
+  "sfx": "kenney_interface__select_006",
+  "db": -20.2
+ },
+ {
+  "f": 195,
+  "sfx": "artisticdude_swishes__swish_10",
+  "db": -21.0
+ },
+ {
+  "f": 218,
+  "sfx": "kenney_interface__select_004",
+  "db": -20.3
+ },
+ {
+  "f": 236,
+  "sfx": "kenney_digital__tone1",
+  "db": -19.5
+ },
+ {
+  "f": 254,
+  "sfx": "artisticdude_swishes__swish_10",
+  "db": -21.2
+ },
+ {
+  "f": 274,
+  "sfx": "artisticdude_swishes__swish_8",
+  "db": -18.9
+ },
+ {
+  "f": 297,
+  "sfx": "artisticdude_swishes__swish_5",
+  "db": -21.3
+ },
+ {
+  "f": 319,
+  "sfx": "kenney_interface__click_001",
+  "db": -18.9
+ },
+ {
+  "f": 338,
+  "sfx": "kenney_interface__select_004",
+  "db": -21.9
+ },
+ {
+  "f": 360,
+  "sfx": "ez_boings__bing_01_0",
+  "db": -15.5
+ },
+ {
+  "f": 382,
+  "sfx": "artisticdude_swishes__swish_11",
+  "db": -18.4
+ },
+ {
+  "f": 402,
+  "sfx": "kenney_interface__select_007",
+  "db": -18.7
+ },
+ {
+  "f": 422,
+  "sfx": "kenney_interface__select_002",
+  "db": -17.7
+ },
+ {
+  "f": 445,
+  "sfx": "artisticdude_swishes__swish_5",
+  "db": -21.7
+ },
+ {
+  "f": 468,
+  "sfx": "artisticdude_swishes__swish_13",
+  "db": -21.7
+ },
+ {
+  "f": 491,
+  "sfx": "kenney_interface__click_005",
+  "db": -20.7
+ },
+ {
+  "f": 521,
+  "sfx": "looneybits_car_door__door_opening",
+  "db": -17.0
+ },
+ {
+  "f": 538,
+  "sfx": "kenney_interface__select_003",
+  "db": -20.1
+ },
+ {
+  "f": 559,
+  "sfx": "kenney_interface__tick_001",
+  "db": -20.7
+ },
+ {
+  "f": 577,
+  "sfx": "kenney_interface__select_007",
+  "db": -19.2
+ },
+ {
+  "f": 595,
+  "sfx": "kenney_digital__highup",
+  "db": -20.9
+ },
+ {
+  "f": 620,
+  "sfx": "kenney_interface__select_003",
+  "db": -19.5
+ },
+ {
+  "f": 643,
+  "sfx": "kenney_interface__select_002",
+  "db": -17.8
+ },
+ {
+  "f": 666,
+  "sfx": "kenney_digital__highup",
+  "db": -18.0
+ },
+ {
+  "f": 684,
+  "sfx": "kenney_interface__tick_002",
+  "db": -19.7
+ },
+ {
+  "f": 704,
+  "sfx": "kenney_interface__click_004",
+  "db": -21.3
+ },
+ {
+  "f": 740,
+  "sfx": "looneybits_car_door__door_opening",
+  "db": -17.0
+ },
+ {
+  "f": 749,
+  "sfx": "antum_fire__fire_1",
+  "db": -15.0
+ },
+ {
+  "f": 772,
+  "sfx": "antum_fire__fire_1",
+  "db": -15.0
+ },
+ {
+  "f": 791,
+  "sfx": "kenney_digital__tone1",
+  "db": -19.7
+ },
+ {
+  "f": 809,
+  "sfx": "looneybits_car_door__door_closing",
+  "db": -17.0
+ },
+ {
+  "f": 815,
+  "sfx": "looneybits_car_door__door_closing",
+  "db": -17.0
+ },
+ {
+  "f": 839,
+  "sfx": "ez_boings__bung_01",
+  "db": -15.5
+ },
+ {
+  "f": 859,
+  "sfx": "kenney_digital__highup",
+  "db": -19.0
+ },
+ {
+  "f": 880,
+  "sfx": "artisticdude_swishes__swish_13",
+  "db": -21.1
+ },
+ {
+  "f": 898,
+  "sfx": "kenney_interface__select_003",
+  "db": -21.8
+ },
+ {
+  "f": 923,
+  "sfx": "artisticdude_swishes__swish_13",
+  "db": -19.0
+ },
+ {
+  "f": 944,
+  "sfx": "kenney_interface__select_007",
+  "db": -18.5
+ },
+ {
+  "f": 962,
+  "sfx": "kenney_interface__select_007",
+  "db": -20.1
+ },
+ {
+  "f": 991,
+  "sfx": "antum_fire__fire_1",
+  "db": -15.0
+ },
+ {
+  "f": 1001,
+  "sfx": "ez_boings__bing_02",
+  "db": -15.5
+ },
+ {
+  "f": 1029,
+  "sfx": "kenney_interface__select_001",
+  "db": -21.8
+ },
+ {
+  "f": 1048,
+  "sfx": "kenney_interface__select_007",
+  "db": -17.6
+ },
+ {
+  "f": 1071,
+  "sfx": "kenney_interface__select_006",
+  "db": -21.3
+ },
+ {
+  "f": 1090,
+  "sfx": "kenney_digital__highup",
+  "db": -22.0
+ },
+ {
+  "f": 1111,
+  "sfx": "kenney_interface__tick_002",
+  "db": -17.6
+ },
+ {
+  "f": 1131,
+  "sfx": "kenney_interface__tick_002",
+  "db": -18.7
+ },
+ {
+  "f": 1156,
+  "sfx": "kenney_interface__tick_002",
+  "db": -21.8
+ },
+ {
+  "f": 1177,
+  "sfx": "kenney_interface__click_001",
+  "db": -19.3
+ },
+ {
+  "f": 1200,
+  "sfx": "kenney_interface__select_008",
+  "db": -19.4
+ },
+ {
+  "f": 1220,
+  "sfx": "kenney_interface__click_002",
+  "db": -21.5
+ },
+ {
+  "f": 1245,
+  "sfx": "kenney_interface__select_005",
+  "db": -17.5
+ },
+ {
+  "f": 1265,
+  "sfx": "kenney_interface__click_002",
+  "db": -21.5
+ },
+ {
+  "f": 1284,
+  "sfx": "kenney_digital__tone1",
+  "db": -20.7
+ },
+ {
+  "f": 1318,
+  "sfx": "antum_fire__fire_1",
+  "db": -15.0
+ },
+ {
+  "f": 1332,
+  "sfx": "kenney_interface__select_003",
+  "db": -18.4
+ },
+ {
+  "f": 1350,
+  "sfx": "kenney_interface__tick_004",
+  "db": -20.6
+ },
+ {
+  "f": 1375,
+  "sfx": "kenney_interface__click_005",
+  "db": -21.1
+ },
+ {
+  "f": 1395,
+  "sfx": "artisticdude_swishes__swish_12",
+  "db": -20.0
+ },
+ {
+  "f": 1417,
+  "sfx": "antum_fire__fire_1",
+  "db": -15.0
+ },
+ {
+  "f": 1435,
+  "sfx": "kenney_interface__click_002",
+  "db": -20.5
+ },
+ {
+  "f": 1456,
+  "sfx": "kenney_digital__tone1",
+  "db": -19.6
+ },
+ {
+  "f": 1473,
+  "sfx": "looneybits_car_door__door_closing",
+  "db": -17.0
+ },
+ {
+  "f": 1506,
+  "sfx": "kenney_impact__impactmetal_heavy_003",
+  "db": -11.5
+ },
+ {
+  "f": 1522,
+  "sfx": "kenney_digital__highup",
+  "db": -18.5
+ },
+ {
+  "f": 1544,
+  "sfx": "kenney_interface__select_002",
+  "db": -20.0
+ },
+ {
+  "f": 1563,
+  "sfx": "kenney_interface__select_004",
+  "db": -19.0
+ },
+ {
+  "f": 1588,
+  "sfx": "kenney_interface__select_005",
+  "db": -18.2
+ },
+ {
+  "f": 1606,
+  "sfx": "kenney_digital__tone1",
+  "db": -21.7
+ },
+ {
+  "f": 1628,
+  "sfx": "yaroslav_car_pass__car1",
+  "db": -17.0
+ },
+ {
+  "f": 1634,
+  "sfx": "antum_fire__fire_1",
+  "db": -15.0
+ },
+ {
+  "f": 1650,
+  "sfx": "artisticdude_swishes__swish_10",
+  "db": -17.6
+ },
+ {
+  "f": 1670,
+  "sfx": "artisticdude_swishes__swish_9",
+  "db": -18.9
+ }
+]

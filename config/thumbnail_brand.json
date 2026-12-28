@@ -1,0 +1,39 @@
+{
+  "brand_name": "RicksClips Studio v7.6 Locked Thumbnail Identity",
+  "version": "1.0",
+  "font_path": "public/fonts/Montserrat-ExtraBold.ttf",
+  "colors": {
+    "text_primary": "#FEFEFE",
+    "text_highlight": "#FACC15",
+    "stroke": "#18121E",
+    "accent_danger": "#EF4444",
+    "accent_cool": "#38BDF8",
+    "brand_bar": "#FACC15",
+    "vignette_rgb": [14, 16, 28]
+  },
+  "grading": {
+    "contrast": 1.18,
+    "saturation": 1.24,
+    "sharpness": 1.32,
+    "brightness": 1.04,
+    "vignette_strength": 0.42
+  },
+  "short": {
+    "width": 1080,
+    "height": 1920,
+    "font_size": 124,
+    "stroke_ratio": 0.14,
+    "top_band_y_ratio": 0.115,
+    "brand_bar_height": 0,
+    "safe_bottom_px": 420
+  },
+  "long": {
+    "width": 1280,
+    "height": 720,
+    "font_size": 98,
+    "stroke_ratio": 0.14,
+    "top_band_y_ratio": 0.08,
+    "text_x_ratio": 0.06,
+    "brand_bar_height": 0
+  }
+}

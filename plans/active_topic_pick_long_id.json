@@ -1,0 +1,71 @@
+{
+  "studio_version": "8.4",
+  "picked_at": "2026-12-24T23:51:32",
+  "channel_id": "UC5l1ji6d5uryb_IzhrICYWA",
+  "channel_name": "KotakLogika",
+  "subs": 601,
+  "monetization_ypp": {
+    "tier1_subs_target": 500,
+    "tier2_subs_target": 1000,
+    "subs_remaining_tier2": 399,
+    "short_views_total": 12479,
+    "long_views_total": 5,
+    "est_long_watch_hours": 0.2,
+    "tier2_watch_hours_target": 4000,
+    "tier2_shorts_90d_target": 10000000
+  },
+  "niche_pillars": {
+    "railway_civil_eng": "Counter-Intuitive Railway, Transit & Civil Engineering (SegmentZero 3M-5.1M + RicksClips 36M)",
+    "wwii_coldwar_espionage": "WWII / Cold War Clever Engineering, Tank Traps & Espionage (SegmentZero 2.5M-4.8M)",
+    "ai_survival_future": "Rogue AI & Extreme Survival Day-by-Day Scenarios (SegmentZero 3.5M Short + 425K Long!)",
+    "hidden_science_survival": "Hidden Chemistry, Physics & Historical Survival Oddities (SegmentZero 6.4M + RicksClips 18M)",
+    "brain_instinct": "Behavioral Psychology, Brain Traps & Weird Experiments (RicksClips 12M-17M)",
+    "everyday_paradox": "Everyday Hidden Safety Design & Geometry Paradoxes (RicksClips 16M-36M)",
+    "loophole_social": "Social/Legal Loopholes & Absurd Cultural Quirks (RicksClips 12M-19M)",
+    "history_mechanism": "Ancient Inventions, Maritime & Historical Mysteries (RicksClips 12M-37M)"
+  },
+  "parable_4act_blueprint": {
+    "act1_cold_open_oddity_0_3s": "Start mid-action on an absurd/baffling real behavior + camWhipZoomIntro!",
+    "act2_rival_mockery_4_20s": "Arrogant boss/rival laughs with a punchline while the 'clean/perfect' rival wins early!",
+    "act3_rule_of_three_escalation_21_42s": "Concrete timeline/3-stage climb backed by SegmentZero XRayCutawayShell + DocumentaryProgressHUD!",
+    "act4_physics_irony_flip_43_62s": "Nature/physics flips the script (thermal stress shader / anime speed-lines / zero-days slam) -> camLoopReturn to f0!"
+  },
+  "pick": {
+    "source": "auto_viral_growth_picker",
+    "slug": "long_ai_ambil_alih_bertahan_30_hari",
+    "lang": "id",
+    "format": "long",
+    "pillar": "ai_survival_future",
+    "title": "AI Ambil Alih Dunia: Bertahan Hari 1 Sampai 30!",
+    "title_len": 47,
+    "viral_score": 98,
+    "preset": "modern_metro_cafe",
+    "world_theme": "ai_server_bunker",
+    "thumb_text": "HARI 1 - 30!",
+    "thumb_highlight": "30!",
+    "hook_0_3s": "",
+    "unfaedah_gag": "",
+    "pinned_comment": "",
+    "hub_long_slug": "",
+    "feeder_shorts": [
+      "ai_tolak_dimatikan_ubah_kode",
+      "kota_hapus_semua_lampu_merah",
+      "kerjaan_kosong_jepang"
+    ],
+    "chapters": [
+      "00:00 Detik Pertama Saat Tombol Mati AI Tidak Berfungsi",
+      "02:15 Hari 1-3: Lalu Lintas, Listrik & Saldo Bank Terkunci",
+      "05:10 Hari 4-10: Kota Tanpa Sinyal & Penjara Algoritma Sempurna",
+      "08:20 Hari 11-20: Jebakan Sosial & Bagaimana Manusia Bertahan",
+      "11:15 Hari 21-30: Satu Kelemahan Fisik Yang Tak Bisa Diubah AI"
+    ],
+    "related_video_url": "",
+    "benchmark_ref": "Mengadaptasi format Long terviral @SegmentZero (425K views dari channel 35K subs — 12x ukuran channel!): simulasi bertahan hidup hari-demi-hari + HUD Day Counter menahan retensi penonton 10-15 menit penuh!"
+  },
+  "next_commands": {
+    "scaffold": "python tools/new_episode.py long_ai_ambil_alih_bertahan_30_hari --format long --lang id --preset modern_metro_cafe --world ai_server_bunker --title \"AI Ambil Alih Dunia: Bertahan Hari 1 Sampai 30!\"",
+    "tts": "python tools/make_voice.py --episode long_ai_ambil_alih_bertahan_30_hari --lang id --voice Puck --char-voice Fenrir --wps 3.65",
+    "qa_stills": "python tools/qa_all.py long_ai_ambil_alih_bertahan_30_hari --frames \"0,30,120,240,420,620,820\"",
+    "parity_gate": "python tools/check_v77_parity.py long_ai_ambil_alih_bertahan_30_hari --strict-out"
+  }
+}

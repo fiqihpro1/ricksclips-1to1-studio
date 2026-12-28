@@ -1,0 +1,17 @@
+Narrator: Tiga, dua, satu, roket lima triliun ini meluncur mulus lalu meledak jadi kembang api!
+Narrator: Soalnya, cuma tiga puluh tujuh detik setelah lepas landas, bantingannya mendadak lepas kendali.
+Narrator: Banyak orang langsung nuduh itu sabotase musuh atau gara-gara satu salah ketik sepele.
+Komandan: Siapa yang lupa nekan tombol darurat nih?
+Narrator: Awalnya tim di ruang kendali cuma melongo bingung menatap layar penuh garis merah.
+Narrator: Padahal roket Ariane lima baru saja membawa empat satelit riset super mahal ke langit.
+Narrator: Anehnya, mesin utamanya sehat seratus persen tanpa satu pun baut longgar atau bocor.
+Narrator: Lalu siapa yang tega menyuruh roket seharga lima triliun itu membelok tajam sendiri?
+Narrator: Jawabannya bikin programmer mana pun ikut keringat dingin sepanjang malam.
+Narrator: Ternyata bukan typo huruf, melainkan satu baris kode lama yang lupa dimatikan.
+Narrator: Insinyurnya menyalin program navigasi dari roket versi empat yang terbang jauh lebih pelan.
+Narrator: Di dalam kode itu, kecepatan ditampung ke kotak angka kecil batas tiga puluh dua ribu.
+Narrator: Pas roket baru ngebut gila, angkanya meluber kayak ember mungil disiram air banjir.
+Narrator: Komputer utama dan cadangannya langsung tumbang bersamaan, lalu mengirim angka acak ke kemudi.
+Narrator: Semburan mesin pun membanting liar sampai tubuh roket patah dan meledak otomatis di udara.
+Insinyur: Lah, cuma lupa hapus satu blok kode?
+Narrator: Satu warisan kode lama merobek roket lima triliun tepat di detik tiga puluh tujuh.

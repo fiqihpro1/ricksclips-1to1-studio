@@ -1,0 +1,6 @@
+[
+  { "t0": 0.0,  "t1": 16.8, "file": "bgm-quirky-dog.mp3" },
+  { "t0": 16.8, "t1": 34.8, "file": "bgm-investigations.mp3" },
+  { "t0": 34.8, "t1": 43.2, "file": "bgm-volatile-reaction.mp3" },
+  { "t0": 43.2, "t1": 62.0, "file": "bgm-marty-gots-a-plan.mp3" }
+]

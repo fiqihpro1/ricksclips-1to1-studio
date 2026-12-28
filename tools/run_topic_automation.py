@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""
+Studio v9.9 Direct Topic, Universal-TAM & 1.8M Viral Retention Automation Runner (`tools/run_topic_automation.py`).
+
+MANDATORY Step 0 executed automatically whenever the user runs ANY video creation command:
+- `ricksclips id` / `ricksclips long id`
+- `ricksclips en` / `ricksclips long en`
+- `ricksclips` / `bikin short` / `viral short id` / `ricks clips`
+
+What it does automatically:
+1. Executes `tools/channel_growth_analyzer.py` for the requested language (`id` or `en`), auditing EVERY
+   uploaded Short & Long video live on YouTube across ALL 8 combined `@RicksClips3000` (10M–37M) +
+   `@SegmentZero` (2.5M–6.4M Shorts & 122K–425K Long!) viral niche pillars.
+2. Reads `plans/growth_state_<lang>.json` and selects the #1 highest-scoring FRESH viral topic (not yet
+   uploaded AND prioritizing episodes not yet rendered locally) for `--format short` or `--format long`.
+3. Matches the exact 3D Vast World (`world_theme` from the 14-world `MultiWorldStageBuilder` library),
+   `preset`, 4-Act SegmentZero × RicksClips Parable Blueprint, locked thumbnail pairing, 0–3s hook,
+   absurd 3D unfaedah comment-magnet gag, dividing `pinned_comment`, and companion YouTube `related_video` URL!
+4. Saves the active selection to `plans/active_topic_pick.json` (plus `plans/active_topic_pick_<format>_<lang>.json`).
+5. When `--scaffold` is passed, immediately creates the Studio v8.4 episode via `tools/new_episode.py`!
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+STUDIO = Path(__file__).resolve().parent.parent
+PLANS_DIR = STUDIO / "plans"
+ACTIVE_PICK_JSON = PLANS_DIR / "active_topic_pick.json"
+
+WORLD_KEYWORD_MAP: list[tuple[str, str, tuple[str, ...]]] = [
+    ("wwii_battlefield_trench", "medieval_castle", ("tank", "perang", "tentara", "bunker", "landak ceko", "czech", "wwii", "nazi", "trench", "sniper", "ditch")),
+    ("chemistry_science_lab", "modern_metro_cafe", ("nobel", "asam", "kimia", "lab", "aqua regia", "emas", "flask", "chemistry", "acid", "scientist", "dissolve")),
+    ("ai_server_bunker", "modern_metro_cafe", ("ai ", " ai", "server", "robot", "algoritma", "shutdown", "off switch", "takeover", "hacker", "autonomous", "kode")),
+    ("frozen_snow_town", "modern_metro_cafe", ("salju", "beku", "es ", "musim dingin", "rusia", "rumput kosong", "blackout", "snow", "frozen", "winter", "russia")),
+    ("ancient_palace_courtyard", "medieval_castle", ("istana", "kerajaan", "guci", "gempa", "kuno", "kaisar", "kuburan", "empire", "ancient", "palace", "castle", "dynasty")),
+    ("canyon_railroad_gorge", "modern_metro_cafe", ("kereta", "rel", "stasiun", "lokomotif", "pasir", "railroad", "train", "canyon", "track", "sand")),
+    ("amusement_park_coaster", "modern_metro_cafe", ("roller coaster", "wahana", "dufan", "loop", "bianglala", "coaster", "ferris", "amusement", "golf")),
+    ("prison_cell_atrium", "modern_metro_cafe", ("penjara", "napi", "sel", "sipir", "prison", "inmate", "cell", "jail", "pink")),
+    ("corporate_office_floor", "modern_metro_cafe", ("kantor", "bos", "gaji", "lembur", "kerja", "bengong", "office", "desk", "salary", "boss", "random", "angka")),
+    ("suburban_house_interior", "modern_metro_cafe", ("rumah", "sofa", "maling", "kamar", "perabot", "furniture", "burglar", "house", "living room")),
+    ("stormy_ocean_galleon", "pirate_storm_sea", ("kapal", "laut", "badai", "pelaut", "ombak", "bajak laut", "sailor", "ship", "ocean", "storm", "galleon", "wave")),
+    ("airport_runway_cabin", "modern_metro_cafe", ("pesawat", "bandara", "pilot", "kabin", "terbang", "plane", "airport", "flight", "runway", "window")),
+    ("highway_countryside", "modern_metro_cafe", ("tol", "mobil", "nabrak", "polisi", "jalan raya", "motor", "highway", "crash", "driver", "traffic", "fixation")),
+]
+
+
+def slugify(text: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
+    return (s[:40].rstrip("_") or "riks_episode")
+
+
+def infer_world_and_preset(topic_text: str) -> tuple[str, str]:
+    low = topic_text.lower()
+    for world_theme, preset, kws in WORLD_KEYWORD_MAP:
+        if any(k in low for k in kws):
+            return world_theme, preset
+    return "city_avenue", "modern_metro_cafe"
+
+
+def pick_best_related_long(state: dict[str, Any]) -> str:
+    videos = (state.get("diagnosis") or {}).get("videos") or []
+    longs = [v for v in videos if v.get("format") == "long" and v.get("url")]
+    if not longs:
+        return ""
+    longs.sort(key=lambda x: (int(x.get("views") or 0), str(x.get("upload_date") or "")), reverse=True)
+    return str(longs[0]["url"])
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Studio v8.4 Direct Topic & Dual-Niche (@RicksClips3000 + @SegmentZero) Automation Runner")
+    ap.add_argument("--format", dest="fmt", default="short", choices=["short", "long"], help="Video format (short 9:16 or long 16:9)")
+    ap.add_argument("--lang", default="id", choices=["id", "en"], help="Target audience language (id or en)")
+    ap.add_argument("--niche", default="", help="Optional niche pillar filter (railway_civil_eng, wwii_coldwar_espionage, ai_survival_future, hidden_science_survival, brain_instinct, everyday_paradox, loophole_social, history_mechanism)")
+    ap.add_argument("--channel-id", default="UC5l1ji6d5uryb_IzhrICYWA", help="YouTube channel ID")
+    ap.add_argument("--topic", default="", help="Optional manual topic override (still runs growth analyzer & maps world/related_video)")
+    ap.add_argument("--rank", type=int, default=1, help="1-indexed candidate rank to pick (default: 1 = highest viral score)")
+    ap.add_argument("--skip-fetch", action="store_true", help="Reuse latest cached YouTube snapshot instead of live yt-dlp pull")
+    ap.add_argument("--scaffold", action="store_true", help="Immediately scaffold the picked episode via tools/new_episode.py")
+    args = ap.parse_args()
+
+    PLANS_DIR.mkdir(parents=True, exist_ok=True)
+    analyzer_cmd = [
+        sys.executable,
+        str(STUDIO / "tools" / "channel_growth_analyzer.py"),
+        "--channel-id",
+        args.channel_id,
+        "--lang",
+        args.lang,
+    ]
+    if args.niche:
+        analyzer_cmd.extend(["--niche", args.niche])
+    if args.skip_fetch:
+        analyzer_cmd.append("--skip-fetch")
+
+    res = subprocess.run(analyzer_cmd, cwd=str(STUDIO), capture_output=True, text=True, check=False)
+    if res.stdout:
+        print(res.stdout.strip())
+    if res.returncode != 0:
+        if res.stderr:
+            print(res.stderr.strip(), file=sys.stderr)
+        sys.exit(res.returncode)
+
+    state_path = PLANS_DIR / f"growth_state_{args.lang}.json"
+    if not state_path.exists():
+        state_path = PLANS_DIR / "growth_state.json"
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    related_long_url = pick_best_related_long(state) if args.fmt == "short" else ""
+
+    manual_topic = args.topic.strip()
+    if manual_topic:
+        world_theme, preset = infer_world_and_preset(manual_topic)
+        max_len = 40 if args.fmt == "short" else 55
+        clean_title = re.sub(r"\s*#shorts\b", "", manual_topic, flags=re.IGNORECASE).strip()
+        if len(clean_title) > max_len:
+            clean_title = clean_title[:max_len].rstrip(" ,;:-")
+        pick: dict[str, Any] = {
+            "source": "manual_topic_with_live_automation",
+            "slug": slugify(clean_title),
+            "lang": args.lang,
+            "format": args.fmt,
+            "title": clean_title,
+            "title_len": len(clean_title),
+            "viral_score": 92,
+            "preset": preset,
+            "world_theme": world_theme,
+            "thumb_text": "RAHASIA GILA!" if args.lang == "id" else "HIDDEN TRUTH!",
+            "thumb_highlight": "GILA!" if args.lang == "id" else "TRUTH!",
+            "hook_0_3s": f"Visual paradox hook for: {clean_title}",
+            "unfaedah_gag": "Bystander filming REC phone + '0/10' paddle + rubber duck easter egg",
+            "pinned_comment": (
+                "Menurutmu ini jenius atau malah bikin geleng-geleng? Tim Setuju 👍 vs Tim Ragu 🤔?"
+                if args.lang == "id"
+                else "Genius hidden design or total madness? Vote below! 👇"
+            ),
+            "related_video_url": related_long_url,
+            "benchmark_ref": "@RicksClips3000 10M-37M visual paradox formula",
+        }
+    else:
+        pool_key = "top_viral_shorts" if args.fmt == "short" else "top_viral_longs"
+        pool: list[dict[str, Any]] = list(state.get(pool_key) or [])
+        if not pool:
+            print(f"ERROR: No fresh {args.fmt} candidates available for lang={args.lang}!", file=sys.stderr)
+            sys.exit(1)
+        # Prioritize 100% fresh topics (not yet rendered locally) before locally drafted ones!
+        fresh_first = [c for c in pool if not c.get("already_rendered_locally")] + [c for c in pool if c.get("already_rendered_locally")]
+        idx = max(0, min(len(fresh_first) - 1, args.rank - 1))
+        chosen = fresh_first[idx]
+        pick = {
+            "source": "auto_viral_growth_picker",
+            "slug": chosen["slug"],
+            "lang": args.lang,
+            "format": args.fmt,
+            "pillar": chosen.get("pillar", "railway_civil_eng"),
+            "title": chosen["title"],
+            "title_len": len(chosen["title"]),
+            "viral_score": chosen.get("viral_score", 95),
+            "preset": chosen.get("preset", "modern_metro_cafe"),
+            "world_theme": chosen.get("world_theme", "city_avenue"),
+            "thumb_text": chosen.get("thumb_text", ""),
+            "thumb_highlight": chosen.get("thumb_highlight", ""),
+            "hook_0_3s": chosen.get("hook_0_3s", ""),
+            "unfaedah_gag": chosen.get("unfaedah_gag", ""),
+            "pinned_comment": chosen.get("pinned_comment", ""),
+            "hub_long_slug": chosen.get("hub_long_slug", ""),
+            "feeder_shorts": chosen.get("feeder_shorts", []),
+            "chapters": chosen.get("chapters", []),
+            "related_video_url": related_long_url,
+            "benchmark_ref": chosen.get("benchmark_ref", chosen.get("why_it_monetizes", "")),
+        }
+
+    payload = {
+        "studio_version": "9.9",
+        "picked_at": dt.datetime.now().isoformat(timespec="seconds"),
+        "channel_id": state.get("channel_id", args.channel_id),
+        "channel_name": state.get("channel_name", args.channel_id),
+        "subs": state.get("subs"),
+        "monetization_ypp": state.get("monetization_ypp"),
+        "niche_pillars": state.get("niche_pillars"),
+        "two_number_diagnostic_protocol": state.get("two_number_diagnostic_protocol"),
+        "parable_4act_blueprint": {
+            "act1_strange_frame0_and_why_0_3s": "FRAME 0 MUST LOOK STRANGE (NOT pretty!) — pass the 1-second 'What is he doing?!' test (target <= 22-25% swipe-away) AND open with a deliberate oddity forcing viewers to ask 'WHY?' without spoiling the answer!",
+            "act2_rival_mockery_and_escalation_4_18s": "Zero dead seconds: cut every slow beat! Deliver a NEW picture, NEW problem, or NEW visual joke every 2-3.5 seconds while rival mocks the odd action!",
+            "act3_rule_of_three_and_xray_19_36s": "Hold the real answer! Escalate tension via In-World Fresnel X-Ray + DocumentaryProgressHUD + physical comedy while keeping viewers hungry for the 'WHY?' reveal!",
+            "act4_delayed_answer_payoff_and_rewatch_loop_37_52s": "Reveal the true answer ONLY in the final 15-20% (tight 38-52s Short sweet spot for 100-115% AVD rewatch!), slam the irony flip, and loop seamlessly back into Frame 0!",
+        },
+        "pick": pick,
+        "next_commands": {
+            "scaffold": f'python tools/new_episode.py {pick["slug"]} --format {args.fmt} --lang {args.lang} --preset {pick["preset"]} --world {pick["world_theme"]} --title "{pick["title"]}"',
+            "tts": f'python tools/make_voice.py --episode {pick["slug"]} --lang {args.lang} --speaker-voices "Narrator:Charon,CharA:Fenrir,CharB:Puck" --tmax 1.08',
+            "qa_stills": f'python tools/qa_all.py {pick["slug"]} --frames "0,30,120,240,420,620,820" --thumb-frame 0 --parity',
+            "parity_gate": f'python tools/check_v77_parity.py {pick["slug"]} --strict-out',
+        },
+    }
+    ACTIVE_PICK_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    scoped_pick = PLANS_DIR / f"active_topic_pick_{args.fmt}_{args.lang}.json"
+    scoped_pick.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    print("")
+    print(f"=== STUDIO v9.9 AUTO-PICKED TOPIC ({args.fmt.upper()} | {args.lang.upper()} | Universal TAM + 1.8M Viral Retention) ===")
+    print(f"  Slug        : {pick['slug']}")
+    print(f"  Title       : {pick['title']} ({pick['title_len']}c)")
+    print(f"  Niche       : {pick.get('pillar', 'auto')} | Score: {pick['viral_score']}/100")
+    print(f"  World 3D    : {pick['world_theme']} (preset={pick['preset']})")
+    print(f"  Thumb Text  : {pick['thumb_text']} [highlight={pick['thumb_highlight']}]")
+    if pick.get("hook_0_3s"):
+        print(f"  Hook 0-3s   : {pick['hook_0_3s']}")
+    if pick.get("pinned_comment"):
+        print(f"  Pinned Cmt  : {pick['pinned_comment']}")
+    if related_long_url:
+        print(f"  Related Vid : {related_long_url}")
+    print(f"  Saved       : {ACTIVE_PICK_JSON}")
+
+    if args.scaffold:
+        sc_cmd = [
+            sys.executable,
+            str(STUDIO / "tools" / "new_episode.py"),
+            pick["slug"],
+            "--format",
+            args.fmt,
+            "--lang",
+            args.lang,
+            "--preset",
+            pick["preset"],
+            "--world",
+            pick["world_theme"],
+            "--title",
+            pick["title"],
+        ]
+        sc_res = subprocess.run(sc_cmd, cwd=str(STUDIO), capture_output=True, text=True, check=False)
+        if sc_res.stdout:
+            print(sc_res.stdout.strip())
+        if sc_res.returncode != 0:
+            if sc_res.stderr:
+                print(sc_res.stderr.strip(), file=sys.stderr)
+            sys.exit(sc_res.returncode)
+
+
+if __name__ == "__main__":
+    main()

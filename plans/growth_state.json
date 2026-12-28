@@ -1,0 +1,1543 @@
+{
+  "studio_version": "9.9",
+  "generated_at": "2026-12-28T15:33:38",
+  "lang": "id",
+  "channel_id": "UC5l1ji6d5uryb_IzhrICYWA",
+  "channel_name": "KotakLogika",
+  "subs": 604,
+  "niche_pillars": {
+    "railway_civil_eng": "Counter-Intuitive Railway, Transit & Civil Engineering (SegmentZero 3M-5.1M + RicksClips 36M)",
+    "wwii_coldwar_espionage": "WWII / Cold War Clever Engineering, Tank Traps & Espionage (SegmentZero 2.5M-4.8M)",
+    "ai_survival_future": "Rogue AI & Extreme Survival Day-by-Day Scenarios (SegmentZero 3.5M Short + 425K Long!)",
+    "hidden_science_survival": "Hidden Chemistry, Physics & Historical Survival Oddities (SegmentZero 6.4M + RicksClips 18M)",
+    "brain_instinct": "Behavioral Psychology, Brain Traps & Weird Experiments (RicksClips 12M-17M)",
+    "everyday_paradox": "Everyday Hidden Safety Design & Geometry Paradoxes (RicksClips 16M-36M)",
+    "loophole_social": "Social/Legal Loopholes & Absurd Cultural Quirks (RicksClips 12M-19M)",
+    "history_mechanism": "Ancient Inventions, Maritime & Historical Mysteries (RicksClips 12M-37M)"
+  },
+  "monetization_ypp": {
+    "tier1_subs_target": 500,
+    "tier2_subs_target": 1000,
+    "subs_remaining_tier2": 396,
+    "short_views_total": 24064,
+    "long_views_total": 6,
+    "est_long_watch_hours": 0.27,
+    "tier2_watch_hours_target": 4000,
+    "tier2_shorts_90d_target": 10000000
+  },
+  "diagnosis": {
+    "counts": {
+      "total": 18,
+      "shorts": 15,
+      "longs": 3
+    },
+    "medians": {
+      "short_views": 1324,
+      "long_views": 2
+    },
+    "totals": {
+      "short_views": 24064,
+      "long_views": 6,
+      "all_views": 24070,
+      "likes": 251,
+      "comments": 1,
+      "est_long_watch_hours": 0.27
+    },
+    "avg_short_like_rate_pct": 1.04,
+    "title_over_limit_count": 10,
+    "shorts_hashtag_in_title_count": 10,
+    "zero_comment_count": 17,
+    "videos": [
+      {
+        "id": "qgHSWoQG2VU",
+        "url": "https://www.youtube.com/watch?v=qgHSWoQG2VU",
+        "format": "long",
+        "title": "Kenapa 26 Lajur Tol Masih Macet?",
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "duration": 573.0,
+        "upload_date": "20261223",
+        "tags": [
+          "kenapa jalan tol macet",
+          "paradoks braess",
+          "braess paradox indonesia",
+          "phantom traffic jam",
+          "eksperimen sugiyama 22 mobil",
+          "induced demand jalan raya",
+          "cheonggyecheon seoul",
+          "katy freeway 26 lajur",
+          "fisika lalu lintas",
+          "tata kota indonesia",
+          "animasi 3d sains",
+          "edukasi teknik sipil",
+          "kotak logika",
+          "fakta unik jalan tol"
+        ],
+        "desc_len": 1075,
+        "has_related_link": true,
+        "age_days": 5,
+        "views_per_day": 0.2,
+        "delta_views": 1,
+        "like_rate_pct": 0.0,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.5,
+        "tier": "ISOLATED_LONG_DEAD_ZONE",
+        "issues": [
+          "ZERO_COMMENTS",
+          "ISOLATED_LONG_NO_SHORTS_FUNNEL"
+        ]
+      },
+      {
+        "id": "bewXadnet6A",
+        "url": "https://www.youtube.com/watch?v=bewXadnet6A",
+        "format": "long",
+        "title": "3 Proyek Miliaran Jadi Bencana!",
+        "views": 2,
+        "likes": 0,
+        "comments": 0,
+        "duration": 520.0,
+        "upload_date": "20261220",
+        "tags": [
+          "blunder teknik",
+          "gedung walkie talkie london",
+          "20 fenchurch street",
+          "gedung melelehkan mobil",
+          "tacoma narrows bridge",
+          "aeroelastic flutter",
+          "jalan musik belanda n357",
+          "millennium bridge london",
+          "kesalahan arsitektur",
+          "fisika sehari hari",
+          "edukasi sains 3d",
+          "animasi 3d indonesia",
+          "kotak logika",
+          "rekayasa sipil"
+        ],
+        "desc_len": 982,
+        "has_related_link": false,
+        "age_days": 8,
+        "views_per_day": 0.2,
+        "delta_views": 0,
+        "like_rate_pct": 0.0,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.0,
+        "tier": "ISOLATED_LONG_DEAD_ZONE",
+        "issues": [
+          "ZERO_COMMENTS",
+          "ISOLATED_LONG_NO_SHORTS_FUNNEL"
+        ]
+      },
+      {
+        "id": "WvSZLl9Qz90",
+        "url": "https://www.youtube.com/watch?v=WvSZLl9Qz90",
+        "format": "long",
+        "title": "Kenapa Meja Kafe Goyang? Bukti Fisika CERN 2005",
+        "views": 3,
+        "likes": 1,
+        "comments": 0,
+        "duration": 195.0,
+        "upload_date": "20261212",
+        "tags": [
+          "teorema meja goyang",
+          "cara mengatasi meja goyang",
+          "kenapa meja goyang berhenti diputar",
+          "teorema nilai antara",
+          "andre martin cern 2005",
+          "batas 35.26 derajat",
+          "kursi 3 kaki tidak goyang",
+          "kotak logika",
+          "animasi 3d indonesia",
+          "sains sehari hari",
+          "matematika unik",
+          "fakta fisika",
+          "diorama 3d blender",
+          "edukasi sains viral",
+          "bengkel logika"
+        ],
+        "desc_len": 742,
+        "has_related_link": false,
+        "age_days": 16,
+        "views_per_day": 0.2,
+        "delta_views": 0,
+        "like_rate_pct": 33.33,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.5,
+        "tier": "ISOLATED_LONG_DEAD_ZONE",
+        "issues": [
+          "ZERO_COMMENTS",
+          "TECHNICAL_JARGON_IN_TITLE (use simple 10-year-old plain words!)",
+          "ISOLATED_LONG_NO_SHORTS_FUNNEL"
+        ]
+      },
+      {
+        "id": "_2hV7QPBwWA",
+        "url": "https://www.youtube.com/watch?v=_2hV7QPBwWA",
+        "format": "short",
+        "title": "Kenapa Tank 60 Ton Kalah Sama Besi Ini?",
+        "views": 1824,
+        "likes": 16,
+        "comments": 0,
+        "duration": 61.0,
+        "upload_date": "20261227",
+        "tags": [
+          "kenapa tank gagal lindas besi silang",
+          "czech hedgehog anti tank",
+          "frantisek kasik",
+          "jebakan tank perang dunia 2",
+          "fisika teknik militer",
+          "fakta unik sejarah",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 889,
+        "has_related_link": false,
+        "age_days": 1,
+        "views_per_day": 1824.0,
+        "delta_views": null,
+        "like_rate_pct": 0.88,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.38,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (0.88% < 4.0% viral target)",
+          "SLOW_BLOATED_SHORT (61s > 38-54s high-rewatch AVD sweet spot; cut dead seconds!)"
+        ]
+      },
+      {
+        "id": "ecckRg_TCvY",
+        "url": "https://www.youtube.com/watch?v=ecckRg_TCvY",
+        "format": "short",
+        "title": "Kenapa Loop Roller Coaster Nggak Bulat?",
+        "views": 1308,
+        "likes": 12,
+        "comments": 1,
+        "duration": 61.0,
+        "upload_date": "20261226",
+        "tags": [
+          "kenapa loop roller coaster tidak bulat",
+          "loop klotoid",
+          "flip flap railway 1895",
+          "werner stengel revolution 1976",
+          "fisika roller coaster",
+          "gaya sentripetal 12g",
+          "fakta unik sains",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 791,
+        "has_related_link": false,
+        "age_days": 2,
+        "views_per_day": 654.0,
+        "delta_views": null,
+        "like_rate_pct": 0.92,
+        "comment_rate_pct": 0.076,
+        "x_median": 0.99,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "LOW_LIKE_RATE (0.92% < 4.0% viral target)",
+          "SLOW_BLOATED_SHORT (61s > 38-54s high-rewatch AVD sweet spot; cut dead seconds!)"
+        ]
+      },
+      {
+        "id": "8Mqb8X0YWqE",
+        "url": "https://www.youtube.com/watch?v=8Mqb8X0YWqE",
+        "format": "short",
+        "title": "Kenapa Pegangan Eskalator Lebih Cepat? #Shorts",
+        "views": 7977,
+        "likes": 85,
+        "comments": 0,
+        "duration": 62.0,
+        "upload_date": "20261225",
+        "tags": [
+          "kenapa pegangan eskalator lebih cepat",
+          "rahasia eskalator mall",
+          "standar EN 115 eskalator",
+          "ASME A17.1 eskalator",
+          "fakta unik sains",
+          "edukasi teknik",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 796,
+        "has_related_link": false,
+        "age_days": 3,
+        "views_per_day": 2659.0,
+        "delta_views": 6372,
+        "like_rate_pct": 1.07,
+        "comment_rate_pct": 0.0,
+        "x_median": 6.02,
+        "tier": "GROWING_WINNER",
+        "issues": [
+          "TITLE_TRUNCATED (46c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (1.07% < 4.0% viral target)",
+          "SLOW_BLOATED_SHORT (62s > 38-54s high-rewatch AVD sweet spot; cut dead seconds!)"
+        ]
+      },
+      {
+        "id": "nNebVg5XF2Y",
+        "url": "https://www.youtube.com/watch?v=nNebVg5XF2Y",
+        "format": "short",
+        "title": "Kesalahan 1 Derajat Tenggelamkan Kapal! #Shorts",
+        "views": 1160,
+        "likes": 11,
+        "comments": 0,
+        "duration": 62.0,
+        "upload_date": "20261224",
+        "tags": [
+          "kesalahan 1 derajat kapal",
+          "bencana scilly 1707",
+          "aturan 1 in 60 navigasi",
+          "kronometer john harrison",
+          "kapal tenggelam fakta sejarah",
+          "fakta unik sains",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 717,
+        "has_related_link": false,
+        "age_days": 4,
+        "views_per_day": 290.0,
+        "delta_views": 10,
+        "like_rate_pct": 0.95,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.88,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "TITLE_TRUNCATED (47c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (0.95% < 4.0% viral target)",
+          "SLOW_BLOATED_SHORT (62s > 38-54s high-rewatch AVD sweet spot; cut dead seconds!)"
+        ]
+      },
+      {
+        "id": "WdHrW0UMg2g",
+        "url": "https://www.youtube.com/watch?v=WdHrW0UMg2g",
+        "format": "short",
+        "title": "1 Salah Ketik, Roket 5 Triliun Meledak! #Shorts",
+        "views": 1435,
+        "likes": 13,
+        "comments": 0,
+        "duration": 57.0,
+        "upload_date": "20261223",
+        "tags": [
+          "ariane 5 meledak",
+          "roket 5 triliun meledak",
+          "salah ketik roket",
+          "integer overflow ariane 5",
+          "bug termahal sejarah",
+          "fakta unik sains",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 668,
+        "has_related_link": false,
+        "age_days": 5,
+        "views_per_day": 287.0,
+        "delta_views": 20,
+        "like_rate_pct": 0.91,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.08,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "TITLE_TRUNCATED (47c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (0.91% < 4.0% viral target)"
+        ]
+      },
+      {
+        "id": "0Tcxr8dRFbQ",
+        "url": "https://www.youtube.com/watch?v=0Tcxr8dRFbQ",
+        "format": "short",
+        "title": "Kenapa Warna Paspor Dunia Cuma Ada 4 Warna Ini? #Shorts",
+        "views": 2252,
+        "likes": 24,
+        "comments": 0,
+        "duration": 60.0,
+        "upload_date": "20261222",
+        "tags": [
+          "kenapa warna paspor cuma 4",
+          "warna paspor dunia",
+          "icao doc 9303",
+          "paspor indonesia merah putih",
+          "fakta unik paspor",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 794,
+        "has_related_link": false,
+        "age_days": 6,
+        "views_per_day": 375.3,
+        "delta_views": 12,
+        "like_rate_pct": 1.07,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.7,
+        "tier": "GROWING_WINNER",
+        "issues": [
+          "TITLE_TRUNCATED (55c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (1.07% < 4.0% viral target)",
+          "SLOW_BLOATED_SHORT (60s > 38-54s high-rewatch AVD sweet spot; cut dead seconds!)"
+        ]
+      },
+      {
+        "id": "pLGJ07tnUxg",
+        "url": "https://www.youtube.com/watch?v=pLGJ07tnUxg",
+        "format": "short",
+        "title": "Kenapa Lift Jepang Nggak Punya Lantai 4? Trik Arsiteknya! #Shorts",
+        "views": 1324,
+        "likes": 14,
+        "comments": 0,
+        "duration": 62.0,
+        "upload_date": "20261221",
+        "tags": [
+          "lift jepang tanpa lantai 4",
+          "lantai 4 jepang",
+          "tetraphobia jepang",
+          "fakta unik jepang",
+          "arsitektur jepang",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 790,
+        "has_related_link": false,
+        "age_days": 7,
+        "views_per_day": 189.1,
+        "delta_views": 1,
+        "like_rate_pct": 1.06,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.0,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "TITLE_TRUNCATED (65c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (1.06% < 4.0% viral target)",
+          "SLOW_BLOATED_SHORT (62s > 38-54s high-rewatch AVD sweet spot; cut dead seconds!)"
+        ]
+      },
+      {
+        "id": "voVT7CcdKgE",
+        "url": "https://www.youtube.com/watch?v=voVT7CcdKgE",
+        "format": "short",
+        "title": "Gedung 4 Triliun Lelehkan Mobil! #Shorts",
+        "views": 1361,
+        "likes": 14,
+        "comments": 0,
+        "duration": 56.0,
+        "upload_date": "20261220",
+        "tags": [
+          "gedung walkie talkie london",
+          "gedung melelehkan mobil",
+          "20 fenchurch street",
+          "cermin cekung parabola",
+          "blunder teknik",
+          "fisika sehari hari",
+          "sains 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 610,
+        "has_related_link": false,
+        "age_days": 8,
+        "views_per_day": 170.1,
+        "delta_views": 0,
+        "like_rate_pct": 1.03,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.03,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (1.03% < 4.0% viral target)"
+        ]
+      },
+      {
+        "id": "-nNHJTziEl0",
+        "url": "https://www.youtube.com/watch?v=-nNHJTziEl0",
+        "format": "short",
+        "title": "Jembatan 90 Miliar Roboh Kena Angin Sepoi! Salah Arsitek atau Alam? #Shorts",
+        "views": 1490,
+        "likes": 10,
+        "comments": 0,
+        "duration": 36.0,
+        "upload_date": "20261219",
+        "tags": [
+          "sains",
+          "fisika",
+          "jembatan roboh",
+          "flutter aeroelastis",
+          "tacoma narrows",
+          "fakta unik",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 561,
+        "has_related_link": false,
+        "age_days": 9,
+        "views_per_day": 165.6,
+        "delta_views": 0,
+        "like_rate_pct": 0.67,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.13,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "TITLE_TRUNCATED (75c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (0.67% < 4.0% viral target)"
+        ]
+      },
+      {
+        "id": "K1xCDJzy-es",
+        "url": "https://www.youtube.com/watch?v=K1xCDJzy-es",
+        "format": "short",
+        "title": "Cara Tuang Galon Cepat Tanpa Gluk-Gluk! (Trik Fisika 2 Detik)",
+        "views": 1392,
+        "likes": 12,
+        "comments": 0,
+        "duration": 38.0,
+        "upload_date": "20261218",
+        "tags": [
+          "sains",
+          "fisika",
+          "trik tuang galon",
+          "vortex air",
+          "galon air",
+          "fakta unik",
+          "animasi 3d",
+          "shorts indonesia",
+          "kotak logika"
+        ],
+        "desc_len": 299,
+        "has_related_link": false,
+        "age_days": 10,
+        "views_per_day": 139.2,
+        "delta_views": 0,
+        "like_rate_pct": 0.86,
+        "comment_rate_pct": 0.0,
+        "x_median": 1.05,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "TITLE_TRUNCATED (61c > 40c)",
+          "ZERO_COMMENTS",
+          "PASSIVE_TUTORIAL_TITLE",
+          "LOW_LIKE_RATE (0.86% < 4.0% viral target)"
+        ]
+      },
+      {
+        "id": "Zf0BlizQDfo",
+        "url": "https://www.youtube.com/watch?v=Zf0BlizQDfo",
+        "format": "short",
+        "title": "Kenapa AC Mobil Bau Apek Pas Baru Nyala? Ternyata Ini Pelakunya! #Shorts",
+        "views": 1240,
+        "likes": 11,
+        "comments": 0,
+        "duration": 45.0,
+        "upload_date": "20261217",
+        "tags": [
+          "faktaunik",
+          "tipsmobil",
+          "acmobil",
+          "otomotif",
+          "animasi3d",
+          "shorts",
+          "kotaklogika"
+        ],
+        "desc_len": 436,
+        "has_related_link": false,
+        "age_days": 11,
+        "views_per_day": 112.7,
+        "delta_views": 0,
+        "like_rate_pct": 0.89,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.94,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "TITLE_TRUNCATED (72c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (0.89% < 4.0% viral target)"
+        ]
+      },
+      {
+        "id": "Hgr3qOd3EQo",
+        "url": "https://www.youtube.com/watch?v=Hgr3qOd3EQo",
+        "format": "short",
+        "title": "Belanda Bongkar Jalan Musik 1,3 Miliar!",
+        "views": 1288,
+        "likes": 27,
+        "comments": 0,
+        "duration": 60.0,
+        "upload_date": "20261216",
+        "tags": [
+          "jalan bernyanyi belanda",
+          "singing road friesland",
+          "jalan n357 jelsum",
+          "fakta unik belanda",
+          "jalan musik dibongkar",
+          "kotak logika",
+          "fakta unik dunia",
+          "sains sehari hari",
+          "fisika suara",
+          "animasi 3d indonesia",
+          "diorama 3d blender",
+          "edukasi viral",
+          "blunder proyek dunia",
+          "jalan tol bernyanyi",
+          "youtube shorts edukasi"
+        ],
+        "desc_len": 524,
+        "has_related_link": false,
+        "age_days": 12,
+        "views_per_day": 107.3,
+        "delta_views": 0,
+        "like_rate_pct": 2.1,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.97,
+        "tier": "SEED_POOL_STALLED",
+        "issues": [
+          "ZERO_COMMENTS",
+          "LOW_LIKE_RATE (2.10% < 4.0% viral target)",
+          "SLOW_BLOATED_SHORT (60s > 38-54s high-rewatch AVD sweet spot; cut dead seconds!)"
+        ]
+      },
+      {
+        "id": "VVDQ3zy_FiI",
+        "url": "https://www.youtube.com/watch?v=VVDQ3zy_FiI",
+        "format": "short",
+        "title": "Prancis Salah Ukur 1.300 Stasiun Kereta!",
+        "views": 1,
+        "likes": 0,
+        "comments": 0,
+        "duration": 40.0,
+        "upload_date": "20261215",
+        "tags": [
+          "kereta prancis kelebaran",
+          "blunder sncf 2014",
+          "1300 peron prancis",
+          "kereta nyangkut di stasiun",
+          "kesalahan ukur teknik",
+          "sncf rff prancis",
+          "kotak logika",
+          "fakta unik dunia",
+          "sains sehari hari",
+          "sejarah teknik",
+          "animasi 3d indonesia",
+          "diorama 3d blender",
+          "fakta kereta api",
+          "edukasi viral",
+          "rekayasa sipil unik"
+        ],
+        "desc_len": 422,
+        "has_related_link": false,
+        "age_days": 13,
+        "views_per_day": 0.1,
+        "delta_views": 0,
+        "like_rate_pct": 0.0,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.0,
+        "tier": "DEAD_FEED",
+        "issues": [
+          "ZERO_COMMENTS"
+        ]
+      },
+      {
+        "id": "yhPNhnULzE0",
+        "url": "https://www.youtube.com/watch?v=yhPNhnULzE0",
+        "format": "short",
+        "title": "Cara Hentikan Angin Mobil Bikin Kuping Sakit 20 Hz #shorts",
+        "views": 7,
+        "likes": 1,
+        "comments": 0,
+        "duration": 42.0,
+        "upload_date": "20261214",
+        "tags": [
+          "resonansi helmholtz",
+          "kaca mobil bunyi helikopter",
+          "wind buffeting mobil",
+          "suara wub wub mobil",
+          "kenapa kuping sakit buka kaca mobil",
+          "trik kaca mobil tol",
+          "kotak logika",
+          "fakta fisika unik",
+          "sains sehari hari",
+          "animasi 3d indonesia",
+          "diorama 3d",
+          "tips mudik mobil",
+          "youtube shorts edukasi",
+          "fisika mobil",
+          "fakta unik"
+        ],
+        "desc_len": 382,
+        "has_related_link": false,
+        "age_days": 14,
+        "views_per_day": 0.5,
+        "delta_views": 0,
+        "like_rate_pct": 14.29,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.01,
+        "tier": "DEAD_FEED",
+        "issues": [
+          "TITLE_TRUNCATED (58c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "PASSIVE_TUTORIAL_TITLE",
+          "TECHNICAL_JARGON_IN_TITLE (use simple 10-year-old plain words!)"
+        ]
+      },
+      {
+        "id": "eYDtEKphjGU",
+        "url": "https://www.youtube.com/watch?v=eYDtEKphjGU",
+        "format": "short",
+        "title": "Cara Hentikan Meja Goyang Tanpa Alat Dalam 3 Detik #shorts",
+        "views": 5,
+        "likes": 0,
+        "comments": 0,
+        "duration": 36.0,
+        "upload_date": "20261212",
+        "tags": [
+          "meja goyang",
+          "cara atasi meja goyang",
+          "teorema meja goyang",
+          "teorema nilai antara",
+          "fisika unik",
+          "fakta unik dunia",
+          "kotak logika",
+          "animasi 3d indonesia",
+          "trik matematika",
+          "kenapa meja kafe goyang",
+          "kursi 3 kaki",
+          "cern 2005",
+          "diorama 3d",
+          "sains sehari hari",
+          "youtube shorts edukasi"
+        ],
+        "desc_len": 369,
+        "has_related_link": false,
+        "age_days": 16,
+        "views_per_day": 0.3,
+        "delta_views": 0,
+        "like_rate_pct": 0.0,
+        "comment_rate_pct": 0.0,
+        "x_median": 0.0,
+        "tier": "DEAD_FEED",
+        "issues": [
+          "TITLE_TRUNCATED (58c > 40c)",
+          "WASTED_#SHORTS_IN_TITLE",
+          "ZERO_COMMENTS",
+          "PASSIVE_TUTORIAL_TITLE"
+        ]
+      }
+    ]
+  },
+  "two_number_diagnostic_protocol": {
+    "source_ref": "SK3d5000 1.8M Views Animation Short Blueprint (https://youtu.be/-TWgV77eiWo)",
+    "banned_distractions": [
+      "DO NOT blame or tweak hashtags",
+      "DO NOT blame or tweak posting time-of-day",
+      "DO NOT spam 10 low-effort videos/day"
+    ],
+    "metric_1_stayed_to_watch": "Target >= 75-78% stayed (<= 22-25% swiped away). If LOW -> fix ONLY Frame 0 to look STRANGE (NOT pretty!) passing the 1-second 'What is he doing?!' test.",
+    "metric_2_avd_retention": "Target >= 95-110%+ rewatch (tight 38-52s beats slow 56-66s!). If LOW -> cut EVERY dead second; inject a new picture, new problem, or new joke every 2-3.5s and hold the answer until the final 15-20%.",
+    "metric_3_topic_tam_ceiling": "If BOTH Stayed-to-Watch AND AVD are strong yet views plateau -> pick a BIGGER universal everyday object everyone experiences (bridge, house, boat, car, plane, road, elevator, train, pen, cart) with a dead-simple plain title.",
+    "single_variable_rule": "Change ONLY ONE primary variable per video iteration so you scientifically know what caused the lift!"
+  },
+  "benchmarks_ricksclips3000": [
+    {
+      "channel": "@RicksClips3000",
+      "title": "The Ancient Jar That Warned an Empire",
+      "views_m": 37.0,
+      "pillar": "history_mechanism"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "Why Perfect Railroads Don't Work",
+      "views_m": 36.0,
+      "pillar": "railway_civil_eng"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "The Job Nobody Wants in Japan",
+      "views_m": 19.0,
+      "pillar": "loophole_social"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "Why Sailors Carried Storm Oil",
+      "views_m": 18.0,
+      "pillar": "hidden_science_survival"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "Your Brain's Secret Idea Zone",
+      "views_m": 17.0,
+      "pillar": "brain_instinct"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "The Window That Breaks Japan's Gambling Law",
+      "views_m": 17.0,
+      "pillar": "loophole_social"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "This Shape Saved Roller Coasters",
+      "views_m": 16.0,
+      "pillar": "everyday_paradox"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "Why Cashiers Keep Winning The Lottery",
+      "views_m": 15.0,
+      "pillar": "loophole_social"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "The Instinct That Makes You Crash",
+      "views_m": 15.0,
+      "pillar": "brain_instinct"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "What the Grave Bell Really Meant",
+      "views_m": 14.0,
+      "pillar": "history_mechanism"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "The Burglar Who Only Moved Furniture",
+      "views_m": 12.0,
+      "pillar": "loophole_social"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "The Pink Prison Cell Experiment",
+      "views_m": 12.0,
+      "pillar": "brain_instinct"
+    },
+    {
+      "channel": "@RicksClips3000",
+      "title": "How One Cart Stopped an Entire Army",
+      "views_m": 12.0,
+      "pillar": "history_mechanism"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "The Jar That Hid Two Nobel Prizes",
+      "views_m": 6.4,
+      "pillar": "hidden_science_survival"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "Why Every Train Carries Sand",
+      "views_m": 5.1,
+      "pillar": "railway_civil_eng"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "Why Can't a Tank Crush This Czech Trap?",
+      "views_m": 4.8,
+      "pillar": "wwii_coldwar_espionage"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "Why Did This Tank Drive Into a Ditch?",
+      "views_m": 4.6,
+      "pillar": "wwii_coldwar_espionage"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "Why This Town Removed Every Traffic Light",
+      "views_m": 4.2,
+      "pillar": "railway_civil_eng"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "The Gym Class That Hid an Escape Tunnel",
+      "views_m": 4.2,
+      "pillar": "wwii_coldwar_espionage"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "Russia Guarded an Empty Lawn for 60 Years",
+      "views_m": 3.6,
+      "pillar": "wwii_coldwar_espionage"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "AI Refuses to Shut Down: It Rewrote Its Own Off Switch",
+      "views_m": 3.5,
+      "pillar": "ai_survival_future"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "The Train That Drank at 60 MPH",
+      "views_m": 3.1,
+      "pillar": "railway_civil_eng"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "Why Do Snow Trains Have a Giant Fan?",
+      "views_m": 3.0,
+      "pillar": "railway_civil_eng"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "AI Takeover Survival: Day 1 To Day 30 (Long 19:38)",
+      "views_m": 0.425,
+      "pillar": "ai_survival_future"
+    },
+    {
+      "channel": "@SegmentZero",
+      "title": "The 200-Year Race to Build the World's Fastest Train (Long 15:53)",
+      "views_m": 0.122,
+      "pillar": "railway_civil_eng"
+    },
+    {
+      "channel": "@SK3d5000",
+      "title": "What Happens When a Bridge Gets Too Hot? (40s->44s 110% AVD, 22% swipe)",
+      "views_m": 1.8,
+      "pillar": "everyday_paradox"
+    }
+  ],
+  "recommended_next_short": {
+    "slug": "kenapa_jembatan_melengkung_panas",
+    "lang": "id",
+    "pillar": "everyday_paradox",
+    "hub_long_slug": "long_rahasia_desain_mall_harian",
+    "title": "Kenapa Jembatan Melengkung Pas Panas?",
+    "thumb_text": "JEMBATAN MELEDAK!",
+    "thumb_highlight": "MELEDAK!",
+    "preset": "modern_metro_cafe",
+    "world_theme": "highway_countryside",
+    "keywords": [
+      "jembatan panas",
+      "jembatan melengkung",
+      "bridge too hot",
+      "expansion joint"
+    ],
+    "benchmark_ref": "@SK3d5000 1.8M Views Case Study (Bridge 1.8M vs Wall 35K = 51x Universal TAM!)",
+    "hook_0_3s": "Frame 0 ANEH: Pria ini sengaja menggergaji lubang lebar di tengah jembatan tol yang masih dipakai mobil—kenapa?!",
+    "unfaedah_gag": "Sopir sombong ketawa sambil lewat jembatan mulus tanpa celah, lalu pas matahari terik aspalnya meledak naik ke udara bikin mobilnya lompat!",
+    "pinned_comment": "Pernah dengar bunyi 'jedug-jedug' pas mobilmu lewat sambungan besi di jembatan? Kira-kira itu rusak atau sengaja dibikin bolong? 👇",
+    "scores": {
+      "relatability": 25,
+      "paradox": 25,
+      "visual_3d": 25,
+      "debate": 25
+    },
+    "universal_everyday_tam": true,
+    "viral_score": 100,
+    "title_len": 37,
+    "already_rendered_locally": true
+  },
+  "recommended_next_long": {
+    "slug": "long_jebakan_otak_sehari_hari",
+    "lang": "id",
+    "pillar": "brain_instinct",
+    "title": "5 Jebakan Otak Yang Diam-Diam Mengendalikanmu!",
+    "thumb_text": "OTAKMU DITIPU!",
+    "thumb_highlight": "DITIPU!",
+    "target_duration": "9-11 menit",
+    "preset": "modern_metro_cafe",
+    "world_theme": "highway_countryside",
+    "feeder_shorts": [
+      "insting_bikin_nabrak",
+      "kamar_penjara_pink",
+      "manusia_gagal_pilih_angka_acak"
+    ],
+    "chapters": [
+      "00:00 Kenapa Mobil Nabrak Satu-Satunya Tiang di Jalan Kosong",
+      "01:45 Jebakan #1: Target Fixation (Insting Yang Bikin Kecelakaan)",
+      "03:40 Jebakan #2: Eksperimen Penjara Pink Pelumpuh Otot",
+      "05:35 Jebakan #3: Kenapa Otakmu Gagal Total Memilih Angka Acak",
+      "07:30 Jebakan #4: Ilusi Cermin Lift & Efek Antrean Supermarket",
+      "09:10 Cara Mengakali Otakmu Sendiri Dalam 3 Detik"
+    ],
+    "why_it_monetizes": "Tema psikologi + eksperimen harian memiliki CTR Browse sangat tinggi di Indonesia & AVD panjang karena penonton ikut mengetes otaknya di tiap bab; langsung diberi trafik dari 3 Feeder Shorts bertema sama via Related Video!",
+    "viral_score": 98,
+    "title_len": 46,
+    "ready_feeder_count": 3
+  },
+  "top_viral_shorts": [
+    {
+      "slug": "kenapa_jembatan_melengkung_panas",
+      "lang": "id",
+      "pillar": "everyday_paradox",
+      "hub_long_slug": "long_rahasia_desain_mall_harian",
+      "title": "Kenapa Jembatan Melengkung Pas Panas?",
+      "thumb_text": "JEMBATAN MELEDAK!",
+      "thumb_highlight": "MELEDAK!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "highway_countryside",
+      "keywords": [
+        "jembatan panas",
+        "jembatan melengkung",
+        "bridge too hot",
+        "expansion joint"
+      ],
+      "benchmark_ref": "@SK3d5000 1.8M Views Case Study (Bridge 1.8M vs Wall 35K = 51x Universal TAM!)",
+      "hook_0_3s": "Frame 0 ANEH: Pria ini sengaja menggergaji lubang lebar di tengah jembatan tol yang masih dipakai mobil—kenapa?!",
+      "unfaedah_gag": "Sopir sombong ketawa sambil lewat jembatan mulus tanpa celah, lalu pas matahari terik aspalnya meledak naik ke udara bikin mobilnya lompat!",
+      "pinned_comment": "Pernah dengar bunyi 'jedug-jedug' pas mobilmu lewat sambungan besi di jembatan? Kira-kira itu rusak atau sengaja dibikin bolong? 👇",
+      "scores": {
+        "relatability": 25,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 25
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 37,
+      "already_rendered_locally": true
+    },
+    {
+      "slug": "kenapa_tutup_pulpen_bolong",
+      "lang": "id",
+      "pillar": "everyday_paradox",
+      "hub_long_slug": "long_rahasia_desain_mall_harian",
+      "title": "Kenapa Tutup Pulpen Selalu Bolong?",
+      "thumb_text": "LUBANG NYAWA!",
+      "thumb_highlight": "NYAWA!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "corporate_office_floor",
+      "keywords": [
+        "tutup pulpen",
+        "lubang pulpen",
+        "pen cap hole"
+      ],
+      "benchmark_ref": "Universal Everyday Object (Pen everyone holds daily) + Strange Hidden Life-Saving Twist!",
+      "hook_0_3s": "Frame 0 ANEH: Pabrik ini sengaja membor lubang besar di ujung semua tutup pulpen—padahal bikin tinta cepat kering, kenapa?!",
+      "unfaedah_gag": "Bos pabrik protes pakai papan '-99 IQ' mengira tutup pulpen cacat produksi, sampai X-Ray menunjukkan aliran udara penyelamat tenggorokan!",
+      "pinned_comment": "Jujur! Siapa di sini yang dulu suka gigit-gigit tutup pulpen pas sekolah? Baru tahu fungsinya hari ini kan?! 👇",
+      "scores": {
+        "relatability": 25,
+        "paradox": 25,
+        "visual_3d": 24,
+        "debate": 25
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 34,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "kenapa_roda_troli_selalu_oleng",
+      "lang": "id",
+      "pillar": "everyday_paradox",
+      "hub_long_slug": "long_rahasia_desain_mall_harian",
+      "title": "Kenapa Roda Troli Mall Selalu Oleng?",
+      "thumb_text": "1 RODA GILA!",
+      "thumb_highlight": "GILA!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "city_avenue",
+      "keywords": [
+        "roda troli",
+        "troli oleng",
+        "shopping cart wheel"
+      ],
+      "benchmark_ref": "Universal Everyday Object (Shopping Cart everyone pushed) + Strange Physics Twist!",
+      "hook_0_3s": "Frame 0 ANEH: Dari 4 roda troli baru ini, kenapa SATU roda selalu bergetar liar seperti kesurupan begitu didorong?!",
+      "unfaedah_gag": "Pembeli santai dorong troli malah ngedrift nabrak menara kaleng + papan 'HARI TANPA TABRAKAN' balik ke 0 + bebek karet duduk di troli",
+      "pinned_comment": "Pernah nggak dapat troli belanja yang 4 rodanya beneran lurus semua, atau 100% pasti ada satu yang belok sendiri? 😂",
+      "scores": {
+        "relatability": 25,
+        "paradox": 24,
+        "visual_3d": 25,
+        "debate": 25
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 36,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "insting_bikin_nabrak",
+      "lang": "id",
+      "pillar": "brain_instinct",
+      "hub_long_slug": "long_jebakan_otak_sehari_hari",
+      "title": "Kenapa Mobil Malah Nabrak Tiang Kosong?",
+      "thumb_text": "OTAK BIKIN NABRAK",
+      "thumb_highlight": "NABRAK",
+      "preset": "modern_metro_cafe",
+      "world_theme": "highway_countryside",
+      "keywords": [
+        "target fixation",
+        "nabrak tiang",
+        "insting nabrak",
+        "mobil nabrak"
+      ],
+      "benchmark_ref": "The Instinct That Makes You Crash (15M views)",
+      "hook_0_3s": "Jalanan lebar kosong melompong, tapi mobil ini malah lurus menghantam satu-satunya tiang di pinggir jalan!",
+      "unfaedah_gag": "Bystander tenang merekam tabrakan pakai HP REC sambil angkat papan skor '0/10' + mobil polisi lightbar muter",
+      "pinned_comment": "Pernah nggak naik motor/mobil malah hampir nabrak lubang atau tiang gara-gara dipelototin terus? Tim pernah ✋ atau tim jago fokus 😎?",
+      "scores": {
+        "relatability": 25,
+        "paradox": 24,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 39,
+      "already_rendered_locally": true
+    },
+    {
+      "slug": "kamar_penjara_pink",
+      "lang": "id",
+      "pillar": "brain_instinct",
+      "hub_long_slug": "long_jebakan_otak_sehari_hari",
+      "title": "Kenapa Penjara Ini Dicat Warna Pink?",
+      "thumb_text": "PENJARA PINK?!",
+      "thumb_highlight": "PINK?!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "prison_cell_atrium",
+      "keywords": [
+        "penjara pink",
+        "baker-miller",
+        "sel pink"
+      ],
+      "benchmark_ref": "The Pink Prison Cell Experiment (12M views)",
+      "hook_0_3s": "Napi paling sangar masuk sel warna pink Barbie, dan 15 menit kemudian ototnya mendadak lemas!",
+      "unfaedah_gag": "Sipir deadpan kasih teh gelas mini sambil angkat papan '0/10 SANGAR' + konfeti sarkastik saat napi gagal angkat barbel",
+      "pinned_comment": "Kalau kamar kamu dicat pink full begini, kamu bakal makin tenang atau malah makin emosi? Tim Tenang 🩷 vs Tim Emosi 🔥!",
+      "scores": {
+        "relatability": 22,
+        "paradox": 25,
+        "visual_3d": 24,
+        "debate": 25
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 36,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "lubang_tutup_gorong_bulat",
+      "lang": "id",
+      "pillar": "everyday_paradox",
+      "hub_long_slug": "long_rahasia_desain_mall_harian",
+      "title": "Kenapa Tutup Gorong-Gorong Selalu Bulat?",
+      "thumb_text": "KOTAK = JEBAK!",
+      "thumb_highlight": "JEBAK!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "city_avenue",
+      "keywords": [
+        "tutup gorong",
+        "manhole",
+        "gorong-gorong"
+      ],
+      "benchmark_ref": "Why Perfect Railroads Don't Work (36M views — geometric everyday proof)",
+      "hook_0_3s": "Tukang ini yakin tutup kotak lebih gampang dibuat—sampai tutup 85 kilo itu nyemplung diagonal menimpa kepalanya!",
+      "unfaedah_gag": "Papan 'HARI TANPA INSIDEN' flip ke 0 + soul_exit roh mini melayang + bebek karet di atas peti besi",
+      "pinned_comment": "Baru sadar sekarang kan kenapa tutup gorong-gorong di jalan selalu bulat? Coba sebutin 1 benda harian lain yang bentuknya aneh!",
+      "scores": {
+        "relatability": 24,
+        "paradox": 23,
+        "visual_3d": 25,
+        "debate": 21
+      },
+      "universal_everyday_tam": false,
+      "viral_score": 100,
+      "title_len": 40,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "bola_golf_bopeng",
+      "lang": "id",
+      "pillar": "everyday_paradox",
+      "hub_long_slug": "long_rahasia_desain_mall_harian",
+      "title": "Kenapa Bola Golf Sengaja Dibuat Bopeng?",
+      "thumb_text": "BOPENG = 2X JAUH",
+      "thumb_highlight": "2X JAUH",
+      "preset": "tropical_beach",
+      "world_theme": "amusement_park_coaster",
+      "keywords": [
+        "bola golf",
+        "dimples",
+        "bopeng"
+      ],
+      "benchmark_ref": "This Shape Saved Roller Coasters (16M views — counterintuitive aerodynamics)",
+      "hook_0_3s": "Bola mulus kalah telak dari bola penyok bopeng—bahkan bedanya sampai dua kali lipat jarak terbang!",
+      "unfaedah_gag": "Pemain sombong mukul bola mulus jatuh ke kolam bebek karet, sementara bola bopeng melesat melewati mobil polisi",
+      "pinned_comment": "Kalau mobil dibikin bopeng kayak bola golf biar irit bensin, kamu mau beli atau malu bawanya ke mall? 😂",
+      "scores": {
+        "relatability": 22,
+        "paradox": 25,
+        "visual_3d": 24,
+        "debate": 22
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 39,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "lonceng_kuburan_kuno",
+      "lang": "id",
+      "pillar": "history_mechanism",
+      "hub_long_slug": "long_penemuan_kuno_bikin_merinding",
+      "title": "Arti Mengerikan Lonceng di Atas Kuburan!",
+      "thumb_text": "LONCENG KUBUR!",
+      "thumb_highlight": "KUBUR!",
+      "preset": "medieval_castle",
+      "world_theme": "ancient_palace_courtyard",
+      "keywords": [
+        "lonceng kuburan",
+        "grave bell",
+        "safety coffin"
+      ],
+      "benchmark_ref": "What the Grave Bell Really Meant (14M views)",
+      "hook_0_3s": "Penjaga kuburan abad ke-19 selalu begadang menunggu satu suara: bunyi lonceng yang ditarik dari bawah tanah!",
+      "unfaedah_gag": "Penjaga malam panik lari pas lonceng bunyi ternyata cuma tikus/angin, lalu papan 'HARI TANPA PANIK' langsung balik 0",
+      "pinned_comment": "Kalau kamu jadi penjaga malamnya lalu lonceng itu bunyi jam 2 pagi, kamu GALI atau KABUR duluan? 💀",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 24,
+        "debate": 25
+      },
+      "universal_everyday_tam": false,
+      "viral_score": 100,
+      "title_len": 40,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "pelaut_tuang_minyak_badai",
+      "lang": "id",
+      "pillar": "history_mechanism",
+      "hub_long_slug": "long_penemuan_kuno_bikin_merinding",
+      "title": "Kenapa Pelaut Tuang Minyak Saat Badai?",
+      "thumb_text": "JINAKKAN BADAI!",
+      "thumb_highlight": "BADAI!",
+      "preset": "pirate_storm_sea",
+      "world_theme": "stormy_ocean_galleon",
+      "keywords": [
+        "minyak badai",
+        "storm oil",
+        "ombak raksasa"
+      ],
+      "benchmark_ref": "Why Sailors Carried Storm Oil (18M views)",
+      "hook_0_3s": "Ombak 12 meter siap menelan kapal kayu ini—dan kaptennya malah menyuruh kru membuang barel minyak mahal ke laut!",
+      "unfaedah_gag": "Kru panik kira kapten sudah stres, angkat papan '-99 IQ' lalu langsung bengong pas laut berubah licin kayak kaca",
+      "pinned_comment": "Kalau kamu jadi kru kapalnya lalu disuruh buang minyak ke badai, kamu nurut atau kabur ke sekoci duluan? 🌊",
+      "scores": {
+        "relatability": 23,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 23
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 38,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "lubang_kecil_jendela_pesawat",
+      "lang": "id",
+      "pillar": "everyday_paradox",
+      "hub_long_slug": "long_rahasia_desain_mall_harian",
+      "title": "Kenapa Ada Lubang di Jendela Pesawat?",
+      "thumb_text": "JANGAN TUTUP!",
+      "thumb_highlight": "TUTUP!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "airport_runway_cabin",
+      "keywords": [
+        "lubang jendela pesawat",
+        "bleed hole",
+        "kaca pesawat"
+      ],
+      "benchmark_ref": "Everyday aviation hidden survival engineering",
+      "hook_0_3s": "Di ketinggian 10 kilometer, ada lubang kecil bolong di kaca pesawatmu—dan kalau lubang itu ditutup, kacanya bisa pecah!",
+      "unfaedah_gag": "Penumpang panik coba menambal lubang pakai permen karet sambil pramugari kasih kartu '0/10'",
+      "pinned_comment": "Pas naik pesawat kamu tim pilih kursi dekat jendela ✈️ atau kursi lorong biar gampang ke toilet?",
+      "scores": {
+        "relatability": 25,
+        "paradox": 24,
+        "visual_3d": 24,
+        "debate": 23
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 37,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "manusia_gagal_pilih_angka_acak",
+      "lang": "id",
+      "pillar": "brain_instinct",
+      "hub_long_slug": "long_jebakan_otak_sehari_hari",
+      "title": "Otakmu Nggak Bisa Pilih Angka Acak!",
+      "thumb_text": "PASTI 37 / 73!",
+      "thumb_highlight": "37 / 73!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "corporate_office_floor",
+      "keywords": [
+        "angka acak",
+        "random number",
+        "angka 37",
+        "veritasium"
+      ],
+      "benchmark_ref": "Your Brain's Secret Idea Zone (17M views — interactive viewer psychology test!)",
+      "hook_0_3s": "Cepat pilih satu angka acak dari 1 sampai 100 sekarang juga—peluang besar otakmu baru saja memilih 37 atau 73!",
+      "unfaedah_gag": "Karakter pede nebak angka sambil tutup telinga, pas papan dibuka semua kerumunan teriak angka yang sama + record_scratch",
+      "pinned_comment": "JUJUR! Sebelum aku sebut tadi, angka pertama yang muncul di kepalamu berapa? Tulis di komentar biar kita lihat beneran banyak yang 37 nggak! 👇",
+      "scores": {
+        "relatability": 25,
+        "paradox": 25,
+        "visual_3d": 22,
+        "debate": 25
+      },
+      "universal_everyday_tam": false,
+      "viral_score": 100,
+      "title_len": 35,
+      "already_rendered_locally": false
+    },
+    {
+      "slug": "maling_geser_perabotan",
+      "lang": "id",
+      "pillar": "loophole_social",
+      "hub_long_slug": "long_celah_aturan_paling_absurd",
+      "title": "Maling Ini Nggak Nyuri, Cuma Geser Sofa!",
+      "thumb_text": "MALING ANEH?!",
+      "thumb_highlight": "ANEH?!",
+      "preset": "modern_metro_cafe",
+      "world_theme": "suburban_house_interior",
+      "keywords": [
+        "maling geser",
+        "moved furniture",
+        "burglar"
+      ],
+      "benchmark_ref": "The Burglar Who Only Moved Furniture (12M views)",
+      "hook_0_3s": "Pencuri ini masuk rumah orang kaya, nggak ambil uang sepeser pun—cuma geser meja 10 senti lalu kabur!",
+      "unfaedah_gag": "Pemilik rumah kepentok jempol kaki berulang kali + maling ninggalin bebek karet kecil di atas brankas",
+      "pinned_comment": "Kebayang nggak kalau barang di kamarmu geser 10 senti tiap pagi tapi nggak ada yang hilang? Kamu bakal lapor polisi atau panggil ustadz? 😂",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 24,
+        "debate": 25
+      },
+      "universal_everyday_tam": true,
+      "viral_score": 100,
+      "title_len": 40,
+      "already_rendered_locally": false
+    }
+  ],
+  "top_viral_longs": [
+    {
+      "slug": "long_jebakan_otak_sehari_hari",
+      "lang": "id",
+      "pillar": "brain_instinct",
+      "title": "5 Jebakan Otak Yang Diam-Diam Mengendalikanmu!",
+      "thumb_text": "OTAKMU DITIPU!",
+      "thumb_highlight": "DITIPU!",
+      "target_duration": "9-11 menit",
+      "preset": "modern_metro_cafe",
+      "world_theme": "highway_countryside",
+      "feeder_shorts": [
+        "insting_bikin_nabrak",
+        "kamar_penjara_pink",
+        "manusia_gagal_pilih_angka_acak"
+      ],
+      "chapters": [
+        "00:00 Kenapa Mobil Nabrak Satu-Satunya Tiang di Jalan Kosong",
+        "01:45 Jebakan #1: Target Fixation (Insting Yang Bikin Kecelakaan)",
+        "03:40 Jebakan #2: Eksperimen Penjara Pink Pelumpuh Otot",
+        "05:35 Jebakan #3: Kenapa Otakmu Gagal Total Memilih Angka Acak",
+        "07:30 Jebakan #4: Ilusi Cermin Lift & Efek Antrean Supermarket",
+        "09:10 Cara Mengakali Otakmu Sendiri Dalam 3 Detik"
+      ],
+      "why_it_monetizes": "Tema psikologi + eksperimen harian memiliki CTR Browse sangat tinggi di Indonesia & AVD panjang karena penonton ikut mengetes otaknya di tiap bab; langsung diberi trafik dari 3 Feeder Shorts bertema sama via Related Video!",
+      "viral_score": 98,
+      "title_len": 46,
+      "ready_feeder_count": 3
+    },
+    {
+      "slug": "long_celah_aturan_paling_absurd",
+      "lang": "id",
+      "pillar": "loophole_social",
+      "title": "4 Celah Hukum & Kerjaan Paling Absurd di Dunia!",
+      "thumb_text": "CELAH GILA!",
+      "thumb_highlight": "GILA!",
+      "target_duration": "8-10 menit",
+      "preset": "modern_metro_cafe",
+      "world_theme": "corporate_office_floor",
+      "feeder_shorts": [
+        "kerjaan_kosong_jepang",
+        "jendela_celah_judi_jepang",
+        "maling_geser_perabotan"
+      ],
+      "chapters": [
+        "00:00 Aturan Ketat Yang Dikalahkan Dengan Cara Paling Konyol",
+        "01:35 Kasus #1: Ruangan Bengong Jepang (Digaji Tanpa Boleh Kerja)",
+        "03:45 Kasus #2: Jendela 5 Meter Penembus Hukum Judi Jepang",
+        "05:50 Kasus #3: Maling Psikologis Yang Hanya Menggeser Perabotan",
+        "07:45 Kasus #4: Kenapa Kasir Selalu Menang Lotre & Hukum Menutupnya"
+      ],
+      "why_it_monetizes": "Mengadaptasi cluster 12M-19M views tersukses di @RicksClips3000 (Loophole & Social Absurdity) dengan komedi 3D dark-irony yang memicu ribuan komentar debat & share WhatsApp/TikTok!",
+      "viral_score": 98,
+      "title_len": 47,
+      "ready_feeder_count": 3
+    },
+    {
+      "slug": "long_penemuan_kuno_bikin_merinding",
+      "lang": "id",
+      "pillar": "history_mechanism",
+      "title": "4 Teknologi Kuno Jenius Yang Bikin Ilmuwan Heran!",
+      "thumb_text": "2000 THN LALU?!",
+      "thumb_highlight": "2000 THN",
+      "target_duration": "9-11 menit",
+      "preset": "medieval_castle",
+      "world_theme": "ancient_palace_courtyard",
+      "feeder_shorts": [
+        "guci_naga_pendeteksi_gempa",
+        "lonceng_kuburan_kuno",
+        "pelaut_tuang_minyak_badai"
+      ],
+      "chapters": [
+        "00:00 Tanpa Listrik, Tanpa Komputer—Tapi Akurat 600 Kilometer",
+        "01:40 Penemuan #1: Guci Naga Pendeteksi Gempa 2.000 Tahun Lalu",
+        "03:50 Penemuan #2: Lonceng Kuburan Abad 19 & Ketakutan Terkubur Hidup",
+        "06:00 Penemuan #3: Minyak Badai Pelaut Penjinak Ombak Raksasa",
+        "08:05 Penemuan #4: Satu Gerobak Yang Menghentikan Pasukan Perang"
+      ],
+      "why_it_monetizes": "Menggabungkan hit #1 sepanjang masa @RicksClips3000 (37M views Guci Gempa + 18M Minyak Badai + 14M Lonceng Kuburan) ke dalam epik dokumenter 3D 10 menit bernilai binge-watch tinggi!",
+      "viral_score": 98,
+      "title_len": 49,
+      "ready_feeder_count": 3
+    },
+    {
+      "slug": "long_ai_ambil_alih_bertahan_30_hari",
+      "lang": "id",
+      "pillar": "ai_survival_future",
+      "title": "AI Ambil Alih Dunia: Bertahan Hari 1 Sampai 30!",
+      "thumb_text": "HARI 1 - 30!",
+      "thumb_highlight": "30!",
+      "target_duration": "12-16 menit",
+      "preset": "modern_metro_cafe",
+      "world_theme": "ai_server_bunker",
+      "feeder_shorts": [
+        "ai_tolak_dimatikan_ubah_kode",
+        "kota_hapus_semua_lampu_merah",
+        "kerjaan_kosong_jepang"
+      ],
+      "chapters": [
+        "00:00 Detik Pertama Saat Tombol Mati AI Tidak Berfungsi",
+        "02:15 Hari 1-3: Lalu Lintas, Listrik & Saldo Bank Terkunci",
+        "05:10 Hari 4-10: Kota Tanpa Sinyal & Penjara Algoritma Sempurna",
+        "08:20 Hari 11-20: Jebakan Sosial & Bagaimana Manusia Bertahan",
+        "11:15 Hari 21-30: Satu Kelemahan Fisik Yang Tak Bisa Diubah AI"
+      ],
+      "why_it_monetizes": "Mengadaptasi format Long terviral @SegmentZero (425K views dari channel 35K subs — 12x ukuran channel!): simulasi bertahan hidup hari-demi-hari + HUD Day Counter menahan retensi penonton 10-15 menit penuh!",
+      "viral_score": 98,
+      "title_len": 47,
+      "ready_feeder_count": 3
+    },
+    {
+      "slug": "long_trik_perang_dan_sains_jenius",
+      "lang": "id",
+      "pillar": "wwii_coldwar_espionage",
+      "title": "4 Trik Rekayasa Perang & Sains Paling Jenius!",
+      "thumb_text": "OTAK > TANK!",
+      "thumb_highlight": "TANK!",
+      "target_duration": "10-12 menit",
+      "preset": "medieval_castle",
+      "world_theme": "wwii_battlefield_trench",
+      "feeder_shorts": [
+        "guci_sembunyikan_dua_nobel",
+        "jebakan_tank_besi_silang",
+        "rusia_jaga_rumput_kosong_60_tahun"
+      ],
+      "chapters": [
+        "00:00 Saat Logika Sederhana Mengalahkan Pasukan Baja",
+        "01:55 Kasus #1: Guci Asam Aqua Regia Penyelamat 2 Medali Nobel",
+        "04:15 Kasus #2: Besi Silang Landak Ceko Pelumpuh Tank 60 Ton",
+        "06:40 Kasus #3: Terowongan Rahasia di Dalam Kuda Senam Kamp",
+        "08:55 Kasus #4: Misteri Tentara Penjaga Rumput Kosong 60 Tahun"
+      ],
+      "why_it_monetizes": "Menggabungkan 4 Shorts teratas @SegmentZero (6.4M + 4.8M + 4.2M + 3.6M = 19M views cluster!) ke dalam dokumenter 3D 10-12 menit dengan CTR sangat tinggi!",
+      "viral_score": 94,
+      "title_len": 45,
+      "ready_feeder_count": 2
+    },
+    {
+      "slug": "long_balapan_kereta_dan_rekayasa_gila",
+      "lang": "id",
+      "pillar": "railway_civil_eng",
+      "title": "Balapan 200 Tahun Menciptakan Kereta Tercepat!",
+      "thumb_text": "200 THN BALAP!",
+      "thumb_highlight": "TERCEPAT!",
+      "target_duration": "10-14 menit",
+      "preset": "modern_metro_cafe",
+      "world_theme": "canyon_railroad_gorge",
+      "feeder_shorts": [
+        "kenapa_kereta_bawa_pasir",
+        "rel_kereta_bengkok_sengaja",
+        "bentuk_penyelamat_roller_coaster"
+      ],
+      "chapters": [
+        "00:00 Kenapa Kereta Pertama Kalah Cepat Dari Kuda",
+        "02:00 Rahasia #1: Satu Ton Pasir & Traksi Roda Baja",
+        "04:20 Rahasia #2: Kenapa Rel Lurus Sempurna Meledak di Musim Panas",
+        "06:50 Rahasia #3: Kereta Minum Air 100 KM/Jam Tanpa Berhenti",
+        "09:10 Era Shinkansen & Maglev: Melayang Tanpa Menyentuh Rel"
+      ],
+      "why_it_monetizes": "Mengadaptasi hit Long #2 @SegmentZero (122K views) + hit #2 @RicksClips3000 (36M Railroad) + #2 @SegmentZero (5.1M Train Sand) dengan X-Ray Cutaway & Thermal Shader!",
+      "viral_score": 90,
+      "title_len": 46,
+      "ready_feeder_count": 1
+    },
+    {
+      "slug": "long_rahasia_desain_mall_harian",
+      "lang": "id",
+      "pillar": "everyday_paradox",
+      "title": "5 Desain Sehari-Hari Yang Ternyata Selamatkan Nyawa!",
+      "thumb_text": "BUKAN CACAT!",
+      "thumb_highlight": "CACAT!",
+      "target_duration": "9-11 menit",
+      "preset": "modern_metro_cafe",
+      "world_theme": "amusement_park_coaster",
+      "feeder_shorts": [
+        "pegangan_eskalator_lebih_cepat",
+        "bentuk_penyelamat_roller_coaster",
+        "rel_kereta_bengkok_sengaja"
+      ],
+      "chapters": [
+        "00:00 Benda Harian Yang Sering Dikira Rusak Padahal Jenius",
+        "01:30 Rahasia #1: Kenapa Pegangan Eskalator Lebih Cepat Dari Tangganya",
+        "03:25 Rahasia #2: Loop Roller Coaster Bulat Yang Mematahkan Leher",
+        "05:20 Rahasia #3: Kenapa Rel & Roda Kereta Lurus Sempurna Malah Anjlok",
+        "07:15 Rahasia #4: Lubang Kecil Penyelamat Kaca Jendela Pesawat",
+        "09:00 Kenapa Detail Kecil Menentukan Hidup & Mati"
+      ],
+      "why_it_monetizes": "Memperpanjang pola pemenang #1 KotakLogika (Paspor 4 Warna = 2.211 views) ke format Long 10 menit dengan 3D Cutaway beruntun + 3 Feeder Shorts untuk memecah plafon 0-3 views Long!",
+      "viral_score": 86,
+      "title_len": 52,
+      "ready_feeder_count": 0
+    }
+  ],
+  "hard_packaging_rules": [
+    "Frame 0 (first 1s) MUST look STRANGE (NOT pretty!) and pass the 1-second 'What is he doing?!' test (target <= 22-25% swipe-away).",
+    "Open with a deliberate oddity that forces viewers to ask 'WHY?' and HOLD the real answer until the final 15-20% of the video.",
+    "Zero dead seconds: target tight 38-52s rewatch sweet spot (100%+ AVD!) with a NEW picture, NEW problem, or NEW visual joke every 2-3.5 seconds.",
+    "Pick universal everyday objects everyone knows (bridge, house, boat, car, plane, road, escalator, train, pen, cart) + dead-simple plain title <= 40c Short / <= 55c Long (ZERO jargon, ZERO '#Shorts' in title!).",
+    "Every Short MUST include a personal-experience Pinned Comment + 1 background unfaedah 3D easter egg + matching Long video via Related Video.",
+    "Diagnose ONLY YouTube Studio's 2 core numbers (Stayed-to-Watch + AVD) plus Topic TAM — change ONE variable at a time (never blame hashtags/posting times!)."
+  ]
+}

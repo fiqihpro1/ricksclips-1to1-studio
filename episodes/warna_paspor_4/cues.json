@@ -1,0 +1,377 @@
+[
+ {
+  "f": 0,
+  "sfx": "artisticdude_swishes__swish_6",
+  "db": -8.5
+ },
+ {
+  "f": 1,
+  "sfx": "kenney_interface__switch_004",
+  "db": -12.0
+ },
+ {
+  "f": 26,
+  "sfx": "kenney_interface__click_001",
+  "db": -18.5
+ },
+ {
+  "f": 50,
+  "sfx": "kenney_rpg__metalclick",
+  "db": -15.5
+ },
+ {
+  "f": 71,
+  "sfx": "artisticdude_swishes__swish_2",
+  "db": -17.0
+ },
+ {
+  "f": 94,
+  "sfx": "kenney_impact__impactbell_heavy_000",
+  "db": -14.5
+ },
+ {
+  "f": 119,
+  "sfx": "kenney_interface__switch_001",
+  "db": -18.0
+ },
+ {
+  "f": 146,
+  "sfx": "kenney_interface__click_002",
+  "db": -19.5
+ },
+ {
+  "f": 172,
+  "sfx": "kenney_interface__switch_002",
+  "db": -19.0
+ },
+ {
+  "f": 202,
+  "sfx": "kenney_interface__click_003",
+  "db": -19.5
+ },
+ {
+  "f": 230,
+  "sfx": "kenney_interface__error_002",
+  "db": -15.5
+ },
+ {
+  "f": 243,
+  "sfx": "kenney_interface__click_004",
+  "db": -19.0
+ },
+ {
+  "f": 256,
+  "sfx": "artisticdude_swishes__swish_6",
+  "db": -12.0
+ },
+ {
+  "f": 282,
+  "sfx": "kenney_interface__click_005",
+  "db": -19.5
+ },
+ {
+  "f": 308,
+  "sfx": "kenney_rpg__metallatch",
+  "db": -17.0
+ },
+ {
+  "f": 334,
+  "sfx": "kenney_interface__switch_003",
+  "db": -19.0
+ },
+ {
+  "f": 360,
+  "sfx": "kenney_interface__click_001",
+  "db": -19.5
+ },
+ {
+  "f": 386,
+  "sfx": "ez_boings__bing_01_0",
+  "db": -14.0
+ },
+ {
+  "f": 409,
+  "sfx": "kenney_digital__highup",
+  "db": -15.0
+ },
+ {
+  "f": 430,
+  "sfx": "kenney_interface__click_003",
+  "db": -19.0
+ },
+ {
+  "f": 445,
+  "sfx": "artisticdude_swishes__swish_2",
+  "db": -11.5
+ },
+ {
+  "f": 470,
+  "sfx": "kenney_interface__confirmation_001",
+  "db": -13.5
+ },
+ {
+  "f": 496,
+  "sfx": "kenney_interface__click_002",
+  "db": -19.0
+ },
+ {
+  "f": 522,
+  "sfx": "kenney_digital__twotone1",
+  "db": -16.0
+ },
+ {
+  "f": 548,
+  "sfx": "kenney_interface__switch_004",
+  "db": -19.0
+ },
+ {
+  "f": 575,
+  "sfx": "artisticdude_swishes__swish_6",
+  "db": -11.5
+ },
+ {
+  "f": 600,
+  "sfx": "kenney_interface__click_001",
+  "db": -18.5
+ },
+ {
+  "f": 626,
+  "sfx": "kenney_interface__switch_005",
+  "db": -17.5
+ },
+ {
+  "f": 652,
+  "sfx": "kenney_interface__confirmation_002",
+  "db": -16.0
+ },
+ {
+  "f": 678,
+  "sfx": "kenney_digital__tone1",
+  "db": -16.5
+ },
+ {
+  "f": 702,
+  "sfx": "kenney_interface__click_004",
+  "db": -19.0
+ },
+ {
+  "f": 716,
+  "sfx": "artisticdude_swishes__swish_12",
+  "db": -14.5
+ },
+ {
+  "f": 744,
+  "sfx": "kenney_interface__switch_006",
+  "db": -19.0
+ },
+ {
+  "f": 772,
+  "sfx": "kenney_interface__click_003",
+  "db": -19.5
+ },
+ {
+  "f": 800,
+  "sfx": "kenney_interface__error_001",
+  "db": -15.0
+ },
+ {
+  "f": 819,
+  "sfx": "artisticdude_swishes__swish_6",
+  "db": -11.5
+ },
+ {
+  "f": 844,
+  "sfx": "kenney_interface__click_001",
+  "db": -19.0
+ },
+ {
+  "f": 853,
+  "sfx": "kenney_interface__confirmation_003",
+  "db": -14.5
+ },
+ {
+  "f": 880,
+  "sfx": "kenney_digital__phasejump1",
+  "db": -16.5
+ },
+ {
+  "f": 906,
+  "sfx": "kenney_interface__switch_002",
+  "db": -19.0
+ },
+ {
+  "f": 932,
+  "sfx": "kenney_impact__impactmetal_light_000",
+  "db": -17.5
+ },
+ {
+  "f": 968,
+  "sfx": "artisticdude_swishes__swish_2",
+  "db": -13.5
+ },
+ {
+  "f": 994,
+  "sfx": "kenney_interface__click_005",
+  "db": -19.0
+ },
+ {
+  "f": 1020,
+  "sfx": "kenney_digital__lowdown",
+  "db": -16.5
+ },
+ {
+  "f": 1046,
+  "sfx": "kenney_interface__switch_007",
+  "db": -19.0
+ },
+ {
+  "f": 1072,
+  "sfx": "kenney_interface__click_002",
+  "db": -19.0
+ },
+ {
+  "f": 1096,
+  "sfx": "artisticdude_swishes__swish_6",
+  "db": -11.5
+ },
+ {
+  "f": 1122,
+  "sfx": "kenney_interface__click_003",
+  "db": -19.0
+ },
+ {
+  "f": 1148,
+  "sfx": "kenney_interface__switch_004",
+  "db": -18.5
+ },
+ {
+  "f": 1174,
+  "sfx": "kenney_digital__twotone2",
+  "db": -16.0
+ },
+ {
+  "f": 1200,
+  "sfx": "kenney_interface__click_001",
+  "db": -19.5
+ },
+ {
+  "f": 1221,
+  "sfx": "kenney_interface__confirmation_001",
+  "db": -13.5
+ },
+ {
+  "f": 1248,
+  "sfx": "kenney_interface__switch_003",
+  "db": -18.5
+ },
+ {
+  "f": 1274,
+  "sfx": "kenney_interface__click_004",
+  "db": -19.0
+ },
+ {
+  "f": 1300,
+  "sfx": "kenney_impact__impactmetal_light_001",
+  "db": -18.0
+ },
+ {
+  "f": 1324,
+  "sfx": "artisticdude_swishes__swish_12",
+  "db": -16.0
+ },
+ {
+  "f": 1341,
+  "sfx": "kenney_interface__confirmation_004",
+  "db": -13.5
+ },
+ {
+  "f": 1368,
+  "sfx": "kenney_interface__click_002",
+  "db": -19.0
+ },
+ {
+  "f": 1396,
+  "sfx": "kenney_digital__highup",
+  "db": -16.5
+ },
+ {
+  "f": 1422,
+  "sfx": "kenney_interface__switch_005",
+  "db": -19.0
+ },
+ {
+  "f": 1448,
+  "sfx": "kenney_interface__click_005",
+  "db": -19.0
+ },
+ {
+  "f": 1471,
+  "sfx": "kenney_interface__confirmation_002",
+  "db": -13.5
+ },
+ {
+  "f": 1496,
+  "sfx": "kenney_interface__click_001",
+  "db": -19.0
+ },
+ {
+  "f": 1522,
+  "sfx": "kenney_interface__switch_001",
+  "db": -18.5
+ },
+ {
+  "f": 1552,
+  "sfx": "kenney_impact__impactbell_heavy_001",
+  "db": -14.5
+ },
+ {
+  "f": 1578,
+  "sfx": "kenney_interface__click_003",
+  "db": -19.0
+ },
+ {
+  "f": 1600,
+  "sfx": "artisticdude_swishes__swish_6",
+  "db": -11.0
+ },
+ {
+  "f": 1624,
+  "sfx": "ez_boings__bing_01_0",
+  "db": -14.0
+ },
+ {
+  "f": 1644,
+  "sfx": "kenney_interface__switch_006",
+  "db": -16.5
+ },
+ {
+  "f": 1662,
+  "sfx": "artisticdude_swishes__swish_6",
+  "db": -11.5
+ },
+ {
+  "f": 1690,
+  "sfx": "kenney_interface__click_002",
+  "db": -19.0
+ },
+ {
+  "f": 1718,
+  "sfx": "kenney_rpg__metalclick",
+  "db": -17.0
+ },
+ {
+  "f": 1746,
+  "sfx": "kenney_interface__switch_004",
+  "db": -18.5
+ },
+ {
+  "f": 1774,
+  "sfx": "kenney_interface__click_003",
+  "db": -19.0
+ },
+ {
+  "f": 1796,
+  "sfx": "artisticdude_swishes__swish_12",
+  "db": -14.5
+ }
+]

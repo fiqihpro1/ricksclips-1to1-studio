@@ -1,0 +1,6 @@
+[
+  { "t0": 0.0,  "t1": 12.4, "file": "../../assets/bgm/bgm-quirky-dog.mp3", "offset": 0.0 },
+  { "t0": 12.4, "t1": 25.4, "file": "../../assets/bgm/bgm-scheming-weasel-faster.mp3", "offset": 0.0 },
+  { "t0": 25.4, "t1": 36.4, "file": "../../assets/bgm/bgm-cipher.mp3", "offset": 24.0 },
+  { "t0": 36.4, "t1": 48.0, "file": "../../assets/bgm/bgm-marty-gots-a-plan.mp3", "offset": 8.0 }
+]
