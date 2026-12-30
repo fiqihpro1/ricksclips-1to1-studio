@@ -1,0 +1,1407 @@
+{
+  "studio_version": "15.1",
+  "generated_on": "2026-12-30",
+  "upcoming_week": {
+    "week_start": "2027-01-03",
+    "week_end": "2027-01-09"
+  },
+  "format_scope": "youtube_long_only",
+  "channel_id": "UC5l1ji6d5uryb_IzhrICYWA",
+  "channel_snapshot": {
+    "status": "skipped",
+    "videos": []
+  },
+  "existing_episodes": [
+    "ac_mobil_bau",
+    "batu_rel_kereta",
+    "bentuk_penyelamat_roller_coaster",
+    "cermin_lift",
+    "denda_telat",
+    "eskalator_pegangan_cepat",
+    "gedung_4t_leleh_mobil",
+    "insting_bikin_nabrak",
+    "jebakan_tank_besi_silang",
+    "jembatan_1940_flutter",
+    "jembatan_angin_90m",
+    "jembatan_london_3hari",
+    "jendela_pesawat_kotak",
+    "kapal_1_derajat",
+    "kenapa_jembatan_melengkung_panas",
+    "kenapa_kereta_bawa_pasir",
+    "kenapa_roda_troli_selalu_oleng",
+    "kenapa_tutup_pulpen_bolong",
+    "kota_hapus_semua_lampu_merah",
+    "lift_tanpa_lantai_4",
+    "lubang_jendela_pesawat",
+    "lubang_tutup_gorong",
+    "penutup_mata_bajak_laut",
+    "pintu_putar_mall",
+    "preview_v69",
+    "roket_5t_salah_ketik",
+    "spike_effect",
+    "tangga_kastil_kanan",
+    "tiga_blunder_miliaran",
+    "tiga_proyek_miliaran",
+    "tol_26_lajur_macet",
+    "tuang_galon_vortex",
+    "universal_showcase",
+    "warna_paspor_4",
+    "world_showcase",
+    "world_showcase_v6"
+  ],
+  "available_3d_presets": [
+    "prehistoric_jungle",
+    "medieval_castle",
+    "pirate_stormy_sea",
+    "traditional_market",
+    "desert_caravan",
+    "snow_mountain",
+    "tropical_beach",
+    "modern_metro_cafe",
+    "scifi_space_station"
+  ],
+  "learning_memory_files": [
+    "C:\\Users\\WINDOWS 11\\Videos\\DioramaShorts\\CHANNEL_LEARNING_MEMORY.json",
+    "C:\\Users\\WINDOWS 11\\Videos\\DioramaShorts\\LEARNING_RULES.md"
+  ],
+  "anti_repeat_and_freshness_gate": {
+    "registry_file": "C:\\Users\\WINDOWS 11\\Downloads\\Praktikum Database\\ricksclips-1to1-studio\\plans\\topic_history_registry.json",
+    "registry_counts": {
+      "total": 62,
+      "uploaded": 21,
+      "rendered_local": 31,
+      "picked": 4,
+      "planned_long": 6
+    },
+    "max_age_days_long": 180,
+    "scout_status": "ok",
+    "recent_long_pillars_cooldown": [
+      "ai_survival_future",
+      "ai_survival_future",
+      "railway_civil_eng"
+    ],
+    "hard_rules": [
+      "NEVER propose ANY concept already uploaded (Long or Short), rendered locally in episodes/, auto-picked, or planned in previous plans/yt_long_*.md files!",
+      "NEVER propose stale/old reference concepts older than 180 days; prioritize HOT_THIS_WEEK / FRESH_THIS_MONTH candidates from fresh_long_candidates below!",
+      "Verify every chosen Long concept scores >= 9/12 on Studio v15.0 Story Scorer and checks out against >= 2 independent factual sources."
+    ]
+  },
+  "fresh_long_candidates": [
+    {
+      "slug": "cara_gila_singapura_hapus_kemacetan_total",
+      "lang": "id",
+      "format": "long",
+      "pillar": "railway_civil_eng",
+      "title": "Cara Gila Singapura Hapus Kemacetan Total!",
+      "title_len": 42,
+      "source_title_en": "How Singapore Solved Traffic",
+      "needs_id_localization": false,
+      "source_id": "hhLw2Il8z4E",
+      "source_url": "https://www.youtube.com/watch?v=hhLw2Il8z4E",
+      "source_channel": "@HalfAsInteresting",
+      "source_upload_date": "2026-12-23",
+      "age_days": 7,
+      "source_views": 720067,
+      "source_views_per_day": 102866.7,
+      "freshness_tier": "HOT_THIS_WEEK",
+      "freshness_bonus": 14,
+      "origin": "live_trend_scout",
+      "preset": "modern_metro_cafe",
+      "world_theme": "highway_countryside",
+      "thumb_text": "RAHASIA GILA!",
+      "thumb_highlight": "GILA!",
+      "hook_0_3s": "Frame 0 ANEH (adaptasi tren segar @HalfAsInteresting 2026-12-23): Visualkan langsung aksi paling janggal dari 'How Singapore Solved Traffic' di detik 0 tanpa bocorkan jawabannya sampai 15% akhir!",
+      "unfaedah_gag": "Bystander melongo sambil angkat papan skor '0/10' + X-Ray mekanisme nyata + reaksi komedi karakter!",
+      "pinned_comment": "Jujur, sebelum lihat penjelasan ini kamu kepikiran nggak alasannya? Tulis tebakan awalmu di bawah! 👇",
+      "keywords": [
+        "gila",
+        "hapus",
+        "kemacetan",
+        "singapore",
+        "solved",
+        "total"
+      ],
+      "benchmark_ref": "LIVE FRESH @HalfAsInteresting (2026-12-23, 7d ago, 720,067 views / 102,867/day): How Singapore Solved Traffic",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "viral_score": 97,
+      "already_rendered_locally": false,
+      "chapters": [
+        "00:00 Hook Aneh & Kontradiksi Awal (Cara Gila Singapura Hapus Kemacetan Total!)",
+        "01:45 Masalah Tersembunyi & Kegagalan Cara Biasa",
+        "04:30 Bedah X-Ray 3D & Eskalasi Nyata",
+        "07:45 Plot Twist Jenius & Dampak Modern"
+      ],
+      "why_it_monetizes": "Fresh live-trending long/explainer concept (@HalfAsInteresting 2026-12-23, 720,067 views) with zero channel overlap!",
+      "target_duration": "9-12 menit",
+      "universal_everyday_tam": true,
+      "cooldown_penalty": -3,
+      "verified_fresh_unique": true,
+      "rubric_12": {
+        "strange_one_sentence": 2,
+        "visually_drawable": 1,
+        "clever_turn": 2,
+        "escalation": 1,
+        "two_sources": 1,
+        "compact_locations": 2
+      },
+      "score_12": 9,
+      "pass_9": true,
+      "sources": [],
+      "single_source_disclosure": false
+    },
+    {
+      "slug": "kejar_kereta_liar_sambil_jalan_mundur",
+      "lang": "id",
+      "format": "long",
+      "pillar": "railway_civil_eng",
+      "title": "Kejar Kereta Liar Sambil Jalan Mundur!",
+      "title_len": 38,
+      "source_title_en": "They Drove Backwards to Catch a Runaway Train",
+      "needs_id_localization": false,
+      "source_id": "NJat_JWkHOg",
+      "source_url": "https://www.youtube.com/watch?v=NJat_JWkHOg",
+      "source_channel": "@SegmentZero",
+      "source_upload_date": "2026-12-27",
+      "age_days": 3,
+      "source_views": 16686,
+      "source_views_per_day": 5562.0,
+      "freshness_tier": "HOT_THIS_WEEK",
+      "freshness_bonus": 14,
+      "origin": "live_trend_scout",
+      "preset": "modern_metro_cafe",
+      "world_theme": "canyon_railroad_gorge",
+      "thumb_text": "RAHASIA GILA!",
+      "thumb_highlight": "GILA!",
+      "hook_0_3s": "Frame 0 ANEH (adaptasi tren segar @SegmentZero 2026-12-27): Visualkan langsung aksi paling janggal dari 'They Drove Backwards to Catch a Runaway Train' di detik 0 tanpa bocorkan jawabannya sampai 15% akhir!",
+      "unfaedah_gag": "Bystander melongo sambil angkat papan skor '0/10' + X-Ray mekanisme nyata + reaksi komedi karakter!",
+      "pinned_comment": "Jujur, sebelum lihat penjelasan ini kamu kepikiran nggak alasannya? Tulis tebakan awalmu di bawah! 👇",
+      "keywords": [
+        "backwards",
+        "catch",
+        "drove",
+        "kejar",
+        "liar",
+        "mundur"
+      ],
+      "benchmark_ref": "LIVE FRESH @SegmentZero (2026-12-27, 3d ago, 16,686 views / 5,562/day): They Drove Backwards to Catch a Runaway Train",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "viral_score": 93,
+      "already_rendered_locally": false,
+      "chapters": [
+        "00:00 Hook Aneh & Kontradiksi Awal (Kejar Kereta Liar Sambil Jalan Mundur!)",
+        "01:45 Masalah Tersembunyi & Kegagalan Cara Biasa",
+        "04:30 Bedah X-Ray 3D & Eskalasi Nyata",
+        "07:45 Plot Twist Jenius & Dampak Modern"
+      ],
+      "why_it_monetizes": "Fresh live-trending long/explainer concept (@SegmentZero 2026-12-27, 16,686 views) with zero channel overlap!",
+      "target_duration": "9-12 menit",
+      "universal_everyday_tam": true,
+      "cooldown_penalty": -3,
+      "verified_fresh_unique": true,
+      "rubric_12": {
+        "strange_one_sentence": 2,
+        "visually_drawable": 2,
+        "clever_turn": 2,
+        "escalation": 1,
+        "two_sources": 1,
+        "compact_locations": 2
+      },
+      "score_12": 10,
+      "pass_9": true,
+      "sources": [],
+      "single_source_disclosure": false
+    },
+    {
+      "slug": "balapan_200_tahun_bikin_kereta_tercepat",
+      "lang": "id",
+      "format": "long",
+      "pillar": "railway_civil_eng",
+      "title": "Balapan 200 Tahun Bikin Kereta Tercepat!",
+      "title_len": 40,
+      "source_title_en": "The 200-Year Race to Build the World's Fastest Train",
+      "needs_id_localization": false,
+      "source_id": "X9MhYk6vUcI",
+      "source_url": "https://www.youtube.com/watch?v=X9MhYk6vUcI",
+      "source_channel": "@SegmentZero",
+      "source_upload_date": "2026-12-21",
+      "age_days": 9,
+      "source_views": 304126,
+      "source_views_per_day": 33791.8,
+      "freshness_tier": "FRESH_THIS_MONTH",
+      "freshness_bonus": 10,
+      "origin": "live_trend_scout",
+      "preset": "modern_metro_cafe",
+      "world_theme": "canyon_railroad_gorge",
+      "thumb_text": "RAHASIA GILA!",
+      "thumb_highlight": "GILA!",
+      "hook_0_3s": "Frame 0 ANEH (adaptasi tren segar @SegmentZero 2026-12-21): Visualkan langsung aksi paling janggal dari 'The 200-Year Race to Build the World's Fastest Train' di detik 0 tanpa bocorkan jawabannya sampai 15% akhir!",
+      "unfaedah_gag": "Bystander melongo sambil angkat papan skor '0/10' + X-Ray mekanisme nyata + reaksi komedi karakter!",
+      "pinned_comment": "Jujur, sebelum lihat penjelasan ini kamu kepikiran nggak alasannya? Tulis tebakan awalmu di bawah! 👇",
+      "keywords": [
+        "200",
+        "balapan",
+        "build",
+        "fastest",
+        "race",
+        "tahun"
+      ],
+      "benchmark_ref": "LIVE FRESH @SegmentZero (2026-12-21, 9d ago, 304,126 views / 33,792/day): The 200-Year Race to Build the World's Fastest Train",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "viral_score": 91,
+      "already_rendered_locally": false,
+      "chapters": [
+        "00:00 Hook Aneh & Kontradiksi Awal (Balapan 200 Tahun Bikin Kereta Tercepat!)",
+        "01:45 Masalah Tersembunyi & Kegagalan Cara Biasa",
+        "04:30 Bedah X-Ray 3D & Eskalasi Nyata",
+        "07:45 Plot Twist Jenius & Dampak Modern"
+      ],
+      "why_it_monetizes": "Fresh live-trending long/explainer concept (@SegmentZero 2026-12-21, 304,126 views) with zero channel overlap!",
+      "target_duration": "9-12 menit",
+      "universal_everyday_tam": true,
+      "cooldown_penalty": -3,
+      "verified_fresh_unique": true,
+      "rubric_12": {
+        "strange_one_sentence": 2,
+        "visually_drawable": 2,
+        "clever_turn": 2,
+        "escalation": 1,
+        "two_sources": 1,
+        "compact_locations": 2
+      },
+      "score_12": 10,
+      "pass_9": true,
+      "sources": [],
+      "single_source_disclosure": false
+    },
+    {
+      "slug": "rahasia_rekayasa_gila_di_balik_nokia_3310",
+      "lang": "id",
+      "format": "long",
+      "pillar": "hidden_science_survival",
+      "title": "Rahasia Rekayasa Gila di Balik Nokia 3310!",
+      "title_len": 42,
+      "source_title_en": "The Insane Engineering of Nokia 3310",
+      "needs_id_localization": false,
+      "source_id": "A2jVyZbmw7A",
+      "source_url": "https://www.youtube.com/watch?v=A2jVyZbmw7A",
+      "source_channel": "@RealEngineering",
+      "source_upload_date": "2026-12-12",
+      "age_days": 18,
+      "source_views": 1178344,
+      "source_views_per_day": 65463.6,
+      "freshness_tier": "FRESH_THIS_MONTH",
+      "freshness_bonus": 10,
+      "origin": "live_trend_scout",
+      "preset": "modern_metro_cafe",
+      "world_theme": "ai_server_bunker",
+      "thumb_text": "RAHASIA GILA!",
+      "thumb_highlight": "GILA!",
+      "hook_0_3s": "Frame 0 ANEH (adaptasi tren segar @RealEngineering 2026-12-12): Visualkan langsung aksi paling janggal dari 'The Insane Engineering of Nokia 3310' di detik 0 tanpa bocorkan jawabannya sampai 15% akhir!",
+      "unfaedah_gag": "Bystander melongo sambil angkat papan skor '0/10' + X-Ray mekanisme nyata + reaksi komedi karakter!",
+      "pinned_comment": "Jujur, sebelum lihat penjelasan ini kamu kepikiran nggak alasannya? Tulis tebakan awalmu di bawah! 👇",
+      "keywords": [
+        "3310",
+        "balik",
+        "engineering",
+        "gila",
+        "insane",
+        "nokia"
+      ],
+      "benchmark_ref": "LIVE FRESH @RealEngineering (2026-12-12, 18d ago, 1,178,344 views / 65,464/day): The Insane Engineering of Nokia 3310",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "viral_score": 90,
+      "already_rendered_locally": false,
+      "chapters": [
+        "00:00 Hook Aneh & Kontradiksi Awal (Rahasia Rekayasa Gila di Balik Nokia 3310!)",
+        "01:45 Masalah Tersembunyi & Kegagalan Cara Biasa",
+        "04:30 Bedah X-Ray 3D & Eskalasi Nyata",
+        "07:45 Plot Twist Jenius & Dampak Modern"
+      ],
+      "why_it_monetizes": "Fresh live-trending long/explainer concept (@RealEngineering 2026-12-12, 1,178,344 views) with zero channel overlap!",
+      "target_duration": "9-12 menit",
+      "universal_everyday_tam": true,
+      "cooldown_penalty": -4,
+      "verified_fresh_unique": true,
+      "rubric_12": {
+        "strange_one_sentence": 2,
+        "visually_drawable": 1,
+        "clever_turn": 2,
+        "escalation": 1,
+        "two_sources": 1,
+        "compact_locations": 2
+      },
+      "score_12": 9,
+      "pass_9": true,
+      "sources": [],
+      "single_source_disclosure": false
+    },
+    {
+      "slug": "logistik_gila_musim_mudik_terbesar_dunia",
+      "lang": "id",
+      "format": "long",
+      "pillar": "everyday_paradox",
+      "title": "Logistik Gila Musim Mudik Terbesar Dunia!",
+      "title_len": 41,
+      "source_title_en": "The Logistics of the World’s Biggest Travel Period",
+      "needs_id_localization": false,
+      "source_id": "Q3EZF-UYdLE",
+      "source_url": "https://www.youtube.com/watch?v=Q3EZF-UYdLE",
+      "source_channel": "@HalfAsInteresting",
+      "source_upload_date": "2026-12-17",
+      "age_days": 13,
+      "source_views": 494131,
+      "source_views_per_day": 38010.1,
+      "freshness_tier": "FRESH_THIS_MONTH",
+      "freshness_bonus": 10,
+      "origin": "live_trend_scout",
+      "preset": "modern_metro_cafe",
+      "world_theme": "city_avenue",
+      "thumb_text": "RAHASIA GILA!",
+      "thumb_highlight": "GILA!",
+      "hook_0_3s": "Frame 0 ANEH (adaptasi tren segar @HalfAsInteresting 2026-12-17): Visualkan langsung aksi paling janggal dari 'The Logistics of the World’s Biggest Travel Period' di detik 0 tanpa bocorkan jawabannya sampai 15% akhir!",
+      "unfaedah_gag": "Bystander melongo sambil angkat papan skor '0/10' + X-Ray mekanisme nyata + reaksi komedi karakter!",
+      "pinned_comment": "Jujur, sebelum lihat penjelasan ini kamu kepikiran nggak alasannya? Tulis tebakan awalmu di bawah! 👇",
+      "keywords": [
+        "biggest",
+        "gila",
+        "logistics",
+        "logistik",
+        "mudik",
+        "musim"
+      ],
+      "benchmark_ref": "LIVE FRESH @HalfAsInteresting (2026-12-17, 13d ago, 494,131 views / 38,010/day): The Logistics of the World’s Biggest Travel Period",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "viral_score": 90,
+      "already_rendered_locally": false,
+      "chapters": [
+        "00:00 Hook Aneh & Kontradiksi Awal (Logistik Gila Musim Mudik Terbesar Dunia!)",
+        "01:45 Masalah Tersembunyi & Kegagalan Cara Biasa",
+        "04:30 Bedah X-Ray 3D & Eskalasi Nyata",
+        "07:45 Plot Twist Jenius & Dampak Modern"
+      ],
+      "why_it_monetizes": "Fresh live-trending long/explainer concept (@HalfAsInteresting 2026-12-17, 494,131 views) with zero channel overlap!",
+      "target_duration": "9-12 menit",
+      "universal_everyday_tam": false,
+      "cooldown_penalty": 0,
+      "verified_fresh_unique": true,
+      "rubric_12": {
+        "strange_one_sentence": 2,
+        "visually_drawable": 1,
+        "clever_turn": 2,
+        "escalation": 1,
+        "two_sources": 1,
+        "compact_locations": 2
+      },
+      "score_12": 9,
+      "pass_9": true,
+      "sources": [],
+      "single_source_disclosure": false
+    },
+    {
+      "slug": "rahasia_mixue_kalahkan_raksasa_dunia",
+      "lang": "id",
+      "format": "long",
+      "pillar": "loophole_social",
+      "title": "Rahasia Mixue Kalahkan Raksasa Dunia!",
+      "title_len": 37,
+      "source_title_en": "How Mixue Became the World’s Largest Food Chain in Less Than 30 Years",
+      "needs_id_localization": false,
+      "source_id": "nFp66vW76MY",
+      "source_url": "https://www.youtube.com/watch?v=nFp66vW76MY",
+      "source_channel": "@HalfAsInteresting",
+      "source_upload_date": "2026-12-10",
+      "age_days": 20,
+      "source_views": 712809,
+      "source_views_per_day": 35640.4,
+      "freshness_tier": "FRESH_THIS_MONTH",
+      "freshness_bonus": 10,
+      "origin": "live_trend_scout",
+      "preset": "modern_metro_cafe",
+      "world_theme": "corporate_office_floor",
+      "thumb_text": "RAHASIA GILA!",
+      "thumb_highlight": "GILA!",
+      "hook_0_3s": "Frame 0 ANEH (adaptasi tren segar @HalfAsInteresting 2026-12-10): Visualkan langsung aksi paling janggal dari 'How Mixue Became the World’s Largest Food Chain in Less Than 30 Years' di detik 0 tanpa bocorkan jawabannya sampai 15% akhir!",
+      "unfaedah_gag": "Bystander melongo sambil angkat papan skor '0/10' + X-Ray mekanisme nyata + reaksi komedi karakter!",
+      "pinned_comment": "Jujur, sebelum lihat penjelasan ini kamu kepikiran nggak alasannya? Tulis tebakan awalmu di bawah! 👇",
+      "keywords": [
+        "30",
+        "became",
+        "chain",
+        "food",
+        "kalahkan",
+        "largest"
+      ],
+      "benchmark_ref": "LIVE FRESH @HalfAsInteresting (2026-12-10, 20d ago, 712,809 views / 35,640/day): How Mixue Became the World’s Largest Food Chain in Less Than 30 Years",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "viral_score": 90,
+      "already_rendered_locally": false,
+      "chapters": [
+        "00:00 Hook Aneh & Kontradiksi Awal (Rahasia Mixue Kalahkan Raksasa Dunia!)",
+        "01:45 Masalah Tersembunyi & Kegagalan Cara Biasa",
+        "04:30 Bedah X-Ray 3D & Eskalasi Nyata",
+        "07:45 Plot Twist Jenius & Dampak Modern"
+      ],
+      "why_it_monetizes": "Fresh live-trending long/explainer concept (@HalfAsInteresting 2026-12-10, 712,809 views) with zero channel overlap!",
+      "target_duration": "9-12 menit",
+      "universal_everyday_tam": false,
+      "cooldown_penalty": 0,
+      "verified_fresh_unique": true,
+      "rubric_12": {
+        "strange_one_sentence": 2,
+        "visually_drawable": 1,
+        "clever_turn": 2,
+        "escalation": 1,
+        "two_sources": 1,
+        "compact_locations": 2
+      },
+      "score_12": 9,
+      "pass_9": true,
+      "sources": [],
+      "single_source_disclosure": false
+    },
+    {
+      "slug": "rahasia_pesawat_kiamat_terbang_tanpa_henti",
+      "lang": "id",
+      "format": "long",
+      "pillar": "wwii_coldwar_espionage",
+      "title": "Rahasia Pesawat Kiamat Terbang Tanpa Henti!",
+      "title_len": 43,
+      "source_title_en": "How the U.S. Doomsday Plane Works",
+      "needs_id_localization": false,
+      "source_id": "krSePO1QsDI",
+      "source_url": "https://www.youtube.com/watch?v=krSePO1QsDI",
+      "source_channel": "@NeoExplains",
+      "source_upload_date": "2026-07-13",
+      "age_days": 170,
+      "source_views": 3193777,
+      "source_views_per_day": 18786.9,
+      "freshness_tier": "RECENT_90D",
+      "freshness_bonus": 5,
+      "origin": "live_trend_scout",
+      "preset": "modern_metro_cafe",
+      "world_theme": "airport_runway_cabin",
+      "thumb_text": "RAHASIA GILA!",
+      "thumb_highlight": "GILA!",
+      "hook_0_3s": "Frame 0 ANEH (adaptasi tren segar @NeoExplains 2026-07-13): Visualkan langsung aksi paling janggal dari 'How the U.S. Doomsday Plane Works' di detik 0 tanpa bocorkan jawabannya sampai 15% akhir!",
+      "unfaedah_gag": "Bystander melongo sambil angkat papan skor '0/10' + X-Ray mekanisme nyata + reaksi komedi karakter!",
+      "pinned_comment": "Jujur, sebelum lihat penjelasan ini kamu kepikiran nggak alasannya? Tulis tebakan awalmu di bawah! 👇",
+      "keywords": [
+        "doomsday",
+        "henti",
+        "kiamat",
+        "plane",
+        "terbang",
+        "works"
+      ],
+      "benchmark_ref": "LIVE FRESH @NeoExplains (2026-07-13, 170d ago, 3,193,777 views / 18,787/day): How the U.S. Doomsday Plane Works",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "viral_score": 87,
+      "already_rendered_locally": false,
+      "chapters": [
+        "00:00 Hook Aneh & Kontradiksi Awal (Rahasia Pesawat Kiamat Terbang Tanpa Henti!)",
+        "01:45 Masalah Tersembunyi & Kegagalan Cara Biasa",
+        "04:30 Bedah X-Ray 3D & Eskalasi Nyata",
+        "07:45 Plot Twist Jenius & Dampak Modern"
+      ],
+      "why_it_monetizes": "Fresh live-trending long/explainer concept (@NeoExplains 2026-07-13, 3,193,777 views) with zero channel overlap!",
+      "target_duration": "9-12 menit",
+      "universal_everyday_tam": true,
+      "cooldown_penalty": 0,
+      "verified_fresh_unique": true,
+      "rubric_12": {
+        "strange_one_sentence": 2,
+        "visually_drawable": 2,
+        "clever_turn": 2,
+        "escalation": 1,
+        "two_sources": 1,
+        "compact_locations": 2
+      },
+      "score_12": 10,
+      "pass_9": true,
+      "sources": [],
+      "single_source_disclosure": false
+    },
+    {
+      "slug": "kenapa_panel_surya_gagal_total_di_bulan",
+      "lang": "id",
+      "format": "long",
+      "pillar": "ai_survival_future",
+      "title": "Kenapa Panel Surya Gagal Total di Bulan?",
+      "title_len": 40,
+      "source_title_en": "Why Solar Won't Work on the Moon",
+      "needs_id_localization": false,
+      "source_id": "3edb4xqo-k4",
+      "source_url": "https://www.youtube.com/watch?v=3edb4xqo-k4",
+      "source_channel": "@RealEngineering",
+      "source_upload_date": "2026-12-19",
+      "age_days": 11,
+      "source_views": 1182728,
+      "source_views_per_day": 107520.7,
+      "freshness_tier": "FRESH_THIS_MONTH",
+      "freshness_bonus": 10,
+      "origin": "live_trend_scout",
+      "preset": "modern_metro_cafe",
+      "world_theme": "ai_server_bunker",
+      "thumb_text": "RAHASIA GILA!",
+      "thumb_highlight": "GILA!",
+      "hook_0_3s": "Frame 0 ANEH (adaptasi tren segar @RealEngineering 2026-12-19): Visualkan langsung aksi paling janggal dari 'Why Solar Won't Work on the Moon' di detik 0 tanpa bocorkan jawabannya sampai 15% akhir!",
+      "unfaedah_gag": "Bystander melongo sambil angkat papan skor '0/10' + X-Ray mekanisme nyata + reaksi komedi karakter!",
+      "pinned_comment": "Jujur, sebelum lihat penjelasan ini kamu kepikiran nggak alasannya? Tulis tebakan awalmu di bawah! 👇",
+      "keywords": [
+        "bulan",
+        "gagal",
+        "moon",
+        "panel",
+        "solar",
+        "surya"
+      ],
+      "benchmark_ref": "LIVE FRESH @RealEngineering (2026-12-19, 11d ago, 1,182,728 views / 107,521/day): Why Solar Won't Work on the Moon",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "viral_score": 82,
+      "already_rendered_locally": false,
+      "chapters": [
+        "00:00 Hook Aneh & Kontradiksi Awal (Kenapa Panel Surya Gagal Total di Bulan?)",
+        "01:45 Masalah Tersembunyi & Kegagalan Cara Biasa",
+        "04:30 Bedah X-Ray 3D & Eskalasi Nyata",
+        "07:45 Plot Twist Jenius & Dampak Modern"
+      ],
+      "why_it_monetizes": "Fresh live-trending long/explainer concept (@RealEngineering 2026-12-19, 1,182,728 views) with zero channel overlap!",
+      "target_duration": "9-12 menit",
+      "universal_everyday_tam": false,
+      "cooldown_penalty": -10,
+      "verified_fresh_unique": true,
+      "rubric_12": {
+        "strange_one_sentence": 2,
+        "visually_drawable": 1,
+        "clever_turn": 2,
+        "escalation": 1,
+        "two_sources": 1,
+        "compact_locations": 2
+      },
+      "score_12": 9,
+      "pass_9": true,
+      "sources": [],
+      "single_source_disclosure": false
+    },
+    {
+      "slug": "cara_baru_ilmuwan_ciptakan_fusi_nuklir",
+      "lang": "id",
+      "format": "long",
+      "pillar": "ai_survival_future",
+      "title": "Cara Baru Ilmuwan Ciptakan Fusi Nuklir!",
+      "title_len": 39,
+      "source_title_en": "A New Way to Achieve Nuclear Fusion: Pacific Fusion",
+      "needs_id_localization": false,
+      "source_id": "_wpj-7r_Exs",
+      "source_url": "https://www.youtube.com/watch?v=_wpj-7r_Exs",
+      "source_channel": "@RealEngineering",
+      "source_upload_date": "2026-12-05",
+      "age_days": 25,
+      "source_views": 1770718,
+      "source_views_per_day": 70828.7,
+      "freshness_tier": "FRESH_THIS_MONTH",
+      "freshness_bonus": 10,
+      "origin": "live_trend_scout",
+      "preset": "modern_metro_cafe",
+      "world_theme": "ai_server_bunker",
+      "thumb_text": "RAHASIA GILA!",
+      "thumb_highlight": "GILA!",
+      "hook_0_3s": "Frame 0 ANEH (adaptasi tren segar @RealEngineering 2026-12-05): Visualkan langsung aksi paling janggal dari 'A New Way to Achieve Nuclear Fusion: Pacific Fusion' di detik 0 tanpa bocorkan jawabannya sampai 15% akhir!",
+      "unfaedah_gag": "Bystander melongo sambil angkat papan skor '0/10' + X-Ray mekanisme nyata + reaksi komedi karakter!",
+      "pinned_comment": "Jujur, sebelum lihat penjelasan ini kamu kepikiran nggak alasannya? Tulis tebakan awalmu di bawah! 👇",
+      "keywords": [
+        "achieve",
+        "ciptakan",
+        "fusi",
+        "fusion",
+        "ilmuwan",
+        "new"
+      ],
+      "benchmark_ref": "LIVE FRESH @RealEngineering (2026-12-05, 25d ago, 1,770,718 views / 70,829/day): A New Way to Achieve Nuclear Fusion: Pacific Fusion",
+      "scores": {
+        "relatability": 24,
+        "paradox": 25,
+        "visual_3d": 25,
+        "debate": 24
+      },
+      "viral_score": 80,
+      "already_rendered_locally": false,
+      "chapters": [
+        "00:00 Hook Aneh & Kontradiksi Awal (Cara Baru Ilmuwan Ciptakan Fusi Nuklir!)",
+        "01:45 Masalah Tersembunyi & Kegagalan Cara Biasa",
+        "04:30 Bedah X-Ray 3D & Eskalasi Nyata",
+        "07:45 Plot Twist Jenius & Dampak Modern"
+      ],
+      "why_it_monetizes": "Fresh live-trending long/explainer concept (@RealEngineering 2026-12-05, 1,770,718 views) with zero channel overlap!",
+      "target_duration": "9-12 menit",
+      "universal_everyday_tam": false,
+      "cooldown_penalty": -10,
+      "verified_fresh_unique": true,
+      "rubric_12": {
+        "strange_one_sentence": 2,
+        "visually_drawable": 1,
+        "clever_turn": 2,
+        "escalation": 1,
+        "two_sources": 1,
+        "compact_locations": 2
+      },
+      "score_12": 9,
+      "pass_9": true,
+      "sources": [],
+      "single_source_disclosure": false
+    },
+    {
+      "slug": "long_rahasia_benda_harian_penyelamat",
+      "lang": "id",
+      "pillar": "everyday_paradox",
+      "title": "4 Benda Harian Yang Diam-Diam Jaga Nyawamu!",
+      "thumb_text": "BUKAN HIASAN!",
+      "thumb_highlight": "HIASAN!",
+      "target_duration": "9-11 menit",
+      "preset": "modern_metro_cafe",
+      "world_theme": "suburban_house_interior",
+      "feeder_shorts": [
+        "kenapa_kabel_listrik_ada_bola_oranye",
+        "kenapa_pintu_kulkas_tidak_pakai_grendel",
+        "kenapa_kaca_mobil_pecah_jadi_butiran"
+      ],
+      "chapters": [
+        "00:00 Detail Aneh di Sekitarmu Yang Lahir Dari Tragedi Nyata",
+        "01:55 Benda #1: Kenapa Pintu Kulkas Dilarang Pakai Kunci Sejak 1956",
+        "04:10 Benda #2: Kaca Depan vs Kaca Samping Mobil — Kenapa Pecahnya Beda?",
+        "06:25 Benda #3: Bola Oranye Raksasa di Kabel SUTET Yang Menyelamatkan Pilot",
+        "08:30 Benda #4: Kode Garis Rahasia di Dinding Mercusuar Siang Hari"
+      ],
+      "why_it_monetizes": "100% topik baru nol tumpang tindih dengan episode lama; memakai benda yang dilihat penonton Indonesia setiap hari (kulkas, mobil, kabel listrik, pantai) untuk CTR tinggi!",
+      "added_date": "2026-12-30",
+      "format": "long",
+      "title_len": 43,
+      "freshness_tier": "UNTAPPED_RESERVE_2026",
+      "freshness_bonus": 4,
+      "origin": "untapped_reserve",
+      "age_days": 0,
+      "already_rendered_locally": false,
+      "viral_score": 77,
+      "universal_everyday_tam": false,
+      "cooldown_penalty": 0,
+      "verified_fresh_unique": true,
+      "rubric_12": {
+        "strange_one_sentence": 1,
+        "visually_drawable": 2,
+        "clever_turn": 1,
+        "escalation": 1,
+        "two_sources": 1,
+        "compact_locations": 2
+      },
+      "score_12": 8,
+      "pass_9": false,
+      "sources": [],
+      "single_source_disclosure": false
+    }
+  ],
+  "blocked_stale_or_duplicate_longs": [
+    {
+      "title": "Why Gaddafi Hated Switzerland",
+      "reason": "STALE (260d > 180d limit, uploaded 2026-04-14)",
+      "origin": "live_trend_scout"
+    },
+    {
+      "title": "The Impossible Landing",
+      "reason": "STALE (309d > 180d limit, uploaded 2026-02-24)",
+      "origin": "live_trend_scout"
+    },
+    {
+      "slug": "ai_takeover_survival_day_1_to_day_30",
+      "title": "AI Takeover Survival: Day 1 To Day 30",
+      "origin": "live_trend_scout",
+      "reason": "EXACT_TITLE (picked: AI Takeover Survival: Day 1 to Day 30)"
+    },
+    {
+      "slug": "long_rahasia_desain_mall_harian",
+      "title": "5 Desain Sehari-Hari Yang Ternyata Selamatkan Nyawa!",
+      "origin": "evergreen_bank",
+      "reason": "STALE_LONG_FEEDERS (3/3 feeder shorts already made/uploaded)"
+    },
+    {
+      "slug": "long_ai_ambil_alih_bertahan_30_hari",
+      "title": "AI Ambil Alih Dunia: Bertahan Hari 1 Sampai 30!",
+      "origin": "evergreen_bank",
+      "reason": "EXACT_SLUG (picked: AI Ambil Alih Dunia: Bertahan Hari 1 Sampai 30!)"
+    },
+    {
+      "slug": "long_balapan_kereta_dan_rekayasa_gila",
+      "title": "Balapan 200 Tahun Menciptakan Kereta Tercepat!",
+      "origin": "evergreen_bank",
+      "reason": "STALE_LONG_FEEDERS (3/3 feeder shorts already made/uploaded)"
+    }
+  ],
+  "strictly_banned_topics_and_concepts": [
+    {
+      "slug": "kenapa_roda_troli_mall_selalu_oleng",
+      "title": "Kenapa Roda Troli Mall Selalu Oleng?",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-30",
+      "concepts": [
+        "c_cart_wheel_wobble"
+      ]
+    },
+    {
+      "slug": "kenapa_roda_troli_selalu_oleng",
+      "title": "Narrator: Dari empat roda troli mall ini, satu selalu bergetar liar kayak kesurupan.",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-30",
+      "concepts": [
+        "c_cart_wheel_wobble"
+      ]
+    },
+    {
+      "slug": "kenapa_roda_troli_selalu_oleng",
+      "title": "Kenapa Roda Troli Mall Selalu Oleng?",
+      "status": "picked",
+      "format": "short",
+      "date": "2026-12-30",
+      "concepts": [
+        "c_cart_wheel_wobble"
+      ]
+    },
+    {
+      "slug": "kenapa_tutup_pulpen_selalu_bolong",
+      "title": "Kenapa Tutup Pulpen Selalu Bolong?",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-29",
+      "concepts": [
+        "c_pen_cap_hole"
+      ]
+    },
+    {
+      "slug": "kenapa_jembatan_melengkung_pas_panas",
+      "title": "Kenapa Jembatan Melengkung Pas Panas?",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-28",
+      "concepts": [
+        "c_bridge_thermal"
+      ]
+    },
+    {
+      "slug": "kenapa_tutup_pulpen_bolong",
+      "title": "Narrator: Pekerja ini sengaja mengebor lubang besar di ujung tutup pulpen baru.",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-28",
+      "concepts": [
+        "c_pen_cap_hole"
+      ]
+    },
+    {
+      "slug": "kenapa_tank_60_ton_kalah_sama_besi_ini",
+      "title": "Kenapa Tank 60 Ton Kalah Sama Besi Ini?",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-27",
+      "concepts": [
+        "c_czech_tank_trap"
+      ]
+    },
+    {
+      "slug": "kenapa_jembatan_melengkung_panas",
+      "title": "Narrator: Tukang ini sengaja memotong lubang menganga di tengah jembatan tol baru, tapi ke",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-27",
+      "concepts": [
+        "c_bridge_thermal"
+      ]
+    },
+    {
+      "slug": "kota_hapus_semua_lampu_merah",
+      "title": "Narrator: Walikota ini mencabut semua lampu merah di perempatan paling maut, dan polisi ko",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-27",
+      "concepts": [
+        "c_no_traffic_light"
+      ]
+    },
+    {
+      "slug": "what_happens_bridge_too_hot",
+      "title": "What Happens When a Bridge Gets Too Hot?",
+      "status": "picked",
+      "format": "short",
+      "date": "2026-12-27",
+      "concepts": [
+        "c_bridge_thermal"
+      ]
+    },
+    {
+      "slug": "kenapa_loop_roller_coaster_nggak_bulat",
+      "title": "Kenapa Loop Roller Coaster Nggak Bulat?",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-26",
+      "concepts": [
+        "c_roller_coaster_loop"
+      ]
+    },
+    {
+      "slug": "jebakan_tank_besi_silang",
+      "title": "Narrator: Tank baja enam puluh ton bisa gagal total cuma gara-gara tiga besi silang ini.",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-26",
+      "concepts": [
+        "c_czech_tank_trap"
+      ]
+    },
+    {
+      "slug": "kenapa_kereta_bawa_pasir",
+      "title": "Narrator: Kenapa lokomotif baja seberat ribuan ton ini wajib membawa satu ton pasir?",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-26",
+      "concepts": [
+        "c_train_sand"
+      ]
+    },
+    {
+      "slug": "kenapa_pegangan_eskalator_lebih_cepat_shorts",
+      "title": "Kenapa Pegangan Eskalator Lebih Cepat? #Shorts",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-25",
+      "concepts": [
+        "c_escalator_handrail"
+      ]
+    },
+    {
+      "slug": "kesalahan_1_derajat_tenggelamkan_kapal_short",
+      "title": "Kesalahan 1 Derajat Tenggelamkan Kapal! #Shorts",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-24",
+      "concepts": [
+        "c_ship_1_degree"
+      ]
+    },
+    {
+      "slug": "bentuk_penyelamat_roller_coaster",
+      "title": "Narrator: Lingkaran roller coaster modern ternyata nggak pernah dibuat bulat sempurna lagi",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-24",
+      "concepts": [
+        "c_roller_coaster_loop"
+      ]
+    },
+    {
+      "slug": "insting_bikin_nabrak",
+      "title": "Narrator: Jalanan selebar lapangan futsal, tapi mobil polisi ini malah lurus nabrak satu-s",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-24",
+      "concepts": [
+        "c_target_fixation"
+      ]
+    },
+    {
+      "slug": "long_en_ai_takeover_survival_30d",
+      "title": "AI Takeover Survival: Day 1 to Day 30",
+      "status": "picked",
+      "format": "long",
+      "date": "2026-12-24",
+      "concepts": [
+        "c_ai_off_switch"
+      ]
+    },
+    {
+      "slug": "long_ai_ambil_alih_bertahan_30_hari",
+      "title": "AI Ambil Alih Dunia: Bertahan Hari 1 Sampai 30!",
+      "status": "picked",
+      "format": "long",
+      "date": "2026-12-24",
+      "concepts": []
+    },
+    {
+      "slug": "kenapa_26_lajur_tol_masih_macet",
+      "title": "Kenapa 26 Lajur Tol Masih Macet?",
+      "status": "uploaded",
+      "format": "long",
+      "date": "2026-12-23",
+      "concepts": [
+        "c_braess_26_lane_tol"
+      ]
+    },
+    {
+      "slug": "1_salah_ketik_roket_5_triliun_meledak_shorts",
+      "title": "1 Salah Ketik, Roket 5 Triliun Meledak! #Shorts",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-23",
+      "concepts": [
+        "c_rocket_typo_ariane"
+      ]
+    },
+    {
+      "slug": "eskalator_pegangan_cepat",
+      "title": "Narrator: Pegangan karet eskalator itu selalu melaju lebih cepat daripada anak tangganya s",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-23",
+      "concepts": [
+        "c_escalator_handrail"
+      ]
+    },
+    {
+      "slug": "lubang_tutup_gorong",
+      "title": "Narrator: Tukang ini menggelindingkan tutup gorong-gorong bulat raksasa tepat di tengah ja",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-23",
+      "concepts": [
+        "c_manhole_round"
+      ]
+    },
+    {
+      "slug": "tol_26_lajur_macet",
+      "title": "Narrator: Setiap kali jalan tol macet, hampir semua orang langsung teriak satu resep ajaib",
+      "status": "rendered_local",
+      "format": "long",
+      "date": "2026-12-23",
+      "concepts": [
+        "c_braess_26_lane_tol"
+      ]
+    },
+    {
+      "slug": "kenapa_warna_paspor_dunia_cuma_ada_4_warna_i",
+      "title": "Kenapa Warna Paspor Dunia Cuma Ada 4 Warna Ini? #Shorts",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-22",
+      "concepts": [
+        "c_passport_4_colors"
+      ]
+    },
+    {
+      "slug": "batu_rel_kereta",
+      "title": "Narrator: Insinyur kereta ini sengaja menimbun rel mahal pakai ribuan batu kerikil kasar.",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-22",
+      "concepts": [
+        "c_rail_ballast"
+      ]
+    },
+    {
+      "slug": "kapal_1_derajat",
+      "title": "Narrator: Meleset satu derajat saja, kapal besar ini langsung menghantam karang tajam dan",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-22",
+      "concepts": [
+        "c_ship_1_degree"
+      ]
+    },
+    {
+      "slug": "lubang_jendela_pesawat",
+      "title": "Lubang Kecil Ini Penyelamat di Pesawat!",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-22",
+      "concepts": [
+        "c_plane_window_hole"
+      ]
+    },
+    {
+      "slug": "pintu_putar_mall",
+      "title": "Narrator: Arsitek mall ini sengaja bikin pintu muter sempit padahal pengunjung lagi buru-b",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-22",
+      "concepts": [
+        "c_revolving_door"
+      ]
+    },
+    {
+      "slug": "kenapa_26_lajur_tol_masih_macet",
+      "title": "Kenapa 26 Lajur Tol Masih Macet?",
+      "status": "planned_long",
+      "format": "long",
+      "date": "2026-12-22",
+      "concepts": [
+        "c_braess_26_lane_tol"
+      ]
+    },
+    {
+      "slug": "kenapa_menara_508m_harus_goyang",
+      "title": "Kenapa Menara 508M Harus Goyang?",
+      "status": "planned_long",
+      "format": "long",
+      "date": "2026-12-22",
+      "concepts": [
+        "c_skyscraper_damper"
+      ]
+    },
+    {
+      "slug": "3_jebakan_logika_yang_menipu_mata",
+      "title": "3 Jebakan Logika yang Menipu Mata!",
+      "status": "planned_long",
+      "format": "long",
+      "date": "2026-12-22",
+      "concepts": []
+    },
+    {
+      "slug": "kenapa_lift_jepang_nggak_punya_lantai_4_trik",
+      "title": "Kenapa Lift Jepang Nggak Punya Lantai 4? Trik Arsiteknya! #Shorts",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-21",
+      "concepts": [
+        "c_elevator_floor4"
+      ]
+    },
+    {
+      "slug": "jendela_pesawat_kotak",
+      "title": "Narrator: Pesawat mewah ini nekat pasang jendela kotak persis kayak kaca warteg.",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-21",
+      "concepts": [
+        "c_plane_window_square"
+      ]
+    },
+    {
+      "slug": "roket_5t_salah_ketik",
+      "title": "1 Salah Ketik, Roket 5 Triliun Meledak!",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-21",
+      "concepts": [
+        "c_rocket_typo_ariane"
+      ]
+    },
+    {
+      "slug": "tangga_kastil_kanan",
+      "title": "Narrator: Raja ini sengaja bikin tangga kastilnya melengkung aneh ke kanan.",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-21",
+      "concepts": [
+        "c_castle_stairs_right"
+      ]
+    },
+    {
+      "slug": "warna_paspor_4",
+      "title": "Kenapa Warna Paspor Dunia Cuma Ada 4?",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-21",
+      "concepts": [
+        "c_passport_4_colors"
+      ]
+    },
+    {
+      "slug": "3_proyek_miliaran_jadi_bencana",
+      "title": "3 Proyek Miliaran Jadi Bencana!",
+      "status": "uploaded",
+      "format": "long",
+      "date": "2026-12-20",
+      "concepts": [
+        "c_3_billion_blunders",
+        "c_singing_road_dutch",
+        "c_tacoma_bridge_1940",
+        "c_walkie_melt_car"
+      ]
+    },
+    {
+      "slug": "gedung_4_triliun_lelehkan_mobil_shorts",
+      "title": "Gedung 4 Triliun Lelehkan Mobil! #Shorts",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-20",
+      "concepts": [
+        "c_walkie_melt_car"
+      ]
+    },
+    {
+      "slug": "gedung_4t_leleh_mobil",
+      "title": "Gedung 4 Triliun Lelehkan Mobil!",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-20",
+      "concepts": [
+        "c_walkie_melt_car"
+      ]
+    },
+    {
+      "slug": "jembatan_1940_flutter",
+      "title": "Kenapa Jembatan 1940 Kalah Angin?",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-20",
+      "concepts": [
+        "c_tacoma_bridge_1940"
+      ]
+    },
+    {
+      "slug": "jembatan_london_3hari",
+      "title": "Jembatan London Tutup 3 Hari!",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-20",
+      "concepts": [
+        "c_millennium_bridge_3d"
+      ]
+    },
+    {
+      "slug": "lift_tanpa_lantai_4",
+      "title": "Kenapa Lift Jepang Nggak Punya Lantai 4?",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-20",
+      "concepts": [
+        "c_elevator_floor4"
+      ]
+    },
+    {
+      "slug": "penutup_mata_bajak_laut",
+      "title": "Kenapa Bajak Laut Pakai Penutup Mata? (Studio v6.6 1:1 Parity)",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-20",
+      "concepts": [
+        "c_pirate_eyepatch"
+      ]
+    },
+    {
+      "slug": "tiga_proyek_miliaran",
+      "title": "3 Proyek Miliaran Jadi Bencana! (KotakLogika Long)",
+      "status": "rendered_local",
+      "format": "long",
+      "date": "2026-12-20",
+      "concepts": [
+        "c_3_billion_blunders"
+      ]
+    },
+    {
+      "slug": "3_proyek_miliaran_jadi_bencana",
+      "title": "3 Proyek Miliaran Jadi Bencana!",
+      "status": "planned_long",
+      "format": "long",
+      "date": "2026-12-20",
+      "concepts": [
+        "c_3_billion_blunders"
+      ]
+    },
+    {
+      "slug": "4_misteri_fisika_di_rumah_kamu",
+      "title": "4 Misteri Fisika di Rumah Kamu!",
+      "status": "planned_long",
+      "format": "long",
+      "date": "2026-12-20",
+      "concepts": []
+    },
+    {
+      "slug": "3_trik_fisika_kuno_kalahkan_mesin",
+      "title": "3 Trik Fisika Kuno Kalahkan Mesin!",
+      "status": "planned_long",
+      "format": "long",
+      "date": "2026-12-20",
+      "concepts": []
+    },
+    {
+      "slug": "jembatan_90_miliar_roboh_kena_angin_sepoi_sa",
+      "title": "Jembatan 90 Miliar Roboh Kena Angin Sepoi! Salah Arsitek atau Alam? #Shorts",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-19",
+      "concepts": [
+        "c_tacoma_bridge_1940"
+      ]
+    },
+    {
+      "slug": "tiga_blunder_miliaran",
+      "title": "3 Blunder Proyek Miliaran yang Gagal!",
+      "status": "rendered_local",
+      "format": "long",
+      "date": "2026-12-19",
+      "concepts": []
+    },
+    {
+      "slug": "cara_tuang_galon_cepat_tanpa_gluk_gluk_trik",
+      "title": "Cara Tuang Galon Cepat Tanpa Gluk-Gluk! (Trik Fisika 2 Detik)",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-18",
+      "concepts": [
+        "c_gallon_vortex"
+      ]
+    },
+    {
+      "slug": "jembatan_angin_90m",
+      "title": "Jembatan 90 Miliar Roboh Kena Angin! (@RicksClips3000 v6 ID)",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-18",
+      "concepts": [
+        "c_tacoma_bridge_1940"
+      ]
+    },
+    {
+      "slug": "kenapa_ac_mobil_bau_apek_pas_baru_nyala_tern",
+      "title": "Kenapa AC Mobil Bau Apek Pas Baru Nyala? Ternyata Ini Pelakunya! #Shorts",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-17",
+      "concepts": [
+        "c_car_ac_smell"
+      ]
+    },
+    {
+      "slug": "ac_mobil_bau",
+      "title": "Kenapa AC Mobil Bau Pas Baru Nyala? (@RicksClips3000 v6 ID)",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-17",
+      "concepts": [
+        "c_car_ac_smell"
+      ]
+    },
+    {
+      "slug": "tuang_galon_vortex",
+      "title": "Cara Tuang Galon Cepat Tanpa Gluk! (@RicksClips3000 v6 ID)",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-17",
+      "concepts": [
+        "c_gallon_vortex"
+      ]
+    },
+    {
+      "slug": "belanda_bongkar_jalan_musik_1_3_miliar",
+      "title": "Belanda Bongkar Jalan Musik 1,3 Miliar!",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-16",
+      "concepts": [
+        "c_singing_road_dutch"
+      ]
+    },
+    {
+      "slug": "cermin_lift",
+      "title": "Efek Cermin Lift",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-16",
+      "concepts": [
+        "c_elevator_mirror"
+      ]
+    },
+    {
+      "slug": "denda_telat",
+      "title": "Efek Denda Telat (@RicksClips3000 v2 ID)",
+      "status": "rendered_local",
+      "format": "short",
+      "date": "2026-12-16",
+      "concepts": []
+    },
+    {
+      "slug": "prancis_salah_ukur_1_300_stasiun_kereta",
+      "title": "Prancis Salah Ukur 1.300 Stasiun Kereta!",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-15",
+      "concepts": [
+        "c_france_1300_stations"
+      ]
+    },
+    {
+      "slug": "cara_hentikan_angin_mobil_bikin_kuping_sakit",
+      "title": "Cara Hentikan Angin Mobil Bikin Kuping Sakit 20 Hz #shorts",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-14",
+      "concepts": [
+        "c_car_wind_20hz"
+      ]
+    },
+    {
+      "slug": "kenapa_meja_kafe_goyang_bukti_fisika_cern_20",
+      "title": "Kenapa Meja Kafe Goyang? Bukti Fisika CERN 2005",
+      "status": "uploaded",
+      "format": "long",
+      "date": "2026-12-12",
+      "concepts": [
+        "c_wobbly_cafe_table"
+      ]
+    },
+    {
+      "slug": "cara_hentikan_meja_goyang_tanpa_alat_dalam_3",
+      "title": "Cara Hentikan Meja Goyang Tanpa Alat Dalam 3 Detik #shorts",
+      "status": "uploaded",
+      "format": "short",
+      "date": "2026-12-12",
+      "concepts": [
+        "c_wobbly_cafe_table"
+      ]
+    }
+  ],
+  "viral_retention_rules_v99": {
+    "source_ref": "SK3d5000 1.8M Viral Animation Formula (https://youtu.be/-TWgV77eiWo)",
+    "rule_1_strange_first_frame_and_thumb": "Thumbnail & Frame 0 must look STRANGE (NOT pretty!) — pass the 1-second 'What is he doing?!' test.",
+    "rule_2_open_why_delayed_answer": "Open with a deliberate oddity that forces viewers to ask 'WHY?' and hold the true payoff answer until the final chapter.",
+    "rule_3_zero_dead_seconds": "Cut every slow/boring section; keep a fresh visual reveal, problem escalation, or physical 3D comedy gag arriving continuously.",
+    "rule_4_universal_everyday_tam_and_plain_title": "Choose universal everyday objects/experiences everyone knows (bridges, houses, boats, cars, planes, roads, trains, elevators, money) with dead-simple plain titles <=52c and ZERO jargon.",
+    "rule_5_two_number_single_variable_iteration": "Diagnose ONLY CTR/First-Impression + AVD/Retention (plus Topic TAM) and change ONE variable at a time — NEVER blame hashtags or upload timing."
+  },
+  "required_deliverables": [
+    "YouTube Long (16:9, 8-12 min) performance diagnosis ONLY using the 2-Number + Single-Variable framework — no Shorts analysis, no hashtag/posting-time excuses",
+    "3 analyzed YouTube Long (8-12 min, 16:9) video concepts on universal everyday mass-reach topics with strange-frame-0 spec, delayed-'WHY?' answer, zero-dead-seconds retention curve & 3-act/5-act chapter outline",
+    "Dead-simple Plain Title + Strange 1280x720 Thumbnail pairing for each concept (<=52 chars, zero jargon, zero duplicated text, passes 1-second curiosity test)",
+    "Hook scripts (first 30 seconds) planting an open 'WHY?' question + SEO description/tags/keywords + personal-experience pinned comment",
+    "Long-to-Long binge-loop strategy (end-screen next-video pairing, playlist series, pinned link — NO Shorts)",
+    "Day-by-day YouTube Long production & upload calendar (Sunday through Saturday) using 'ricksclips long id: <topic>'"
+  ]
+}

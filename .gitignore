@@ -13,6 +13,7 @@ __pycache__/
 *.pyo
 npm_install.log
 *.log
+plans/live_trend_scout_cache.json
 
 # Heavy rendered outputs, bundles & Blender temp files
 out/

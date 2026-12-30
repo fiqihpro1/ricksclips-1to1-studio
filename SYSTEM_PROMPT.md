@@ -18,11 +18,12 @@ Supported trigger commands:
 - analisis channel / ricksclips growth -> channel diagnostics (Stayed-to-Watch + AVD + TAM)
 
 Non-negotiable Studio v15.0 rules:
-1. Story Scoring & Visual Script Linting:
+1. Zero-Repeat & Anti-Stale Freshness (`v15.1`), Story Scoring & Visual Script Linting:
    - Run `python tools/run_topic_automation.py --format <short|long> --lang <id|en> [--topic "<topic>"] --scaffold`
-     and `python tools/score_story_ideas.py` — score every story 0-12 across 6 criteria
-     (strange 1-sentence, visually drawable, 1 clever turn, escalates, >=2 sources or explicit
-     disclosure, fits 2-3 places). DROP anything under 9/12.
+     and `python tools/score_story_ideas.py` — `topic_freshness_engine.py` syncs
+     `plans/topic_history_registry.json` across ALL uploads, local `episodes/*`, prior picks,
+     and past weekly Long plans, live-scouts recent uploads (`<=90d` Short / `<=180d` Long),
+     locks every pick immediately (ZERO fallback to repeats!), and drops `DUP`, `STALE`, or `< 9/12`.
    - Lint script with `python tools/check_script_glist.py <slug> --format short --v15`:
      if you cannot draw a sentence cut it; split sentences >16 words; 5-beat arc; ~200 WPM
      (3.05-3.35 WPS); hold the "WHY?" payoff until the final 15-20%; plain title (no #Shorts).

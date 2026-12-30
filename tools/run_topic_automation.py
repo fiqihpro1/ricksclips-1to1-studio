@@ -31,6 +31,14 @@ from pathlib import Path
 from typing import Any
 
 from score_story_ideas import heuristic_score_item
+from topic_freshness_engine import (
+    DEFAULT_LONG_MAX_AGE_DAYS,
+    DEFAULT_SHORT_MAX_AGE_DAYS,
+    check_duplicate,
+    register_pick,
+    release_slug,
+    sync_registry,
+)
 
 STUDIO = Path(__file__).resolve().parent.parent
 PLANS_DIR = STUDIO / "plans"
@@ -76,16 +84,26 @@ def pick_best_related_long(state: dict[str, Any]) -> str:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Studio v8.4 Direct Topic & Dual-Niche (@RicksClips3000 + @SegmentZero) Automation Runner")
+    ap = argparse.ArgumentParser(description="Studio v15.1 Zero-Repeat & Live-Freshness Topic Automation Runner")
     ap.add_argument("--format", dest="fmt", default="short", choices=["short", "long"], help="Video format (short 9:16 or long 16:9)")
     ap.add_argument("--lang", default="id", choices=["id", "en"], help="Target audience language (id or en)")
     ap.add_argument("--niche", default="", help="Optional niche pillar filter (railway_civil_eng, wwii_coldwar_espionage, ai_survival_future, hidden_science_survival, brain_instinct, everyday_paradox, loophole_social, history_mechanism)")
     ap.add_argument("--channel-id", default="UC5l1ji6d5uryb_IzhrICYWA", help="YouTube channel ID")
-    ap.add_argument("--topic", default="", help="Optional manual topic override (still runs growth analyzer & maps world/related_video)")
-    ap.add_argument("--rank", type=int, default=1, help="1-indexed candidate rank to pick (default: 1 = highest viral score)")
-    ap.add_argument("--skip-fetch", action="store_true", help="Reuse latest cached YouTube snapshot instead of live yt-dlp pull")
+    ap.add_argument("--topic", default="", help="Optional manual topic override (still runs growth analyzer & checks anti-repeat registry)")
+    ap.add_argument("--rank", type=int, default=1, help="1-indexed candidate rank to pick (default: 1 = highest fresh viral score)")
+    ap.add_argument("--max-age-days", type=int, default=None, help="Max reference trend age in days (default: 90 Short, 180 Long)")
+    ap.add_argument("--refresh-scout", action="store_true", help="Force live refresh of reference trend scout cache")
+    ap.add_argument("--skip-fetch", action="store_true", help="Reuse latest cached YouTube snapshot & scout cache instead of live yt-dlp pull")
+    ap.add_argument("--dry-run", action="store_true", help="Preview next fresh topic WITHOUT locking it into plans/topic_history_registry.json")
+    ap.add_argument("--allow-repeat", action="store_true", help="Explicit override to allow a manual --topic even if already in history registry")
+    ap.add_argument("--release", default="", help="Release a previously auto-picked/unmade slug from plans/topic_history_registry.json and exit")
     ap.add_argument("--scaffold", action="store_true", help="Immediately scaffold the picked episode via tools/new_episode.py")
     args = ap.parse_args()
+
+    if args.release:
+        ok = release_slug(args.release)
+        print(f"RELEASE {'OK' if ok else 'NO_MATCH'}: {args.release}")
+        return
 
     PLANS_DIR.mkdir(parents=True, exist_ok=True)
     analyzer_cmd = [
@@ -100,6 +118,11 @@ def main() -> None:
         analyzer_cmd.extend(["--niche", args.niche])
     if args.skip_fetch:
         analyzer_cmd.append("--skip-fetch")
+    if args.refresh_scout:
+        analyzer_cmd.append("--refresh-scout")
+    if args.max_age_days is not None:
+        flag = "--max-age-days" if args.fmt == "short" else "--max-age-days-long"
+        analyzer_cmd.extend([flag, str(args.max_age_days)])
 
     res = subprocess.run(analyzer_cmd, cwd=str(STUDIO), capture_output=True, text=True, check=False)
     if res.stdout:
@@ -115,6 +138,11 @@ def main() -> None:
     state = json.loads(state_path.read_text(encoding="utf-8"))
     related_long_url = pick_best_related_long(state) if args.fmt == "short" else ""
 
+    registry = sync_registry(extra_videos=(state.get("diagnosis") or {}).get("videos") or [], save=True)
+    max_age = args.max_age_days if args.max_age_days is not None else (
+        DEFAULT_SHORT_MAX_AGE_DAYS if args.fmt == "short" else DEFAULT_LONG_MAX_AGE_DAYS
+    )
+
     manual_topic = args.topic.strip()
     if manual_topic:
         world_theme, preset = infer_world_and_preset(manual_topic)
@@ -122,6 +150,11 @@ def main() -> None:
         clean_title = re.sub(r"\s*#shorts\b", "", manual_topic, flags=re.IGNORECASE).strip()
         if len(clean_title) > max_len:
             clean_title = clean_title[:max_len].rstrip(" ,;:-")
+        is_dup, dup_reason, _ = check_duplicate({"slug": slugify(clean_title), "title": clean_title}, registry, fmt=args.fmt)
+        if is_dup and not args.allow_repeat:
+            print(f"BLOCKED REPEAT TOPIC: '{clean_title}' -> {dup_reason}", file=sys.stderr)
+            print("Pass --allow-repeat ONLY if you intentionally want to remake this topic, or omit --topic for a 100% fresh auto-pick!", file=sys.stderr)
+            sys.exit(2)
         pick: dict[str, Any] = {
             "source": "manual_topic_with_live_automation",
             "slug": slugify(clean_title),
@@ -130,6 +163,7 @@ def main() -> None:
             "title": clean_title,
             "title_len": len(clean_title),
             "viral_score": 92,
+            "freshness_tier": "MANUAL_OVERRIDE" if is_dup else "MANUAL_FRESH",
             "preset": preset,
             "world_theme": world_theme,
             "thumb_text": "RAHASIA GILA!" if args.lang == "id" else "HIDDEN TRUTH!",
@@ -147,23 +181,47 @@ def main() -> None:
     else:
         pool_key = "top_viral_shorts" if args.fmt == "short" else "top_viral_longs"
         pool: list[dict[str, Any]] = list(state.get(pool_key) or [])
-        if not pool:
-            print(f"ERROR: No fresh {args.fmt} candidates available for lang={args.lang}!", file=sys.stderr)
+        # HARD ZERO-REPEAT & ANTI-STALE FILTER: NEVER fall back to already-uploaded, rendered, picked, or stale topics!
+        strict_fresh: list[dict[str, Any]] = []
+        for c in pool:
+            if c.get("already_rendered_locally"):
+                continue
+            if c.get("origin") == "live_trend_scout" and int(c.get("age_days", 0)) > max_age:
+                continue
+            is_dup, _, _ = check_duplicate(c, registry, fmt=args.fmt, include_planned_long=True)
+            if is_dup:
+                continue
+            strict_fresh.append(c)
+
+        if not strict_fresh:
+            print(
+                f"ERROR: Zero fresh non-repeating {args.fmt} candidates left for lang={args.lang}! "
+                "Re-run with --refresh-scout to fetch newest reference uploads or expand FRESH_UNTAPPED banks.",
+                file=sys.stderr,
+            )
             sys.exit(1)
+
         # Prioritize 100% fresh topics passing Studio v15.0 >=9/12 Story Scorer (`7tf-im_fLuw` Step 1)!
-        enriched = [{**c, **heuristic_score_item(c)} for c in pool]
+        enriched = [{**c, **heuristic_score_item(c)} for c in strict_fresh]
         qualified = [c for c in enriched if c["score_12"] >= 9] or enriched
-        fresh_first = [c for c in qualified if not c.get("already_rendered_locally")] + [c for c in qualified if c.get("already_rendered_locally")]
-        idx = max(0, min(len(fresh_first) - 1, args.rank - 1))
-        chosen = fresh_first[idx]
+        idx = max(0, min(len(qualified) - 1, args.rank - 1))
+        chosen = qualified[idx]
         pick = {
-            "source": "auto_viral_growth_picker",
+            "source": f"auto_fresh_zero_repeat ({chosen.get('origin', 'live')})",
             "slug": chosen["slug"],
             "lang": args.lang,
             "format": args.fmt,
             "pillar": chosen.get("pillar", "railway_civil_eng"),
             "title": chosen["title"],
             "title_len": len(chosen["title"]),
+            "source_title_en": chosen.get("source_title_en", ""),
+            "source_id": chosen.get("source_id", ""),
+            "source_url": chosen.get("source_url", ""),
+            "source_channel": chosen.get("source_channel", ""),
+            "source_upload_date": chosen.get("source_upload_date", ""),
+            "age_days": chosen.get("age_days"),
+            "freshness_tier": chosen.get("freshness_tier", "FRESH"),
+            "needs_id_localization": bool(chosen.get("needs_id_localization", False)),
             "viral_score": chosen.get("viral_score", 95),
             "story_score_12": chosen.get("score_12", 10),
             "story_rubric_12": chosen.get("rubric_12", {}),
@@ -182,8 +240,10 @@ def main() -> None:
         }
 
     payload = {
-        "studio_version": "15.0",
+        "studio_version": "15.1",
         "picked_at": dt.datetime.now().isoformat(timespec="seconds"),
+        "dry_run": bool(args.dry_run),
+        "anti_repeat_and_freshness": state.get("anti_repeat_and_freshness"),
         "channel_id": state.get("channel_id", args.channel_id),
         "channel_name": state.get("channel_name", args.channel_id),
         "subs": state.get("subs"),
@@ -204,24 +264,31 @@ def main() -> None:
             "parity_gate": f'python tools/check_v77_parity.py {pick["slug"]} --strict-out',
         },
     }
-    ACTIVE_PICK_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    scoped_pick = PLANS_DIR / f"active_topic_pick_{args.fmt}_{args.lang}.json"
-    scoped_pick.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if not args.dry_run:
+        ACTIVE_PICK_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        scoped_pick = PLANS_DIR / f"active_topic_pick_{args.fmt}_{args.lang}.json"
+        scoped_pick.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        register_pick(pick, status="picked", source="run_topic_automation.py")
 
     print("")
-    print(f"=== STUDIO v9.9 AUTO-PICKED TOPIC ({args.fmt.upper()} | {args.lang.upper()} | Universal TAM + 1.8M Viral Retention) ===")
+    mode_lbl = "DRY-RUN PREVIEW" if args.dry_run else "LOCKED IN ANTI-REPEAT REGISTRY"
+    print(f"=== STUDIO v15.1 ZERO-REPEAT FRESH TOPIC ({args.fmt.upper()} | {args.lang.upper()} | {mode_lbl}) ===")
     print(f"  Slug        : {pick['slug']}")
     print(f"  Title       : {pick['title']} ({pick['title_len']}c)")
+    print(f"  Freshness   : {pick.get('freshness_tier', 'FRESH')} | Source: {pick.get('source_channel') or pick.get('source')} {pick.get('source_upload_date', '')}")
     print(f"  Niche       : {pick.get('pillar', 'auto')} | Viral: {pick['viral_score']}/100 | Story12: {pick.get('story_score_12', '?')}/12")
     print(f"  World 3D    : {pick['world_theme']} (preset={pick['preset']})")
     print(f"  Thumb Text  : {pick['thumb_text']} [highlight={pick['thumb_highlight']}]")
+    if pick.get("source_title_en"):
+        print(f"  Ref EN      : {pick['source_title_en']} ({pick.get('source_url', '')})")
     if pick.get("hook_0_3s"):
         print(f"  Hook 0-3s   : {pick['hook_0_3s']}")
     if pick.get("pinned_comment"):
         print(f"  Pinned Cmt  : {pick['pinned_comment']}")
     if related_long_url:
         print(f"  Related Vid : {related_long_url}")
-    print(f"  Saved       : {ACTIVE_PICK_JSON}")
+    if not args.dry_run:
+        print(f"  Saved       : {ACTIVE_PICK_JSON} (+ locked in plans/topic_history_registry.json)")
 
     if args.scaffold:
         sc_cmd = [

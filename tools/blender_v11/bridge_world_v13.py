@@ -610,6 +610,8 @@ def build_v13_world(
     fast_film: bool = False,
     smart_stride: bool = False,
     world_scale_check: bool = False,
+    frame_ranges: list[tuple[int, int]] | None = None,
+    out_subdir: str = "_v13_world_frames",
 ) -> None:
     import bpy, bmesh
     from mathutils import Vector
@@ -1378,8 +1380,8 @@ def build_v13_world(
         bpy.ops.render.render(write_still=True)
         print(f"[v13.0 Pass 1] Clean Thumbnail World -> {hero_p}")
 
-    if render_anim:
-        raw_dir = OUT_DIR / "_v13_world_frames"
+    if render_anim or frame_ranges:
+        raw_dir = OUT_DIR / out_subdir
         raw_dir.mkdir(parents=True, exist_ok=True)
         scene.render.resolution_percentage = scale_pct
         scene.cycles.samples = samples
@@ -1395,8 +1397,11 @@ def build_v13_world(
                 return True
             return (fr_i % 2) == 0
 
-        todo_frames = [fr_i for fr_i in range(0, FRAMES) if _needs_world_frame(fr_i)]
-        print(f"[v13.2 Pass 1] Target world frames: {len(todo_frames)}/{FRAMES} (smart_stride={smart_stride}, fast_film={fast_film})", flush=True)
+        if frame_ranges:
+            todo_frames = sorted({fr_i for a, b in frame_ranges for fr_i in range(max(0, a), min(FRAMES, b + 1))})
+        else:
+            todo_frames = [fr_i for fr_i in range(0, FRAMES) if _needs_world_frame(fr_i)]
+        print(f"[v15.0 Pass 1] Target world frames: {len(todo_frames)}/{FRAMES} -> {raw_dir.name} (smart_stride={smart_stride}, fast_film={fast_film})", flush=True)
         for idx_t, fr in enumerate(todo_frames):
             out_p = raw_dir / f"frame_{fr:04d}.png"
             if out_p.exists() and out_p.stat().st_size > 15_000:
@@ -1424,8 +1429,19 @@ def main() -> None:
     ap.add_argument("--fast-film", action="store_true")
     ap.add_argument("--smart-stride", action="store_true")
     ap.add_argument("--world-scale-check", action="store_true")
+    ap.add_argument("--frame-ranges", default="", help="Optional comma-separated inclusive ranges e.g. 0-149,490-564")
+    ap.add_argument("--out-subdir", default="_v13_world_frames", help="Output folder under out/ for rendered frames")
     args = ap.parse_args(argv)
     q_list = [int(x.strip()) for x in args.qa_frames.split(",") if x.strip()] if args.qa_frames else None
+    fr_ranges = None
+    if args.frame_ranges:
+        fr_ranges = []
+        for tok in args.frame_ranges.split(","):
+            tok = tok.strip()
+            if not tok:
+                continue
+            a, b = (tok.split("-") + [tok.split("-")[0]])[:2]
+            fr_ranges.append((int(a), int(b)))
     build_v13_world(
         qa_frames=q_list,
         render_anim=args.render_anim,
@@ -1435,6 +1451,8 @@ def main() -> None:
         fast_film=args.fast_film,
         smart_stride=args.smart_stride,
         world_scale_check=args.world_scale_check,
+        frame_ranges=fr_ranges,
+        out_subdir=args.out_subdir,
     )
 
 

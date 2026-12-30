@@ -18,8 +18,9 @@ Cross-agent production pipeline for **Course-Grade Pre-Production + Stylized Ani
 | :---: | :---: |
 | ![Short Thumbnail](docs/showcase/thumb_short.jpg) | ![Long Thumbnail](docs/showcase/thumb_long.jpg) |
 
-## What's New in `Studio v15.0`
-- **12-Point Story Scorer (`tools/score_story_ideas.py` + `run_topic_automation.py`):** Scores every idea `0..12` on 6 criteria (`strange_one_sentence`, `visually_drawable`, `clever_turn`, `escalation`, `two_sources`, `compact_locations`) with a hard `>= 9/12` cutoff.
+## What's New in `Studio v15.1`
+- **Zero-Repeat Registry & Live Freshness Scout (`tools/topic_freshness_engine.py`):** Auto-syncs `plans/topic_history_registry.json` across ALL uploaded YouTube videos, local `episodes/*`, active picks, and past weekly Long plans; enforces 4-layer bilingual (`ID <-> EN`) semantic/concept deduplication, pillar/world diversity cooldown, and live recency scouting (`<= 90d` Short / `<= 180d` Long) from `@RicksClips3000`, `@SegmentZero`, `@BackwardsBrillianceTV`, `@HalfAsInteresting`, `@RealEngineering`, and `@NeoExplains` — ZERO fallback to repeated or stale topics!
+- **12-Point Story Scorer (`tools/score_story_ideas.py` + `run_topic_automation.py`):** Scores every idea `0..12` on 6 criteria (`strange_one_sentence`, `visually_drawable`, `clever_turn`, `escalation`, `two_sources`, `compact_locations`) with hard `>= 9/12` + `DUP` + `STALE` blocking.
 - **Visual & Breath-Length Script Linter (`tools/check_script_glist.py --v15`):** Flags non-drawable abstract filler (*"if you can't draw it, cut it"*) and run-on sentences `> 16` words (*"split where you run out of breath"*).
 - **Pre-Production Visual Gates (`tools/render_v15_preprod.py` + `--world-scale-check`):**
   - `people_sheet_v15.png`: Front + **Pure-Black Silhouette** distinctiveness + 4 expressions (`Calm / Scared / Angry / Proud`).
@@ -66,7 +67,7 @@ Requirements:
 - `analisis channel` — YouTube growth diagnostics (`Stayed-to-Watch` + `AVD` + TAM)
 
 ### 4. Key Pipeline Entrypoints
-- `tools/score_story_ideas.py` & `tools/run_topic_automation.py` — 12-point story scoring (`>=9/12`) & scaffolding
+- `tools/topic_freshness_engine.py`, `tools/score_story_ideas.py` & `tools/run_topic_automation.py` — Zero-repeat bilingual registry, live trend freshness scout (`<=90d`/`<=180d`), 12-point story scoring (`>=9/12`) & scaffolding
 - `tools/check_script_glist.py --v15` — Drawable-sentence & breath-length script linter
 - `tools/render_v15_preprod.py` — People silhouette/4-face sheet, 1-page storyboard & 10s silent critique
 - `tools/blender_v11/bridge_motion_v13.py` — Single-source C2 camera, shot-variety audit & motion JSON

@@ -37,6 +37,13 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from topic_freshness_engine import (
+    DEFAULT_LONG_MAX_AGE_DAYS,
+    DEFAULT_SHORT_MAX_AGE_DAYS,
+    get_fresh_candidates,
+    sync_registry,
+)
+
 STUDIO = Path(__file__).resolve().parent.parent
 PLANS_DIR = STUDIO / "plans"
 EPISODES_DIR = STUDIO / "episodes"
@@ -1245,75 +1252,53 @@ def score_and_select_topics(
     analyzed_videos: list[dict[str, Any]],
     existing_slugs: set[str],
     lang: str = "id",
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    uploaded_blob = " ".join(v["title"].lower() + " " + " ".join(v.get("tags", [])).lower() for v in analyzed_videos)
-
-    # Boost pillar bonus based on what actually outperforms on this channel + dual-channel proven ceilings!
-    pillar_bonus = {
-        "everyday_paradox": 4,
-        "railway_civil_eng": 4,
-        "hidden_science_survival": 4,
-        "ai_survival_future": 4,
-        "wwii_coldwar_espionage": 3,
-        "brain_instinct": 3,
-        "loophole_social": 2,
-        "history_mechanism": 2,
-    }
-    top_shorts = sorted([v for v in analyzed_videos if v["format"] == "short"], key=lambda x: x["views"], reverse=True)
-    if top_shorts and any(k in top_shorts[0]["title"].lower() for k in ("paspor", "warna", "lift", "galon", "eskalator")):
-        pillar_bonus["everyday_paradox"] += 3
-
-    UNIVERSAL_EVERYDAY_OBJECTS = (
-        "jembatan", "bridge", "rumah", "house", "kapal", "boat", "mobil", "car", "pesawat", "plane",
-        "jalan", "road", "lampu merah", "traffic light", "eskalator", "escalator", "lift", "elevator",
-        "kereta", "train", "pulpen", "pen", "troli", "cart", "hp", "phone", "uang", "money", "paspor", "sofa",
+    skip_fetch: bool = False,
+    refresh_scout: bool = False,
+    max_age_days_short: int = DEFAULT_SHORT_MAX_AGE_DAYS,
+    max_age_days_long: int = DEFAULT_LONG_MAX_AGE_DAYS,
+    niche_filter: str = "",
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """
+    Studio v15.1 Zero-Repeat + Live-Freshness Topic Selector.
+    Uses `topic_freshness_engine` so NO uploaded, locally rendered, previously picked,
+    past-planned, or stale (> max_age_days) topic can EVER slip into recommendations!
+    """
+    registry = sync_registry(extra_videos=analyzed_videos, save=True)
+    ranked_shorts, blocked_shorts, meta_short = get_fresh_candidates(
+        fmt="short",
+        lang=lang,
+        static_bank=SHORT_CANDIDATE_BANK,
+        registry=registry,
+        max_age_days=max_age_days_short,
+        skip_fetch=skip_fetch,
+        force_refresh_scout=refresh_scout,
+        niche_filter=niche_filter,
     )
-
-    ranked_shorts: list[dict[str, Any]] = []
-    for cand in SHORT_CANDIDATE_BANK:
-        if cand["lang"] != lang:
-            continue
-        # Check if ALREADY uploaded on YouTube (never repeat uploaded topics!)
-        already_uploaded = any(kw.lower() in uploaded_blob for kw in cand["keywords"])
-        already_local = cand["slug"] in existing_slugs
-        if already_uploaded:
-            continue
-        sc = cand["scores"]
-        cand_blob = (cand["title"] + " " + " ".join(cand["keywords"])).lower()
-        universal_tam_bonus = 6 if any(obj in cand_blob for obj in UNIVERSAL_EVERYDAY_OBJECTS) else 0
-        total_score = min(
-            100,
-            sc["relatability"] + sc["paradox"] + sc["visual_3d"] + sc["debate"]
-            + pillar_bonus.get(cand["pillar"], 0)
-            + universal_tam_bonus
-            - (6 if already_local else 0),
-        )
-        ranked_shorts.append({
-            **cand,
-            "universal_everyday_tam": universal_tam_bonus > 0,
-            "viral_score": total_score,
-            "title_len": len(cand["title"]),
-            "already_rendered_locally": already_local,
-        })
-    ranked_shorts.sort(key=lambda x: x["viral_score"], reverse=True)
-
-    ranked_longs: list[dict[str, Any]] = []
-    for hub in LONG_HUB_BLUEPRINTS:
-        if hub["lang"] != lang:
-            continue
-        if hub["slug"] in existing_slugs:
-            continue
-        # Count how many of its feeder shorts are fresh & ready to launch!
-        fresh_feeders = [s for s in ranked_shorts if s["slug"] in hub["feeder_shorts"]]
-        hub_score = 86 + min(14, len(fresh_feeders) * 4)
-        ranked_longs.append({
-            **hub,
-            "viral_score": hub_score,
-            "title_len": len(hub["title"]),
-            "ready_feeder_count": len(fresh_feeders),
-        })
-    ranked_longs.sort(key=lambda x: x["viral_score"], reverse=True)
-    return ranked_shorts, ranked_longs
+    ranked_longs, blocked_longs, meta_long = get_fresh_candidates(
+        fmt="long",
+        lang=lang,
+        static_bank=LONG_HUB_BLUEPRINTS,
+        registry=registry,
+        max_age_days=max_age_days_long,
+        skip_fetch=skip_fetch,
+        force_refresh_scout=False,  # Reuse cache refreshed above
+        niche_filter=niche_filter,
+    )
+    fresh_meta = {
+        "registry_counts": registry["counts"],
+        "scout_status": meta_short["scout_status"],
+        "scout_cache_hit": meta_short["scout_cache_hit"],
+        "scout_fetched_at": meta_short["scout_fetched_at"],
+        "max_age_days_short": max_age_days_short,
+        "max_age_days_long": max_age_days_long,
+        "recent_short_pillars_cooldown": registry.get("recent_short_pillars", [])[:3],
+        "recent_long_pillars_cooldown": registry.get("recent_long_pillars", [])[:3],
+        "blocked_shorts_count": len(blocked_shorts),
+        "blocked_longs_count": len(blocked_longs),
+        "blocked_shorts_sample": blocked_shorts[:15],
+        "blocked_longs_sample": blocked_longs[:10],
+    }
+    return ranked_shorts, ranked_longs, fresh_meta
 
 
 def build_markdown_report(
@@ -1362,10 +1347,11 @@ def build_markdown_report(
         "",
     ])
     for idx, s in enumerate(ranked_shorts[:8], 1):
-        flag = " *(sudah ada draft lokal)*" if s["already_rendered_locally"] else " *(SEGAR 100%)*"
+        tier_tag = s.get("freshness_tier", "FRESH")
+        origin_tag = s.get("origin", "live")
         lines.extend([
-            f"### #{idx} [{s['viral_score']}/100] `{s['title']}` (`{s['title_len']}c`){flag}",
-            f"- **Referensi Viral:** {s['benchmark_ref']} · **World 3D:** `{s.get('world_theme', 'city_avenue')}` · **Preset:** `{s['preset']}` · **Feeder untuk Long:** `{s['hub_long_slug']}`",
+            f"### #{idx} [{s['viral_score']}/100 | `{tier_tag}` | `{origin_tag}`] `{s['title']}` (`{s['title_len']}c`) *(100% SEGAR & ANTI-ULANG)*",
+            f"- **Referensi Viral:** {s['benchmark_ref']} · **World 3D:** `{s.get('world_theme', 'city_avenue')}` · **Preset:** `{s['preset']}` · **Feeder untuk Long:** `{s.get('hub_long_slug', '-')}`",
             f"- **Thumbnail Locked:** `{s['thumb_text']}` (highlight `{s['thumb_highlight']}`)",
             f"- **Hook 0–3 dtk:** {s['hook_0_3s']}",
             f"- **Gag 3D Unfaedah / Comment-Magnet:** {s['unfaedah_gag']}",
@@ -1379,13 +1365,14 @@ def build_markdown_report(
         "",
     ])
     for idx, lg in enumerate(ranked_longs[:4], 1):
+        tier_tag = lg.get("freshness_tier", "FRESH")
         lines.extend([
-            f"### Long #{idx} [{lg['viral_score']}/100] `{lg['title']}` (`{lg['title_len']}c`, `{lg['target_duration']}`)",
+            f"### Long #{idx} [{lg['viral_score']}/100 | `{tier_tag}`] `{lg['title']}` (`{lg['title_len']}c`, `{lg.get('target_duration', '9-12 menit')}`)",
             f"- **World 3D Utama:** `{lg.get('world_theme', 'city_avenue')}` · **Thumbnail 16:9:** `{lg['thumb_text']}` (highlight `{lg['thumb_highlight']}`)",
-            f"- **3 Feeder Shorts Wajib (Tautkan `Related Video` ke Long ini!):** `{', '.join(lg['feeder_shorts'])}`",
-            f"- **Alasan Kuat Monetisasi:** {lg['why_it_monetizes']}",
+            f"- **Feeder Shorts:** `{', '.join(lg.get('feeder_shorts') or ['-'])}`",
+            f"- **Alasan Kuat Monetisasi:** {lg.get('why_it_monetizes', '')}",
             "- **Bab / Chapters:**",
-            *[f"  - `{ch}`" for ch in lg["chapters"]],
+            *[f"  - `{ch}`" for ch in (lg.get("chapters") or [])],
             f"- **Perintah Langsung:** `ricksclips long {lg['lang']}: {lg['title']}`",
             "",
         ])
@@ -1399,6 +1386,9 @@ def main() -> None:
     ap.add_argument("--lang", default="id", choices=["id", "en"], help="Target audience language for topic recommendations")
     ap.add_argument("--niche", default="", help="Optional niche pillar filter (e.g. railway_civil_eng, wwii_coldwar_espionage, ai_survival_future, hidden_science_survival)")
     ap.add_argument("--skip-fetch", action="store_true", help="Reuse latest cached snapshot from plans/channel_history.json")
+    ap.add_argument("--refresh-scout", action="store_true", help="Force live refresh of reference trend scout cache")
+    ap.add_argument("--max-age-days", type=int, default=DEFAULT_SHORT_MAX_AGE_DAYS, help="Max age (days) for live-scouted Short trends (default 90)")
+    ap.add_argument("--max-age-days-long", type=int, default=DEFAULT_LONG_MAX_AGE_DAYS, help="Max age (days) for live-scouted Long trends (default 180)")
     args = ap.parse_args()
 
     PLANS_DIR.mkdir(parents=True, exist_ok=True)
@@ -1431,15 +1421,16 @@ def main() -> None:
     diag = diagnose_videos(videos, prev_map, today)
 
     existing_slugs = {d.name for d in EPISODES_DIR.iterdir() if d.is_dir()} if EPISODES_DIR.exists() else set()
-    ranked_shorts, ranked_longs = score_and_select_topics(diag["videos"], existing_slugs, lang=args.lang)
-    if args.niche:
-        niche_f = args.niche.strip().lower()
-        ns = [s for s in ranked_shorts if s.get("pillar") == niche_f]
-        nl = [lg for lg in ranked_longs if lg.get("pillar") == niche_f or any(fs in {x["slug"] for x in ns} for fs in lg.get("feeder_shorts", []))]
-        if ns:
-            ranked_shorts = ns
-        if nl:
-            ranked_longs = nl
+    ranked_shorts, ranked_longs, fresh_meta = score_and_select_topics(
+        diag["videos"],
+        existing_slugs,
+        lang=args.lang,
+        skip_fetch=args.skip_fetch,
+        refresh_scout=args.refresh_scout,
+        max_age_days_short=args.max_age_days,
+        max_age_days_long=args.max_age_days_long,
+        niche_filter=args.niche,
+    )
 
     # Append snapshot to history (keep max 30 snapshots, replace same-day entry cleanly)
     snap = {
@@ -1455,13 +1446,14 @@ def main() -> None:
     HISTORY_JSON.write_text(json.dumps(history, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     state = {
-        "studio_version": "9.9",
+        "studio_version": "15.1",
         "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
         "lang": args.lang,
         "channel_id": args.channel_id,
         "channel_name": channel_name,
         "subs": subs,
         "niche_pillars": NICHE_PILLARS,
+        "anti_repeat_and_freshness": fresh_meta,
         "monetization_ypp": {
             "tier1_subs_target": 500,
             "tier2_subs_target": 1000,
@@ -1519,13 +1511,14 @@ def main() -> None:
         except Exception:
             pass
 
-    print(f"=== STUDIO v9.9 CHANNEL GROWTH & 1.8M VIRAL RETENTION ANALYZER ({channel_name} | lang={args.lang} | 8 Niches + Universal TAM) ===")
+    print(f"=== STUDIO v15.1 CHANNEL GROWTH + ZERO-REPEAT FRESHNESS ENGINE ({channel_name} | lang={args.lang} | scout={fresh_meta['scout_status']}) ===")
     print(f"Subs: {subs} | Videos: {diag['counts']['shorts']} Shorts + {diag['counts']['longs']} Long | Short Views: {diag['totals']['short_views']:,} (avg like {diag['avg_short_like_rate_pct']:.2f}%) | Long Views: {diag['totals']['long_views']:,} | Comments: {diag['totals']['comments']}")
+    print(f"Anti-Repeat Registry: {fresh_meta['registry_counts']} | Blocked Duplicates/Stale: shorts={fresh_meta['blocked_shorts_count']}, longs={fresh_meta['blocked_longs_count']} | Cooldown Pillars: {fresh_meta['recent_short_pillars_cooldown']}")
     print(f"Bottlenecks: 0-comment videos={diag['zero_comment_count']}/{diag['counts']['total']}, #Shorts-in-title={diag['shorts_hashtag_in_title_count']}, truncated-titles={diag['title_over_limit_count']}")
     if ranked_shorts:
-        print(f"Top Recommended Short [{ranked_shorts[0]['viral_score']}/100]: {ranked_shorts[0]['title']} ({ranked_shorts[0]['title_len']}c | world={ranked_shorts[0].get('world_theme')})")
+        print(f"Top Fresh Short [{ranked_shorts[0]['viral_score']}/100 | {ranked_shorts[0].get('freshness_tier','FRESH')}]: {ranked_shorts[0]['title']} ({ranked_shorts[0]['title_len']}c | world={ranked_shorts[0].get('world_theme')})")
     if ranked_longs:
-        print(f"Top Recommended Long  [{ranked_longs[0]['viral_score']}/100]: {ranked_longs[0]['title']} ({ranked_longs[0]['title_len']}c | world={ranked_longs[0].get('world_theme')})")
+        print(f"Top Fresh Long  [{ranked_longs[0]['viral_score']}/100 | {ranked_longs[0].get('freshness_tier','FRESH')}]: {ranked_longs[0]['title']} ({ranked_longs[0]['title_len']}c | world={ranked_longs[0].get('world_theme')})")
     print(f"Saved -> {STATE_JSON}")
     print(f"Saved -> {report_path}")
 

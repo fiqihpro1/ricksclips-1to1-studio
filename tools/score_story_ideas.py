@@ -22,6 +22,13 @@ import re
 from pathlib import Path
 from typing import Any
 
+from topic_freshness_engine import (
+    DEFAULT_LONG_MAX_AGE_DAYS,
+    DEFAULT_SHORT_MAX_AGE_DAYS,
+    check_duplicate,
+    sync_registry,
+)
+
 STUDIO = Path(__file__).resolve().parent.parent
 CRITERIA = (
     ("strange_one_sentence", "Strange 1-Sent"),
@@ -78,34 +85,62 @@ def heuristic_score_item(item: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def score_pool(items: list[dict[str, Any]], min_score: int = 9) -> list[dict[str, Any]]:
-    scored = [heuristic_score_item(it) for it in items]
-    scored.sort(key=lambda x: x["score_12"], reverse=True)
-    for s in scored:
-        s["pass_9"] = s["score_12"] >= min_score
+def score_pool(
+    items: list[dict[str, Any]],
+    min_score: int = 9,
+    fmt: str = "short",
+    enforce_dedup: bool = True,
+    max_age_days: int | None = None,
+) -> list[dict[str, Any]]:
+    registry = sync_registry(save=False) if enforce_dedup else None
+    age_cap = max_age_days if max_age_days is not None else (
+        DEFAULT_SHORT_MAX_AGE_DAYS if fmt == "short" else DEFAULT_LONG_MAX_AGE_DAYS
+    )
+    scored: list[dict[str, Any]] = []
+    for it in items:
+        s = heuristic_score_item(it)
+        status = "KEEP" if s["score_12"] >= min_score else "DROP"
+        reject_reason = ""
+        if enforce_dedup and registry is not None:
+            is_dup, dup_reason, _ = check_duplicate(it, registry, fmt=fmt, include_planned_long=True)
+            if is_dup:
+                status = "DUP"
+                reject_reason = dup_reason
+        if status == "KEEP" and it.get("age_days") is not None and int(it["age_days"]) > age_cap:
+            status = "STALE"
+            reject_reason = f"age {it['age_days']}d > {age_cap}d limit"
+        s["status"] = status
+        s["reject_reason"] = reject_reason
+        s["pass_9"] = status == "KEEP"
+        s["freshness_tier"] = it.get("freshness_tier", "")
+        scored.append(s)
+    scored.sort(key=lambda x: (1 if x["pass_9"] else 0, x["score_12"]), reverse=True)
     return scored
 
 
 def format_table(scored: list[dict[str, Any]], min_score: int = 9) -> str:
-    hdr = f"| {'Score':>5} | {'Status':<7} | {'Str':>3} | {'Vis':>3} | {'Trn':>3} | {'Esc':>3} | {'Src':>3} | {'Loc':>3} | Title |"
-    sep = "|------:|:--------|----:|----:|----:|----:|----:|----:|:------|"
+    hdr = f"| {'Score':>5} | {'Status':<7} | {'Str':>3} | {'Vis':>3} | {'Trn':>3} | {'Esc':>3} | {'Src':>3} | {'Loc':>3} | Title / Note |"
+    sep = "|------:|:--------|----:|----:|----:|----:|----:|----:|:-------------|"
     rows = [hdr, sep]
     for s in scored:
         r = s["rubric_12"]
-        st = "KEEP" if s["score_12"] >= min_score else "DROP"
+        st = s.get("status") or ("KEEP" if s["score_12"] >= min_score else "DROP")
+        note = f" [{s['reject_reason'][:42]}]" if s.get("reject_reason") else ""
         rows.append(
             f"| {s['score_12']:>2}/12 | {st:<7} | {r['strange_one_sentence']:>3} | {r['visually_drawable']:>3} | "
-            f"{r['clever_turn']:>3} | {r['escalation']:>3} | {r['two_sources']:>3} | {r['compact_locations']:>3} | {s['title'][:58]} |"
+            f"{r['clever_turn']:>3} | {r['escalation']:>3} | {r['two_sources']:>3} | {r['compact_locations']:>3} | {s['title'][:46]}{note} |"
         )
     return "\n".join(rows)
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Studio v15.0 12-Point Story Scorer (>=9/12 cutoff)")
+    ap = argparse.ArgumentParser(description="Studio v15.1 12-Point Story Scorer + Zero-Repeat/Anti-Stale Gate (>=9/12 cutoff)")
     ap.add_argument("--from-growth", type=Path, help="Score candidates directly from plans/growth_state_<lang>.json")
     ap.add_argument("--format", dest="fmt", default="short", choices=["short", "long"])
     ap.add_argument("--input", type=Path, help="JSON list of candidate stories")
     ap.add_argument("--min-score", type=int, default=9)
+    ap.add_argument("--max-age-days", type=int, default=None)
+    ap.add_argument("--no-dedup", action="store_true", help="Disable topic_history_registry duplicate blocking")
     ap.add_argument("--out-json", type=Path, default=None)
     args = ap.parse_args()
 
@@ -120,9 +155,17 @@ def main() -> None:
     else:
         raise SystemExit("Provide --from-growth <growth_state.json> or --input <candidates.json>")
 
-    scored = score_pool(items, min_score=args.min_score)
+    scored = score_pool(
+        items,
+        min_score=args.min_score,
+        fmt=args.fmt,
+        enforce_dedup=not args.no_dedup,
+        max_age_days=args.max_age_days,
+    )
     kept = [s for s in scored if s["pass_9"]]
-    print(f"=== STUDIO v15.0 12-POINT STORY SCORER (cutoff >= {args.min_score}/12 | KEEP={len(kept)}/{len(scored)}) ===")
+    dups = sum(1 for s in scored if s["status"] == "DUP")
+    stale = sum(1 for s in scored if s["status"] == "STALE")
+    print(f"=== STUDIO v15.1 12-POINT STORY SCORER (cutoff >= {args.min_score}/12 | KEEP={len(kept)}/{len(scored)} | DUP={dups} | STALE={stale}) ===")
     print(format_table(scored[:15], min_score=args.min_score))
     if args.out_json:
         args.out_json.parent.mkdir(parents=True, exist_ok=True)

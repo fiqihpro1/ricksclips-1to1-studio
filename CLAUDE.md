@@ -2,8 +2,8 @@
 
 All triggers (`ricksclips id/en`, `ricksclips long id/en`, `bikin short`, `viral short id`, `ricks clips`, `segmentzero`, `backwards brilliance`) route identically into **Studio v15.0 Stylized Animated 3D + Course-Grade Pre-Production + True 2-Pass Film Hybrid**:
 
-- **Step 0 — 12-Point Story Scorer (`>=9/12`) & Drawable/Breath Script Linter:**
-  - `python tools/run_topic_automation.py --format <short|long> --lang <id|en> [--topic "<topic>"] --scaffold` + `python tools/score_story_ideas.py` (6 criteria × 0–2 pts: strange 1-sentence, visually drawable, 1 clever turn, escalates, `>= 2` independent sources or explicit disclosure, fits 2–3 places — DROP `< 9/12`!).
+- **Step 0 — Zero-Repeat Freshness Engine (`v15.1`), 12-Point Story Scorer (`>=9/12`) & Visual Script Linter:**
+  - `python tools/run_topic_automation.py --format <short|long> --lang <id|en> [--topic "<topic>"] --scaffold` + `python tools/score_story_ideas.py` (`tools/topic_freshness_engine.py` auto-syncs `plans/topic_history_registry.json` across all uploads, `episodes/*`, active picks & past weekly plans, blocks bilingual duplicates & stale trends `> 90d` Short / `> 180d` Long, live-scouts fresh `@RicksClips3000`/`@SegmentZero`/`@BackwardsBrillianceTV`/`@HalfAsInteresting`/`@RealEngineering`/`@NeoExplains` hits, locks every pick immediately, and drops `< 9/12`, `DUP`, or `STALE`!).
   - `python tools/check_script_glist.py <slug> --format short --v15` (cut non-drawable abstract filler, split sentences `> 16` words, 5-beat arc, ~200 WPM / `3.05–3.35 WPS`, zero `#Shorts` in titles).
 - **Pre-Production Visual Gates (`tools/render_v15_preprod.py`):**
   - `people_sheet_v15.png` (`--mode people`: Front + Pure-Black Silhouette distinctiveness + 4 expressions `Calm/Scared/Angry/Proud`).
