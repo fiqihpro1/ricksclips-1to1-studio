@@ -94,6 +94,26 @@ def create_box(name: str, sx: float, sy: float, sz: float, loc, mat, bevel_w: fl
     return obj
 
 
+def create_yutapon_debris_cube(name: str, sx: float, sy: float, sz: float, seed: int, mat, col):
+    """Studio v15.0 Yutapon-Cube stylized faceted cuboid debris (Pierrick Picaut 2D-in-3D anime energy!)."""
+    import bpy, bmesh
+    mesh = bpy.data.meshes.new(name + "_Mesh")
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    bmesh.ops.scale(bm, vec=(sx, sy, sz), verts=bm.verts)
+    # Slight asymmetric chisel shear so cuboids feel hand-carved, never sterile math primitives
+    for i, v in enumerate(bm.verts):
+        v.co.x *= 0.88 + 0.24 * abs(math.sin(i * 1.9 + seed * 2.7))
+        v.co.y *= 0.88 + 0.22 * abs(math.cos(i * 2.3 + seed * 1.5))
+    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=min(sx, sy, sz) * 0.12, segments=1, affect="EDGES")
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    obj.data.materials.append(mat)
+    col.objects.link(obj)
+    return obj
+
+
 def create_jagged_slab(name: str, rx: float, ry: float, rz: float, seed: int, mat, col):
     """Organic fractured asphalt/concrete chunk with displaced rugged corners."""
     import bpy, bmesh
@@ -305,14 +325,14 @@ def build_glossy_arrow_v13(name: str, direction_x: float, col):
     return root
 
 
-def build_stylized_sky_world(scene, sun_energy: float = 4.4, sun_rot_deg=(48.0, 14.0, -32.0)):
-    """Studio v14.0 Painted Storybook Gradient Sky + Soft Wide-Penumbra Sun + Aerial Mist!"""
+def build_stylized_sky_world(scene, sun_energy: float = 4.6, sun_rot_deg=(58.0, 16.0, -34.0)):
+    """Studio v15.0 Painted Storybook Gradient Sky + Lower Sun for Long Ground Shadows + Anti-Haze Mist!"""
     import bpy
     world = bpy.data.worlds.new("StylizedStorybookWorld")
     scene.world = world
     world.mist_settings.use_mist = True
-    world.mist_settings.start = 24.0
-    world.mist_settings.depth = 85.0
+    world.mist_settings.start = 30.0
+    world.mist_settings.depth = 95.0
     world.mist_settings.falloff = "QUADRATIC"
 
     nt = world.node_tree
@@ -566,13 +586,13 @@ def setup_mist_compositor(scene):
     rl = nt.new("CompositorNodeRLayers")
     mul = nt.new("ShaderNodeMath")
     mul.operation = "MULTIPLY"
-    mul.inputs[1].default_value = 0.26
+    mul.inputs[1].default_value = 0.20
     mix = nt.new("ShaderNodeMix")
     mix.name = "AerialMistMix"
     mix.data_type = "RGBA"
     mix.blend_type = "MIX"
     mix.clamp_factor = True
-    mix.inputs[7].default_value = (0.48, 0.69, 0.95, 1.0)  # B_Color (crisp sky mist tint)
+    mix.inputs[7].default_value = (0.46, 0.68, 0.95, 1.0)  # B_Color (crisp anti-haze sky mist tint)
 
     lk.new(rl.outputs["Mist"], mul.inputs[0])
     lk.new(mul.outputs["Value"], mix.inputs[0])  # Factor_Float
@@ -589,6 +609,7 @@ def build_v13_world(
     thumb_world: bool = False,
     fast_film: bool = False,
     smart_stride: bool = False,
+    world_scale_check: bool = False,
 ) -> None:
     import bpy, bmesh
     from mathutils import Vector
@@ -631,8 +652,8 @@ def build_v13_world(
     scene.cycles.use_distance_cull = True
     scene.cycles.distance_cull_margin = 148.0
 
-    # Studio v14.0 Painted Storybook Gradient Sky + Soft 5.5° Penumbra Sun + Aerial Mist!
-    world, sun_obj, sky_ramp = build_stylized_sky_world(scene, sun_energy=4.4, sun_rot_deg=(48.0, 14.0, -32.0))
+    # Studio v15.0 Painted Storybook Sky + Lower 58° Sun (long dramatic ground shadows!) + Anti-Haze Aerial Mist!
+    world, sun_obj, sky_ramp = build_stylized_sky_world(scene, sun_energy=4.6, sun_rot_deg=(58.0, 16.0, -34.0))
     world_map_node = None
     mist_mix_node = setup_mist_compositor(scene)
 
@@ -970,7 +991,11 @@ def build_v13_world(
     flap_l.rotation_euler = (0.0, -0.52, 0.0)
     flap_r.rotation_euler = (0.0, 0.52, 0.0)
     rubble_chunks = [
-        create_jagged_slab(f"RubbleChunk_{i:02d}", 0.18 + (i % 3) * 0.07, 0.15 + ((i + 1) % 3) * 0.06, 0.08 + (i % 2) * 0.05, i * 5 + 3, mat_asphalt, dyn_col)
+        (
+            create_yutapon_debris_cube(f"RubbleCube_{i:02d}", 0.26 + (i % 3) * 0.11, 0.22 + ((i + 1) % 3) * 0.08, 0.14 + (i % 2) * 0.07, i * 5 + 3, mat_asphalt if i % 3 != 0 else mat_concrete, dyn_col)
+            if i % 2 == 0
+            else create_jagged_slab(f"RubbleChunk_{i:02d}", 0.18 + (i % 3) * 0.07, 0.15 + ((i + 1) % 3) * 0.06, 0.08 + (i % 2) * 0.05, i * 5 + 3, mat_asphalt, dyn_col)
+        )
         for i in range(18)
     ]
     dust_puffs = []
@@ -1147,24 +1172,24 @@ def build_v13_world(
         cam_data.lens = 18.0 / math.tan(math.radians(vfov_deg) * 0.5)
         cam_data.dof.focus_distance = max(2.0, direction.length)
 
-        # Dynamic Storybook Sky & Mist shift (Crisp Blue Midday <-> Golden-Peach 45°C Heatwave!)
-        sun_obj.data.color = (1.0, 0.80, 0.50) if is_heat else (1.0, 0.93, 0.78)
-        sun_obj.data.energy = 5.0 if is_heat else 4.4
-        sun_obj.rotation_euler = tuple(math.radians(a) for a in ((62.0, 16.0, -40.0) if is_heat else (48.0, 14.0, -32.0)))
+        # Studio v15.0 Dynamic Sky & Long-Shadow Sun (Crisp Blue Midday <-> High-Contrast Amber/Cool-Indigo Heatwave — ZERO washed-out pastel pink!)
+        sun_obj.data.color = (1.0, 0.72, 0.36) if is_heat else (1.0, 0.93, 0.78)
+        sun_obj.data.energy = 5.2 if is_heat else 4.6
+        sun_obj.rotation_euler = tuple(math.radians(a) for a in ((66.0, 18.0, -42.0) if is_heat else (58.0, 16.0, -34.0)))
         if sky_ramp is not None:
             el = sky_ramp.color_ramp.elements
             if is_heat:
-                el[0].color = (0.42, 0.26, 0.24, 1.0)
-                el[1].color = (0.96, 0.58, 0.24, 1.0)
-                el[2].color = (0.48, 0.40, 0.64, 1.0)
-                el[3].color = (0.14, 0.22, 0.48, 1.0)
+                el[0].color = (0.18, 0.20, 0.38, 1.0)  # Deep cool-indigo bounce -> rich shadow contrast vs amber sun!
+                el[1].color = (0.96, 0.52, 0.16, 1.0)  # Bold golden-amber horizon (zero milky pastel pink!)
+                el[2].color = (0.38, 0.30, 0.58, 1.0)
+                el[3].color = (0.09, 0.16, 0.42, 1.0)
             else:
                 el[0].color = (0.20, 0.32, 0.56, 1.0)
                 el[1].color = (0.42, 0.67, 0.96, 1.0)
                 el[2].color = (0.12, 0.36, 0.84, 1.0)
                 el[3].color = (0.04, 0.16, 0.56, 1.0)
         if mist_mix_node is not None:
-            mist_mix_node.inputs[7].default_value = (0.94, 0.64, 0.34, 1.0) if is_heat else (0.48, 0.69, 0.95, 1.0)
+            mist_mix_node.inputs[7].default_value = (0.76, 0.48, 0.32, 1.0) if is_heat else (0.46, 0.68, 0.95, 1.0)
         for cl_rt, cl_x, cl_y, cl_z, cl_ph in puffy_clouds:
             cl_rt.location = (cl_x + math.sin(f_global * 0.008 + cl_ph) * 4.5 + f_global * 0.015, cl_y, cl_z)
 
@@ -1318,6 +1343,31 @@ def build_v13_world(
         subprocess.run(cmd, check=True)
         print(f"[v13.0 Pass 1] World QA sheet -> {sheet_p}")
 
+    if world_scale_check:
+        # Studio v15.0 3-Layer World Depth & Human Scale Test (`7tf-im_fLuw` Step 4: head-to-feet scale ref + 3 depth layers!)
+        scale_man = bpy.data.objects.new("ScaleRef_168cm", None)
+        dyn_col.objects.link(scale_man)
+        m_ref = _solid("ScaleRefMagenta", (0.95, 0.22, 0.48, 1.0), 0.55)
+        create_box("ScaleRefTorso", 0.36, 0.24, 1.24, (0.0, 0.0, 0.62), m_ref, 0.04, dyn_col).parent = scale_man
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=12, radius=0.22, location=(0.0, 0.0, 1.46))
+        sh = bpy.context.active_object
+        sh.name = "ScaleRefHead"
+        sh.data.materials.append(_solid("ScaleRefWhite", (0.98, 0.96, 0.92, 1.0), 0.7))
+        for uc in list(sh.users_collection):
+            uc.objects.unlink(sh)
+        dyn_col.objects.link(sh)
+        sh.parent = scale_man
+        scale_man.location = (-0.78, -1.52, eval_bridge_deck_z(-0.78, 0))
+        scene.render.resolution_percentage = 65
+        scene.cycles.samples = max(samples, 16)
+        scene.frame_set(0)
+        update_frame(0, cam_override=((4.8, -5.8, 2.05), (-0.8, 1.2, 1.15), 62.0))
+        sc_p = OUT_DIR / "_v15_world_scale_check.png"
+        scene.render.filepath = str(sc_p)
+        bpy.ops.render.render(write_still=True)
+        _set_vis(scale_man, False)
+        print(f"[v15.0 World Scale Check] Saved 3-layer depth & 1.68m human scale ref -> {sc_p}", flush=True)
+
     if thumb_world:
         scene.render.resolution_percentage = 100
         scene.cycles.samples = max(samples, 48)
@@ -1373,6 +1423,7 @@ def main() -> None:
     ap.add_argument("--scale", type=int, default=75)
     ap.add_argument("--fast-film", action="store_true")
     ap.add_argument("--smart-stride", action="store_true")
+    ap.add_argument("--world-scale-check", action="store_true")
     args = ap.parse_args(argv)
     q_list = [int(x.strip()) for x in args.qa_frames.split(",") if x.strip()] if args.qa_frames else None
     build_v13_world(
@@ -1383,6 +1434,7 @@ def main() -> None:
         thumb_world=args.thumb_world,
         fast_film=args.fast_film,
         smart_stride=args.smart_stride,
+        world_scale_check=args.world_scale_check,
     )
 
 

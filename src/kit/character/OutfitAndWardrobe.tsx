@@ -82,9 +82,9 @@ const BASE_SKIN_DEFAULTS = {
   stripeB: "#F9F0E7",
   bandana: "#E13525",
   dots: "#FBEDE6",
-  // Studio v13.1 larger readable @RicksClips3000 head ratio (headScale=1.12 -> crisp big faces, zero feature crowding!)
-  skin: "#F7F1E5",
-  skinShade: [0.87, 0.83, 0.90] as [number, number, number],
+  // Studio v15.0 luminous warm-cream face center + soft neutral-warm 3D-ball edge/chin shade (no purple half/half split!)
+  skin: "#F9F4EA",
+  skinShade: [0.89, 0.86, 0.91] as [number, number, number],
   headScale: 1.12,
 };
 

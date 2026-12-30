@@ -140,11 +140,11 @@ function skinGeo(s: number): THREE.BufferGeometry {
   for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), m = headShape(Math.atan2(y, x), s); q.setXYZ(i, x * m * DIM.headR, y * m * DIM.headR * DIM.headH, q.getZ(i) * DIM.headR); }
   g.computeVertexNormals(); return g;
 }
-/** Ink ring of the head: follows the irregular shape and its thickness is asymmetric (fatter on the right of the image and at the bottom). */
-function ringGeo(s = 0): THREE.BufferGeometry {
+/** Ink ring of the head: follows the irregular shape, asymmetric (fatter on right & chin) with distance-adaptive screen-space thickness! */
+function ringGeo(s = 0, inkScale = 1.0): THREE.BufferGeometry {
   const N = 96, pos: number[] = [0, 0, 0], idx: number[] = [];
   for (let i = 0; i <= N; i++) {
-    const a = (i / N) * Math.PI * 2, t = headInkWidth(a, s), f = headShape(a, s);
+    const a = (i / N) * Math.PI * 2, t = headInkWidth(a, s) * inkScale, f = headShape(a, s);
     pos.push((DIM.headR * f + t) * Math.cos(a), (DIM.headR * DIM.headH * f + t) * Math.sin(a), 0);
     if (i > 0) idx.push(0, i, i + 1);
   }
@@ -175,7 +175,14 @@ export function buildCharacter(pose: Pose3, sty: Style3, env: Env): THREE.Group 
   const hs = pose.head?.headScale ?? sty.headScale ?? 1;
   const [sqx, sqy] = pose.head?.squash ?? [1, 1];
   const cam = new THREE.Vector3(...env.cam);
-  const toCam0 = cam.clone().sub(new THREE.Vector3(pose.hips[0], pose.hips[1] + 1.5, pose.hips[2])).normalize();
+  const toCamVec0 = cam.clone().sub(new THREE.Vector3(pose.hips[0], pose.hips[1] + 1.5, pose.hips[2]));
+  const bodyDist = Math.max(1.5, toCamVec0.length());
+  // Studio v15.0 Distance-Adaptive Constant Screen-Space Outline Scale (Pierrick Picaut / @RicksClips3000):
+  // Keeps ink strokes crisp at wide aerial/crane shots and avoids blobby bloat at macro close-ups!
+  const distInkScale = Math.max(0.84, Math.min(1.28, Math.pow(bodyDist / 7.5, 0.34)));
+  const qInkScale = Math.round(distInkScale * 10) / 10;
+  const effStroke = M.stroke * distInkScale;
+  const toCam0 = toCamVec0.normalize();
   const jt = solvePose(pose, toCam0, hs);
   const kl = env.light.join(","), seed = seedOf(sty);
   const ink = once("ink", () => inkMat(INK)), inkInner = once("inkB", () => inkMat(INK, THREE.BackSide)), handMat = once("hand", () => inkMat(HAND_INK));
@@ -184,18 +191,18 @@ export function buildCharacter(pose: Pose3, sty: Style3, env: Env): THREE.Group 
   const clothesMat = sty.clothes
     ? once(`clothes3|${JSON.stringify(sty.clothes)}|${kl}`, () => paintMat({ map: clothesTex(sty.clothes!, M.spineLen), shade: [0.64, 0.56, 0.76], bright: 0.06, rim: 0.14, paint: 0.6, light: env.light }))
     : once(`clothes|${sty.stripeA}|${sty.stripeB}|${sty.button}|${kl}`, () => paintMat({ map: stripesTex(sty.stripeA, sty.stripeB, M.spineLen, sty.button), shade: [0.84, 0.78, 0.88], bright: 0.04, rim: 0.1, paint: 0.5, light: env.light }));
-  const gT = beanGeo(jt, 0, sty.width ?? 1, toCam0, seed), gTh = beanGeo(jt, M.inkTorso, sty.width ?? 1, toCam0, seed); trash.push(gT, gTh);
+  const gT = beanGeo(jt, 0, sty.width ?? 1, toCam0, seed), gTh = beanGeo(jt, M.inkTorso * distInkScale, sty.width ?? 1, toCam0, seed); trash.push(gT, gTh);
   const torsoMesh = new THREE.Mesh(gT, clothesMat); torsoMesh.castShadow = true;
   const torsoHull = new THREE.Mesh(gTh, inkInner);
   g.add(torsoMesh, torsoHull);
 
-  // --- arms and legs: 0.06 D stroke through the joints; ball hands; hook feet ---
+  // --- arms and legs: distance-adaptive ink stroke through the joints; ball hands; hook feet ---
   const gt = g as THREE.Group, bg = trash as THREE.BufferGeometry[];
   // rubber arm: a slightly thicker stroke from the shoulder through the given points; the ball hand goes on the last one
   const rR = pose.rubber?.R?.length ? [jt.shoulderR, ...pose.rubber.R.map((q) => new THREE.Vector3(...q))] : null, rL = pose.rubber?.L?.length ? [jt.shoulderL, ...pose.rubber.L.map((q) => new THREE.Vector3(...q))] : null;
   if (rR) jt.handR = rR[rR.length - 1].clone(); if (rL) jt.handL = rL[rL.length - 1].clone();
-  stroke(gt, bg, rR ?? curveJ(jt.shoulderR, jt.elbowR, jt.handR), rR ? M.stroke * (pose.rubber?.r ?? 1.12) : M.stroke, ink);
-  stroke(gt, bg, rL ?? curveJ(jt.shoulderL, jt.elbowL, jt.handL), rL ? M.stroke * (pose.rubber?.r ?? 1.12) : M.stroke, ink);
+  stroke(gt, bg, rR ?? curveJ(jt.shoulderR, jt.elbowR, jt.handR), rR ? effStroke * (pose.rubber?.r ?? 1.12) : effStroke, ink);
+  stroke(gt, bg, rL ?? curveJ(jt.shoulderL, jt.elbowL, jt.handL), rL ? effStroke * (pose.rubber?.r ?? 1.12) : effStroke, ink);
   // Studio v9.0 2.5D Cartoon Motion Smear / Ghosting Trails on Fast Limb Swings (@BackwardsBrillianceTV fluidity!)
   if (pose.motionSmear && pose.motionSmear.strength > 0.08) {
     const sm = pose.motionSmear;
@@ -225,10 +232,10 @@ export function buildCharacter(pose: Pose3, sty: Style3, env: Env): THREE.Group 
     const { base, dir } = hangingAxis(jt, c, sty.width ?? 1), o = sword(c.sheath, c.grip, env.light);
     o.position.copy(base); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); g.add(o);
   }
-  stroke(gt, bg, [jt.hipR, jt.kneeR, jt.ankleR], M.stroke, ink);
-  stroke(gt, bg, [jt.hipL, jt.kneeL, jt.ankleL], M.stroke, ink);
-  stroke(gt, bg, [jt.ankleR, jt.toeR], M.stroke * 1.1, ink);
-  stroke(gt, bg, [jt.ankleL, jt.toeL], M.stroke * 1.1, ink);
+  stroke(gt, bg, [jt.hipR, jt.kneeR, jt.ankleR], effStroke, ink);
+  stroke(gt, bg, [jt.hipL, jt.kneeL, jt.ankleL], effStroke, ink);
+  stroke(gt, bg, [jt.ankleR, jt.toeR], effStroke * 1.1, ink);
+  stroke(gt, bg, [jt.ankleL, jt.toeL], effStroke * 1.1, ink);
   const ball = once("ball", () => new THREE.SphereGeometry(1, 12, 8)), ballFine = once("ballF", () => new THREE.SphereGeometry(1, 24, 16));
   const whiteHandMat = once(`wHand|${sty.skin}|${kl}`, () => paintMat({ color: "#FAF5EE", shade: [0.85, 0.81, 0.9], bright: 0.03, rim: 0.08, paint: 0.35, light: env.light }));
   const useWhiteHands = sty.whiteHands !== false;
@@ -366,11 +373,11 @@ export function buildCharacter(pose: Pose3, sty: Style3, env: Env): THREE.Group 
   head.position.copy(jt.head).addScaledVector(toCam, BIAS); head.scale.set(kc * hs * sqx, kc * hs * sqy, kc * hs);
   const headTurn = pose.head?.turn ?? pose.turn;
   head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), jt.headAxis).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), headTurn));
-  const skinMat = once(`skin|${sty.skin}|${kl}`, () => paintMat({ color: sty.skin, shade: sty.skinShade, bright: 0.016, rim: 0.14, paint: 0.32, light: env.light }));
-  // ink ring: a disc facing the camera in the plane of the head centre, in front of the torso (closed ring, sheet §1);
-  // it sits 0.013 D lower: the line is 1.5 times thicker at the chin (sheet §3)
+  // Studio v15.0 3D-Ball Face Shading (ballFace: true -> bright warm-white center, soft spherical edge + chin shade!)
+  const skinMat = once(`skinBall|${sty.skin}|${sty.skinShade.join(",")}|${kl}`, () => paintMat({ color: sty.skin, shade: sty.skinShade, bright: 0.014, rim: 0.12, paint: 0.18, ballFace: true, light: env.light }));
+  // ink ring: a disc facing the camera in the plane of the head centre, distance-adaptive line weight!
   const yf0 = jt.headAxis.clone().addScaledVector(toCam, -jt.headAxis.dot(toCam)).normalize(), xf0 = new THREE.Vector3().crossVectors(yf0, toCam);
-  const ring = new THREE.Mesh(once(`gRing3|${seed}`, () => ringGeo(seed)), ink);
+  const ring = new THREE.Mesh(once(`gRingV15|${seed}|${qInkScale}`, () => ringGeo(seed, qInkScale)), ink);
   ring.position.copy(head.position); ring.scale.set(kc * hs * sqx, kc * hs * sqy, kc * hs);
   ring.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xf0, yf0, toCam)); g.add(ring);
   // skin: irregular ball facing the camera with real castShadow so heads cast genuine directional shadows!

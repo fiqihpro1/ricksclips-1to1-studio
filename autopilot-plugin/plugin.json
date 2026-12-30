@@ -1,8 +1,8 @@
 {
   "name": "ricksclips-1to1-autopilot",
   "displayName": "RicksClips3000 1:1 Studio Autopilot",
-  "version": "14.1.0",
-  "description": "Always-on Studio v14.1 Stylized Animated 3D + True 2-Pass Film Hybrid (Pass 1: Blender 5.3.1 Cycles OptiX RTX 4050 full-30fps frustum-culled painted gradient sky, sculpted Pixar cloud-trees, puffy clouds, Aerial Mist compositor_effects & satin toy-box vehicles | Pass 2: Native 1080x1920 RGBA Three.js Box3-frustum-culled actors & locked 1H/2H props | Crisp hard-cut stream compositor, single-eased smootherstep cinema camera & lively phone-ready soundscape) autopilot router for @RicksClips3000 x @SegmentZero x @BackwardsBrillianceTV Shorts & Longs.",
+  "version": "15.0.0",
+  "description": "Always-on Studio v15.0 Course-Grade Pre-Prod + Stylized Animated 3D + True 2-Pass Film Hybrid (12-point >=9/12 story scorer, drawable/breath script linter, black-silhouette & 4-face sheet, 3-layer world scale check, 1-page storyboard & 10s silent critique loop, 3D-ball face shading, distance-adaptive outlines, lower-sun long shadows, anti-haze mist, non-pastel sunset, Yutapon-cube debris + 2D comic impact VFX, diegetic-only SFX with 0 camera whooshes, and 20-frame quantitative parity gate) for @RicksClips3000 x @SegmentZero x @BackwardsBrillianceTV.",
   "author": {
     "name": "user"
   }

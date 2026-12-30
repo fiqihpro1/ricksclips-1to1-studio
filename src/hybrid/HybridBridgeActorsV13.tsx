@@ -373,6 +373,82 @@ function buildDriftingMicroLife(frame: number, isHeat: boolean): THREE.Group {
   return g;
 }
 
+/**
+ * Studio v15.0 2D Hand-Drawn-Style Cartoon Impact VFX (Pierrick Picaut 2D-in-3D energy!):
+ * - Radial inked comic impact burst spikes + expanding dust cloud puffs on bridge buckle snap (f=772..794)
+ * - Directional tire dust trails kicking back behind Ferrari wheels on steel expansion comb "JE-DUG!" (f=1136..1172)
+ */
+function buildCartoonImpactFX(frame: number, row: MotionFrame): THREE.Group {
+  const g = new THREE.Group();
+  g.name = "v15_2d_cartoon_impact_fx";
+
+  // 1. Bridge Buckle Snap Comic Burst & Ring Dust (f=772..794)
+  if (frame >= F_BUCKLE_POP && frame < F_BUCKLE_POP + 24) {
+    const dt = (frame - F_BUCKLE_POP) / 24.0;
+    const [cx, cy, cz] = b2t(0.0, -0.45, row.deck0 + 0.12);
+    const burst = new THREE.Group();
+    burst.position.set(cx, cy, cz);
+    // Crisp radial comic action spikes (fading fast in first 12 frames)
+    if (dt < 0.55) {
+      const k = 1.0 - dt / 0.55;
+      const rayM = new THREE.MeshBasicMaterial({ color: "#fef08a", transparent: true, opacity: 0.92 * k, toneMapped: false });
+      for (let i = 0; i < 10; i++) {
+        const ang = (i / 10) * Math.PI - 0.15;
+        const dist = 0.55 + dt * 3.1;
+        const len = (0.38 + (i % 3) * 0.18) * (0.45 + 0.55 * k);
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.065 * k, len, 5), rayM);
+        cone.position.set(Math.cos(ang) * dist, Math.sin(ang) * dist * 0.92, ((i % 3) - 1) * 0.25);
+        cone.rotation.z = ang - Math.PI * 0.5;
+        burst.add(cone);
+      }
+    }
+    // Expanding cartoon dust puff blobs with matching fading soft outline (ZERO opaque dark hull after fade!)
+    const puffOp = Math.max(0.0, (1.0 - dt) * (1.0 - dt) * 0.82);
+    if (puffOp > 0.04) {
+      const puffM = new THREE.MeshBasicMaterial({ color: "#f1ece2", transparent: true, opacity: puffOp, depthWrite: false, toneMapped: false });
+      const puffRimM = new THREE.MeshBasicMaterial({ color: "#4a3f4d", transparent: true, opacity: puffOp * 0.65, side: THREE.BackSide, depthWrite: false, toneMapped: false });
+      for (let i = 0; i < 7; i++) {
+        const a = (i / 7) * Math.PI * 2 + 0.3;
+        const r = 0.32 + dt * (1.65 + (i % 3) * 0.28);
+        const sc = (0.16 + dt * 0.22) * (1.0 - dt * 0.45);
+        const pf = new THREE.Mesh(new THREE.IcosahedronGeometry(sc, 1), puffM);
+        pf.position.set(Math.cos(a) * r, 0.16 + dt * 0.65 + (i % 2) * 0.14, Math.sin(a) * r * 0.55);
+        const pfH = new THREE.Mesh(new THREE.IcosahedronGeometry(sc * 1.09, 1), puffRimM);
+        pf.add(pfH);
+        burst.add(pf);
+      }
+    }
+    g.add(burst);
+  }
+
+  // 2. Tire "JE-DUG!" Directional Dust Trails behind Ferrari wheels crossing steel comb (f=1136..1174)
+  for (const hitF of [1138, 1159]) {
+    if (frame >= hitF && frame < hitF + 16) {
+      const dt = (frame - hitF) / 16.0;
+      const [wx, wy, wz] = b2t(row.redX - (hitF === 1138 ? -1.15 : 1.25), -1.85, row.redZ + 0.18);
+      const dustM = new THREE.MeshBasicMaterial({ color: "#e8e3d9", transparent: true, opacity: Math.max(0.0, (1.0 - dt) * 0.78), toneMapped: false });
+      for (let i = 0; i < 5; i++) {
+        const sc = (0.10 + dt * 0.15) * (1.0 - i * 0.12);
+        const pf = new THREE.Mesh(new THREE.IcosahedronGeometry(sc, 1), dustM);
+        pf.position.set(wx - dt * (0.95 + i * 0.22), wy + 0.08 + dt * (0.28 + i * 0.06), wz + ((i % 3) - 1) * 0.18);
+        g.add(pf);
+      }
+      if (dt < 0.40) {
+        const k = 1.0 - dt / 0.40;
+        const popM = new THREE.MeshBasicMaterial({ color: "#facc15", transparent: true, opacity: 0.88 * k, toneMapped: false });
+        for (let i = 0; i < 4; i++) {
+          const ang = 0.4 + i * 0.55;
+          const sp = new THREE.Mesh(new THREE.ConeGeometry(0.032 * k, 0.22 * k, 4), popM);
+          sp.position.set(wx + Math.cos(ang) * (0.22 + dt * 0.65), wy + 0.12 + Math.sin(ang) * (0.22 + dt * 0.55), wz - 0.52);
+          sp.rotation.z = ang - Math.PI * 0.5;
+          g.add(sp);
+        }
+      }
+    }
+  }
+  return g;
+}
+
 function buildGroceryBasket(): THREE.Group {
   const g = new THREE.Group();
   const wickerM = new THREE.MeshStandardMaterial({ color: "#c28848", roughness: 0.85 });
@@ -523,10 +599,11 @@ const HybridV13Scene: React.FC<{ isThumb?: boolean }> = ({ isThumb = false }) =>
     rim.position.set(-10, 8, -8);
     root.add(amb, key, rim);
 
-    // Lightweight Pass-2 ambient wildlife, drifting leaves & heat wisps (0.00s Blender cost!)
+    // Lightweight Pass-2 ambient wildlife, drifting leaves, heat wisps & 2D cartoon impact VFX (0.00s Blender cost!)
     if (!isThumb) {
       root.add(buildAmbientBirds(globalF));
       root.add(buildDriftingMicroLife(globalF, isHeat));
+      root.add(buildCartoonImpactFX(globalF, row));
     }
 
     // Invisible WebGL Z-buffer depth occluders (exact match to Blender world!)
@@ -1018,6 +1095,159 @@ export const HybridBridgeThumbV13: React.FC = () => (
       }}
     >
       <HybridV13Scene isThumb />
+    </ThreeCanvas>
+  </AbsoluteFill>
+);
+
+/**
+ * Studio v15.0 1-Page Character Sheet (`7tf-im_fLuw` Step 3 `people.png`):
+ * Renders 4 hero characters in Front + 3/4 + Pure-Black Silhouette (instant phone-screen readability test!)
+ * plus 4 required emotions (Calm, Scared, Angry, Proud) on a single 1280x720 contact sheet!
+ */
+const PeopleSheetScene: React.FC = () => {
+  const { scene, camera, gl } = useThree();
+  useLayoutEffect(() => {
+    gl.setClearColor(0xf4f1eb, 1);
+    const pCam = camera as THREE.PerspectiveCamera;
+    pCam.fov = 34;
+    pCam.aspect = 1280 / 720;
+    pCam.position.set(0, 1.05, 11.4);
+    pCam.lookAt(0, 0.85, 0);
+    pCam.updateProjectionMatrix();
+    pCam.updateMatrixWorld();
+
+    const root = new THREE.Group();
+    const amb = new THREE.AmbientLight("#fffdf8", 1.2);
+    const key = new THREE.DirectionalLight("#fff7e8", 1.5);
+    key.position.set(6, 12, 10);
+    root.add(amb, key);
+
+    const disposables: THREE.Object3D[] = [];
+    const blackMat = new THREE.MeshBasicMaterial({ color: "#0b0b0f", toneMapped: false });
+    const sharedEnv: Env = {
+      cam: [pCam.position.x / D_SCALE, pCam.position.y / D_SCALE, pCam.position.z / D_SCALE],
+      light: [0.45, 0.78, 0.48],
+      ground: 0,
+      shadowStrength: 0.22,
+      site: { color: "#fffdf9", ambient: "#ece8f2" },
+    };
+
+    const roster: Array<{ wardrobe: "road_engineer" | "boss_ceo" | "elder_grandma" | "kid_yellow_jacket"; x: number }> = [
+      { wardrobe: "road_engineer", x: -4.25 },
+      { wardrobe: "boss_ceo", x: -1.42 },
+      { wardrobe: "elder_grandma", x: 1.42 },
+      { wardrobe: "kid_yellow_jacket", x: 4.25 },
+    ];
+    const fourEmotions: Array<{ eyes: "chill" | "panic" | "glare" | "happy_carrot"; mouth: "smile" | "scream" | "grimace" | "open_smile"; brows?: { ang: number; height: number } }> = [
+      { eyes: "chill", mouth: "smile" },
+      { eyes: "panic", mouth: "scream", brows: { ang: 0.24, height: 0.08 } },
+      { eyes: "glare", mouth: "grimace", brows: { ang: -0.34, height: -0.02 } },
+      { eyes: "happy_carrot", mouth: "open_smile", brows: { ang: 0.12, height: 0.06 } },
+    ];
+
+    roster.forEach(({ wardrobe, x }, idx) => {
+      // Top row: Full color Front + 3/4 view + True Pure-Black Silhouette (hide transparent face plane!)
+      const mainBuilt = buildWardrobeCharacter({
+        wardrobe,
+        personality: "calm_engineer",
+        x: x - 0.52,
+        y: 1.15,
+        z: 0,
+        yaw: 0.18,
+        faceCamera: 0.55,
+        clip: "idle_chill",
+        frame: 12,
+        fps: FPS,
+        seed: idx + 1,
+        env: sharedEnv,
+        face: { ...fourEmotions[0], featureScale: 1.02 },
+      });
+      const hMain = new THREE.Group();
+      hMain.scale.setScalar(D_SCALE);
+      hMain.add(mainBuilt.group);
+      root.add(hMain);
+      disposables.push(mainBuilt.group);
+
+      // Pure-Black Silhouette copy (Step 3 rule: hide transparent face/shadow planes so silhouette is exact 3D shape!)
+      const silBuilt = buildWardrobeCharacter({
+        wardrobe,
+        personality: "calm_engineer",
+        x: x + 0.52,
+        y: 1.15,
+        z: -0.1,
+        yaw: -0.45,
+        faceCamera: 0.1,
+        clip: "idle_chill",
+        frame: 12,
+        fps: FPS,
+        seed: idx + 11,
+        env: { ...sharedEnv, shadowStrength: 0 },
+        face: { eyes: "line", mouth: "line" },
+      });
+      silBuilt.group.traverse((o) => {
+        if ((o as THREE.Mesh).isMesh) {
+          const m = o as THREE.Mesh;
+          const mat = m.material as THREE.Material;
+          if (mat && mat.transparent) {
+            m.visible = false;
+          } else {
+            m.material = blackMat;
+          }
+        }
+      });
+      const hSil = new THREE.Group();
+      hSil.scale.setScalar(D_SCALE);
+      hSil.add(silBuilt.group);
+      root.add(hSil);
+      disposables.push(silBuilt.group);
+
+      // Bottom row: 4 required expression faces (Calm, Scared, Angry, Proud) cleanly spaced!
+      fourEmotions.forEach((em, ei) => {
+        const exX = (x - 0.90 + ei * 0.60) / 0.58;
+        const emBuilt = buildWardrobeCharacter({
+          wardrobe,
+          personality: "calm_engineer",
+          x: exX,
+          y: -1.85,
+          z: 0.4,
+          yaw: 0.0,
+          faceCamera: 0.95,
+          clip: "idle_chill",
+          frame: 12,
+          fps: FPS,
+          seed: idx * 10 + ei + 20,
+          env: { ...sharedEnv, shadowStrength: 0 },
+          face: { ...em, featureScale: 1.04 },
+        });
+        const hEm = new THREE.Group();
+        hEm.scale.setScalar(D_SCALE * 0.58);
+        hEm.add(emBuilt.group);
+        root.add(hEm);
+        disposables.push(emBuilt.group);
+      });
+    });
+
+    scene.add(root);
+    return () => {
+      scene.remove(root);
+      for (const d of disposables) disposeCharacter(d);
+      blackMat.dispose();
+    };
+  }, [scene, camera, gl]);
+
+  return null;
+};
+
+export const HybridBridgePeopleSheetV15: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "#f4f1eb" }}>
+    <ThreeCanvas
+      width={1280}
+      height={720}
+      style={{ background: "#f4f1eb" }}
+      camera={{ fov: 34, near: 0.1, far: 100, position: [0, 1.38, 8.9] }}
+      gl={{ alpha: false, antialias: true, preserveDrawingBuffer: true, toneMapping: THREE.NoToneMapping }}
+    >
+      <PeopleSheetScene />
     </ThreeCanvas>
   </AbsoluteFill>
 );

@@ -11,6 +11,7 @@ import {
 } from "./hybrid/HybridBridgeActors";
 import {
   HybridBridgeActorsV13,
+  HybridBridgePeopleSheetV15,
   HybridBridgeThumbV13,
   V13_FPS,
   V13_FRAMES,
@@ -25,6 +26,14 @@ import {
   PENCAP_V13_HEIGHT,
   PENCAP_V13_WIDTH,
 } from "./hybrid/HybridPenCapActorsV13";
+import {
+  HybridTroliActorsV13,
+  HybridTroliThumbV13,
+  TROLI_V13_FPS,
+  TROLI_V13_FRAMES,
+  TROLI_V13_HEIGHT,
+  TROLI_V13_WIDTH,
+} from "./hybrid/HybridTroliActorsV13";
 import { Episode as AcMobilBauEpisode, EPISODE_META as AcMobilBauMeta } from "../episodes/ac_mobil_bau/Episode";
 import { Episode as BatuRelKeretaEpisode, EPISODE_META as BatuRelKeretaMeta } from "../episodes/batu_rel_kereta/Episode";
 import { Episode as BentukPenyelamatRollerCoasterEpisode, EPISODE_META as BentukPenyelamatRollerCoasterMeta } from "../episodes/bentuk_penyelamat_roller_coaster/Episode";
@@ -66,8 +75,11 @@ export const Root: React.FC = () => (
       <Composition id="HybridBridgeActors" component={HybridBridgeActors} durationInFrames={HYBRID_FRAMES} fps={HYBRID_FPS} width={HYBRID_ATLAS_WIDTH} height={HYBRID_ATLAS_HEIGHT} />
       <Composition id="HybridBridgeActorsV13" component={HybridBridgeActorsV13} durationInFrames={V13_FRAMES} fps={V13_FPS} width={V13_WIDTH} height={V13_HEIGHT} />
       <Composition id="HybridBridgeThumbV13" component={HybridBridgeThumbV13} durationInFrames={1} fps={V13_FPS} width={V13_WIDTH} height={V13_HEIGHT} />
+      <Composition id="HybridBridgePeopleSheetV15" component={HybridBridgePeopleSheetV15} durationInFrames={1} fps={V13_FPS} width={1280} height={720} />
       <Composition id="HybridPenCapActorsV13" component={HybridPenCapActorsV13} durationInFrames={PENCAP_V13_FRAMES} fps={PENCAP_V13_FPS} width={PENCAP_V13_WIDTH} height={PENCAP_V13_HEIGHT} />
       <Composition id="HybridPenCapThumbV13" component={HybridPenCapThumbV13} durationInFrames={1} fps={PENCAP_V13_FPS} width={PENCAP_V13_WIDTH} height={PENCAP_V13_HEIGHT} />
+      <Composition id="HybridTroliActorsV13" component={HybridTroliActorsV13} durationInFrames={TROLI_V13_FRAMES} fps={TROLI_V13_FPS} width={TROLI_V13_WIDTH} height={TROLI_V13_HEIGHT} />
+      <Composition id="HybridTroliThumbV13" component={HybridTroliThumbV13} durationInFrames={1} fps={TROLI_V13_FPS} width={TROLI_V13_WIDTH} height={TROLI_V13_HEIGHT} />
       <Composition id="AcMobilBau" component={AcMobilBauEpisode} durationInFrames={AcMobilBauMeta.frames} fps={AcMobilBauMeta.fps} width={AcMobilBauMeta.width} height={AcMobilBauMeta.height} defaultProps={{ captions: true, skeleton: false }} />
       <Composition id="AcMobilBauNoCaptions" component={AcMobilBauEpisode} durationInFrames={AcMobilBauMeta.frames} fps={AcMobilBauMeta.fps} width={AcMobilBauMeta.width} height={AcMobilBauMeta.height} defaultProps={{ captions: false, skeleton: false }} />
       <Composition id="AcMobilBauSkeleton" component={AcMobilBauEpisode} durationInFrames={AcMobilBauMeta.frames} fps={AcMobilBauMeta.fps} width={AcMobilBauMeta.width} height={AcMobilBauMeta.height} defaultProps={{ captions: true, skeleton: true }} />

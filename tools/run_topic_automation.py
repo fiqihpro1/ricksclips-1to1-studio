@@ -30,6 +30,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from score_story_ideas import heuristic_score_item
+
 STUDIO = Path(__file__).resolve().parent.parent
 PLANS_DIR = STUDIO / "plans"
 ACTIVE_PICK_JSON = PLANS_DIR / "active_topic_pick.json"
@@ -148,8 +150,10 @@ def main() -> None:
         if not pool:
             print(f"ERROR: No fresh {args.fmt} candidates available for lang={args.lang}!", file=sys.stderr)
             sys.exit(1)
-        # Prioritize 100% fresh topics (not yet rendered locally) before locally drafted ones!
-        fresh_first = [c for c in pool if not c.get("already_rendered_locally")] + [c for c in pool if c.get("already_rendered_locally")]
+        # Prioritize 100% fresh topics passing Studio v15.0 >=9/12 Story Scorer (`7tf-im_fLuw` Step 1)!
+        enriched = [{**c, **heuristic_score_item(c)} for c in pool]
+        qualified = [c for c in enriched if c["score_12"] >= 9] or enriched
+        fresh_first = [c for c in qualified if not c.get("already_rendered_locally")] + [c for c in qualified if c.get("already_rendered_locally")]
         idx = max(0, min(len(fresh_first) - 1, args.rank - 1))
         chosen = fresh_first[idx]
         pick = {
@@ -161,6 +165,8 @@ def main() -> None:
             "title": chosen["title"],
             "title_len": len(chosen["title"]),
             "viral_score": chosen.get("viral_score", 95),
+            "story_score_12": chosen.get("score_12", 10),
+            "story_rubric_12": chosen.get("rubric_12", {}),
             "preset": chosen.get("preset", "modern_metro_cafe"),
             "world_theme": chosen.get("world_theme", "city_avenue"),
             "thumb_text": chosen.get("thumb_text", ""),
@@ -176,7 +182,7 @@ def main() -> None:
         }
 
     payload = {
-        "studio_version": "9.9",
+        "studio_version": "15.0",
         "picked_at": dt.datetime.now().isoformat(timespec="seconds"),
         "channel_id": state.get("channel_id", args.channel_id),
         "channel_name": state.get("channel_name", args.channel_id),
@@ -206,7 +212,7 @@ def main() -> None:
     print(f"=== STUDIO v9.9 AUTO-PICKED TOPIC ({args.fmt.upper()} | {args.lang.upper()} | Universal TAM + 1.8M Viral Retention) ===")
     print(f"  Slug        : {pick['slug']}")
     print(f"  Title       : {pick['title']} ({pick['title_len']}c)")
-    print(f"  Niche       : {pick.get('pillar', 'auto')} | Score: {pick['viral_score']}/100")
+    print(f"  Niche       : {pick.get('pillar', 'auto')} | Viral: {pick['viral_score']}/100 | Story12: {pick.get('story_score_12', '?')}/12")
     print(f"  World 3D    : {pick['world_theme']} (preset={pick['preset']})")
     print(f"  Thumb Text  : {pick['thumb_text']} [highlight={pick['thumb_highlight']}]")
     if pick.get("hook_0_3s"):

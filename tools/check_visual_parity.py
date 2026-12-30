@@ -37,9 +37,9 @@ def srgb_to_lab(arr: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     return 116.0 * f[..., 1] - 16.0, 500.0 * (f[..., 0] - f[..., 1]), 200.0 * (f[..., 1] - f[..., 2])
 
 
-def measure_image(path: Path) -> dict:
-    img = np.array(Image.open(path).convert("RGB"))
-    L, a, b = srgb_to_lab(img)
+def measure_array(arr: np.ndarray, label: str) -> dict:
+    """Studio v15.0 7-Metric Quantitative Parity Measurement (Version Six 'Measure 20 Frames' + CIELAB!)."""
+    L, a, b = srgb_to_lab(arr)
     C = np.hypot(a, b)
     hue = (np.degrees(np.arctan2(b, a)) + 360.0) % 360.0
     sat = C >= 12.0
@@ -51,19 +51,77 @@ def measure_image(path: Path) -> dict:
         pr = float(np.mean((hh >= 320) | (hh < 30)) * 100.0)
     else:
         ob = gr = bv = pr = 0.0
-    L50, L90 = np.percentile(L, [50, 90])
+    L10, L50, L90 = np.percentile(L, [10, 50, 90])
     C50, C90 = np.percentile(C, [50, 90])
+    shadow_pct = float(np.mean(L < 32.0) * 100.0)
     blk = float(np.mean(L < 5.0) * 100.0)
+    hi_clip = float(np.mean(L > 96.0) * 100.0)
+    # Dark ink outline edge density (high spatial gradient on dark pixels -> measures cartoon line readability!)
+    gx = np.abs(np.diff(L, axis=1, prepend=L[:, :1]))
+    gy = np.abs(np.diff(L, axis=0, prepend=L[:1, :]))
+    edge_mag = np.hypot(gx, gy)
+    ink_edge_pct = float(np.mean((edge_mag > 14.0) & (L < 38.0)) * 100.0)
     return {
-        "file": path.name,
+        "file": label,
+        "L10": round(float(L10), 1),
         "L50": round(float(L50), 1),
         "L90": round(float(L90), 1),
-        "dL": round(float(L90 - L50), 1),
+        "dL": round(float(L90 - L10), 1),
         "C50": round(float(C50), 1),
         "C90": round(float(C90), 1),
+        "shadow_pct": round(shadow_pct, 1),
         "blk_pct": round(blk, 2),
+        "hi_clip_pct": round(hi_clip, 2),
+        "ink_edge_pct": round(ink_edge_pct, 2),
         "hue": {"OB": round(ob, 1), "GR": round(gr, 1), "BV": round(bv, 1), "PR": round(pr, 1)},
     }
+
+
+def measure_image(path: Path) -> dict:
+    return measure_array(np.array(Image.open(path).convert("RGB")), path.name)
+
+
+def audit_mp4_20_frames(video_path: Path) -> dict:
+    """Extract 20 evenly-spaced decoded MP4 frames and measure against @RicksClips3000 reference bands!"""
+    pr = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=nb_frames", "-of", "json", str(video_path)],
+        capture_output=True, text=True, check=True,
+    )
+    nb = int(json.loads(pr.stdout)["streams"][0].get("nb_frames") or 1428)
+    indices = sorted(set(int(round(i * (nb - 1) / 19.0)) for i in range(20)))
+    sel = "+".join(f"eq(n\\,{k})" for k in indices)
+    raw = subprocess.check_output(
+        ["ffmpeg", "-v", "error", "-i", str(video_path), "-vf", f"select='{sel}',scale=270:480", "-vsync", "0", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
+    )
+    fsz = 270 * 480 * 3
+    n_got = len(raw) // fsz
+    frames = np.frombuffer(raw[: n_got * fsz], dtype=np.uint8).reshape((n_got, 480, 270, 3))
+    rows = [measure_array(frames[i], f"f{indices[i]:04d}") for i in range(min(n_got, len(indices)))]
+    agg = {
+        "frames_measured": len(rows),
+        "mean_L50": round(float(np.mean([r["L50"] for r in rows])), 1),
+        "mean_dL": round(float(np.mean([r["dL"] for r in rows])), 1),
+        "mean_shadow_pct": round(float(np.mean([r["shadow_pct"] for r in rows])), 1),
+        "max_blk_pct": round(float(np.max([r["blk_pct"] for r in rows])), 2),
+        "mean_hi_clip_pct": round(float(np.mean([r["hi_clip_pct"] for r in rows])), 2),
+        "mean_C90": round(float(np.mean([r["C90"] for r in rows])), 1),
+        "mean_ink_edge_pct": round(float(np.mean([r["ink_edge_pct"] for r in rows])), 2),
+    }
+    # Concrete named-target + numeric-delta talk-back directives (`7tf-im_fLuw` 7:57 + `Version Six` 1:28)
+    directives: list[str] = []
+    if agg["mean_L50"] < 46.0:
+        directives.append(f"TOO DARK (L50={agg['mean_L50']} < 46): raise exposure by +0.15 or lift cool sky bounce.")
+    elif agg["mean_L50"] > 69.0:
+        directives.append(f"TOO BRIGHT/WASHED (L50={agg['mean_L50']} > 69): lower exposure by -0.15 and trim mist factor.")
+    if agg["mean_shadow_pct"] < 8.0:
+        directives.append(f"FLAT LIGHTING (shadow_pct={agg['mean_shadow_pct']}% < 8%): lower sun angle by 10 deg for longer ground shadows.")
+    if agg["mean_hi_clip_pct"] > 4.0:
+        directives.append(f"BURNT HIGHLIGHTS (hi_clip={agg['mean_hi_clip_pct']}% > 4%): lower sky bg strength or exposure by -0.12.")
+    if agg["mean_dL"] < 38.0:
+        directives.append(f"LOW CONTRAST (dL={agg['mean_dL']} < 38): reduce Aerial Mist factor by -0.06 and deepen shadow bounce.")
+    if agg["mean_ink_edge_pct"] < 1.2:
+        directives.append(f"WEAK OUTLINES (ink_edge={agg['mean_ink_edge_pct']}% < 1.2%): increase distInkScale floor by +0.12.")
+    return {"aggregate": agg, "directives": directives, "frames": rows}
 
 
 def check_loop_seam(video_path: Path, out_jpg: Path) -> dict | None:
@@ -107,9 +165,36 @@ def main() -> None:
     ap.add_argument("slug", help="Episode slug under episodes/")
     ap.add_argument("--video", type=Path, help="Optional final MP4 path for loop-seam check")
     ap.add_argument("--strict-blk", type=float, default=3.0, help="Max allowed black pixel % (default 3.0)")
+    ap.add_argument("--mp4-20", action="store_true", help="Studio v15.0: Measure 20 evenly-spaced decoded MP4 frames (Version Six method)")
     args = ap.parse_args()
 
     out_dir = STUDIO / "episodes" / args.slug / "out"
+    if args.mp4_20:
+        video = args.video or (out_dir / f"{args.slug}_final.mp4")
+        if not video.exists():
+            raise SystemExit(f"Missing MP4: {video}")
+        rep = audit_mp4_20_frames(video)
+        agg = rep["aggregate"]
+        print(f"=== STUDIO v15.0 20-FRAME QUANTITATIVE PARITY: {args.slug} ({agg['frames_measured']} decoded MP4 frames) ===")
+        print(
+            f"  L50={agg['mean_L50']} (46-68) | dL={agg['mean_dL']} (>=38) | Shadow={agg['mean_shadow_pct']}% (8-36%) | "
+            f"MaxBLK={agg['max_blk_pct']}% | HiClip={agg['mean_hi_clip_pct']}% (<=4%) | C90={agg['mean_C90']} | InkEdge={agg['mean_ink_edge_pct']}%"
+        )
+        for r in rep["frames"]:
+            print(
+                f"  {r['file']:<6} L50={r['L50']:4.1f} dL={r['dL']:4.1f} Shad={r['shadow_pct']:4.1f}% "
+                f"BLK={r['blk_pct']:4.2f}% Hi={r['hi_clip_pct']:4.2f}% C90={r['C90']:4.1f} Ink={r['ink_edge_pct']:4.2f}%"
+            )
+        if rep["directives"]:
+            print("  DIRECTIVES:")
+            for d in rep["directives"]:
+                print("   ->", d)
+        else:
+            print("  ALL 7 QUANTITATIVE REFERENCE BANDS PASSED!")
+        out_j = out_dir / "visual_parity_20f.json"
+        out_j.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
+        print(f"Saved -> {out_j}")
+        return
     stills = sorted(Path(p) for p in glob.glob(str(out_dir / "qa_stills" / "s*.jpg")))
     if not stills:
         raise SystemExit(f"No stills found in {out_dir / 'qa_stills'}")

@@ -424,9 +424,9 @@ def main() -> None:
     hit(40.55, load_sfx("kenney_impact__impactwood_light_002", 1.05), -11.2)
     hit(41.20, synth_soft_chime(), -11.5)
 
-    # Soft airy transition swishes on major act cuts
-    for fr_sw in (72, 224, 374, 480, 608, 732, 926, 1092, 1284, 1374):
-        hit(fr_sw / FPS, load_sfx("artisticdude_swishes__swish_4", 0.95), -12.5)
+    # Studio v15.0 Diegetic-Only SFX Rule (`7tf-im_fLuw` Step 7):
+    # ZERO arbitrary camera-cut whooshes ("if every move goes whoosh, people hear the editing, not the story!")
+    # Only genuine on-screen physical events make sound (saw, cars, footsteps, paddle flip, ramp launch, buckle snap, flying shades, comb thumps!).
 
     # ---- BUS 4: 4-MOOD LIVELY CINEMATIC BGM (supports track offset so intros never start quiet!) ----
     mus = np.zeros((2, n))
@@ -464,8 +464,8 @@ def main() -> None:
     cont_d = cont_fx * db_to_gain(-3.5 * v_env)[None, :]
     mus_d = mus * db_to_gain(-4.8 * v_env)[None, :]
 
-    # Brief punchy comedic breath drops (0.28s / 0.35s, duck to 10-12% instead of dead 2% holes!)
-    for d0, d1, floor_g in ((25.60, 25.88, 0.12), (29.30, 29.65, 0.10)):
+    # Studio v15.0 Dramatic Pre-Climax Silence Breath (`7tf-im_fLuw` 7:44: "When the big moment comes, let music drop quiet for a beat so people lean in!")
+    for d0, d1, floor_g in ((25.55, 26.12, 0.06), (29.30, 29.65, 0.10)):
         i0, i1 = max(0, samples(d0)), min(n, samples(d1))
         fn = min(samples(0.05), (i1 - i0) // 4)
         if fn > 4:

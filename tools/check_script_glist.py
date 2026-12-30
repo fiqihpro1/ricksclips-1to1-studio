@@ -18,6 +18,12 @@ CONNECTOR_STARTS = {
 }
 
 
+ABSTRACT_NONDRAWABLE_PATTERNS = (
+    r"\b(dalam bahaya besar|mengalami masalah serius|situasi yang rumit|mengubah segalanya selamanya|sangat berbahaya bagi semua orang|hal yang luar biasa terjadi)\b",
+    r"\b(was in trouble|in big trouble|everything changed forever|a serious problem occurred|things got complicated|history was made)\b",
+)
+
+
 def split_sentences(text: str) -> list[str]:
     parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", text.strip()) if p.strip()]
     return parts
@@ -27,6 +33,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Audit episode script, captions & SFX against @RicksClips3000 targets")
     ap.add_argument("slug", help="Episode slug under episodes/")
     ap.add_argument("--format", choices=["short", "legacy_short", "long"], default="short")
+    ap.add_argument("--v15", action="store_true", help="Enable Studio v15.0 breath-length & drawable-sentence linter (7tf-im_fLuw Step 2)")
     args = ap.parse_args()
 
     ep_dir = STUDIO / "episodes" / args.slug
@@ -117,6 +124,23 @@ def main() -> None:
     slop_hits = [p for p in ("bone-chilling", "delves into", "testament to", "not just ", "—") if p in lower_all]
     if slop_hits:
         report.append(f"WARN AI-slop phrase/em-dash found: {slop_hits}")
+        warns += 1
+
+    # Studio v15.0 Visual & Breath-Length Script Linter (`7tf-im_fLuw` Step 2):
+    # 1) "If you can't draw it, cut it" -> catch abstract non-drawable filler!
+    # 2) "Where you run out of breath, split that sentence" -> flag >16-word run-ons!
+    long_breath = [(idx + 1, len(s.split()), s[:56]) for idx, s in enumerate(sents) if len(s.split()) > 16]
+    if long_breath:
+        sample = "; ".join(f"S{i}({nw}w: '{tx}...')" for i, nw, tx in long_breath[:3])
+        report.append(f"WARN V15_BREATH_SPLIT: {len(long_breath)} sentence(s) >16 words (split where you run out of breath!): {sample}")
+        warns += 1
+    abstract_hits = []
+    for pat in ABSTRACT_NONDRAWABLE_PATTERNS:
+        m = re.search(pat, lower_all)
+        if m:
+            abstract_hits.append(m.group(0))
+    if abstract_hits:
+        report.append(f"WARN V15_NONDRAWABLE_FILLER: Abstract phrase(s) you can't draw -> cut/replace with concrete action: {abstract_hits}")
         warns += 1
 
     # Check words.json & subtitle metrics

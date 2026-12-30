@@ -1,10 +1,14 @@
-# RicksClips 1:1 Studio Autopilot (`Studio v14.1`)
+# RicksClips 1:1 Studio Autopilot (`Studio v15.0`)
 
-Cross-agent production pipeline for **Stylized Animated 3D + True 2-Pass Film Hybrid** YouTube Shorts (`9:16`) & Longs (`16:9`) inspired by `@RicksClips3000`, `@SegmentZero`, and `@BackwardsBrillianceTV` — ready to use in **Muse**, **ChatGPT / Custom GPTs**, **Claude (Desktop / Code)**, **Google Antigravity**, **Gemini**, **Cursor**, and **Codex**.
+Cross-agent production pipeline for **Course-Grade Pre-Production + Stylized Animated 3D + True 2-Pass Film Hybrid** YouTube Shorts (`9:16`) & Longs (`16:9`) inspired by `@RicksClips3000`, `@SegmentZero`, and `@BackwardsBrillianceTV` — ready to use in **Muse**, **ChatGPT / Custom GPTs**, **Claude (Desktop / Code)**, **Google Antigravity**, **Gemini**, **Cursor**, and **Codex**.
 
-> **Privacy & Assets Note:** This repository contains source code, rig/kit modules, camera/audio/compositor pipelines, episode blueprints, docs, and the portable autopilot rule pack. Rendered `.mp4` videos, `.wav`/`.mp3` audio, `node_modules/`, heavy 3D `.glb`/HDRI downloads (`public/`, `assets/`), and `.env` secrets are intentionally excluded via `.gitignore`.
+> **Privacy & Assets Note:** This repository contains source code, rig/kit modules, camera/audio/compositor pipelines, pre-production & quantitative parity tools, episode blueprints, docs, and the portable autopilot rule pack. Rendered `.mp4` videos, `.wav`/`.mp3` audio, `node_modules/`, heavy 3D `.glb`/HDRI downloads (`public/`, `assets/`), and `.env` secrets are intentionally excluded via `.gitignore`.
 
-## Visual Showcase (`Studio v14.1`)
+## Visual Showcase (`Studio v15.0`)
+
+| `v14.1` vs `v15.0` (3D-Ball Faces, Long 58°/66° Shadows, Non-Pastel Heat, 2D Comic FX) | Character Silhouette & 4-Face Sheet (`people_sheet_v15.png`) |
+| :---: | :---: |
+| ![v14.1 vs v15.0 Upgrade](docs/showcase/qa_v141_vs_v150_upgrade.jpg) | ![Character Silhouette & 4-Face Sheet](docs/showcase/people_sheet_v15.png) |
 
 | Before (`v13.4` Photoreal) vs After (`v14.0+` Stylized Animated 3D) | Final Decoded 16-Frame MP4 (`v14.1`) |
 | :---: | :---: |
@@ -14,11 +18,18 @@ Cross-agent production pipeline for **Stylized Animated 3D + True 2-Pass Film Hy
 | :---: | :---: |
 | ![Short Thumbnail](docs/showcase/thumb_short.jpg) | ![Long Thumbnail](docs/showcase/thumb_long.jpg) |
 
-## What's New in `Studio v14.1`
-- **Stylized Animated 3D Lookdev (`bridge_world_v13.py` + `cycles_engine.py`):** Painted vertical sky gradient (with dynamic golden-peach heatwave shift), cool slate-blue ground bounce `(0.20, 0.32, 0.56)`, soft `5.5°` Sun penumbra, `AgX - Medium High Contrast` (`exposure=0.12`), low-frequency matte/satin diorama shaders (no photo grain, no 3D black outlines), sculpted `subdivisions=3` Pixar cloud-cluster trees (zero alpha cards), puffy 3D clouds, Blender 5.3 `compositor_effects` Aerial Mist (`ShaderNodeMix` RGBA, `Factor=0.26`), and `f/4.0` soft DOF.
-- **Silky C2 Camera & Crisp Hard Cuts (`bridge_motion_v13.py` + `composite_v13_hybrid.py`):** Single `smootherstep` / `ease_in_out_cubic` easing (no double-easing wobble!), removed opening 11 Hz buzz jitter, short damped impact-only pulses, unbroken loop return, 1,428-frame `scene.ray_cast()` obstruction sweep, and **crisp hard cuts (`dissolve_frames=0`)** with zero cross-dissolve ghosting.
-- **Shadow-Safe Camera-Frustum Culling (Both Passes):** Blender Cycles `use_camera_cull` + `use_distance_cull` + Python `_cull_by_camera_frustum()` (**48%–78% objects culled**, full 30 FPS at `~1.04s/frame` on RTX 4050 OptiX!) plus Three.js world-space `THREE.Box3().setFromObject(holder)` + `+1.6m` pad.
-- **Lively Phone-Speaker-Ready Soundscape (`build_bridge_soundscape.py`):** Switched to BGM tracks with upper-mid energy (`hi1k >= 4%`, intro offsets in `music_segments.json`), ducked music audible at **`~11–14 LU` under voice** (`-4.8 dB` duck, `-1.8 dB` EQ dip), continuous ambience + highway bed + rhythmic X-Ray telemetry pulse, `-14.0 LUFS / LRA 4.3 LU / TP <= -2.1 dBTP` WAV.
+## What's New in `Studio v15.0`
+- **12-Point Story Scorer (`tools/score_story_ideas.py` + `run_topic_automation.py`):** Scores every idea `0..12` on 6 criteria (`strange_one_sentence`, `visually_drawable`, `clever_turn`, `escalation`, `two_sources`, `compact_locations`) with a hard `>= 9/12` cutoff.
+- **Visual & Breath-Length Script Linter (`tools/check_script_glist.py --v15`):** Flags non-drawable abstract filler (*"if you can't draw it, cut it"*) and run-on sentences `> 16` words (*"split where you run out of breath"*).
+- **Pre-Production Visual Gates (`tools/render_v15_preprod.py` + `--world-scale-check`):**
+  - `people_sheet_v15.png`: Front + **Pure-Black Silhouette** distinctiveness + 4 expressions (`Calm / Scared / Angry / Proud`).
+  - `_v15_world_scale_check.png`: 3-layer depth + `1.68m` full-body human scale check.
+  - `storyboard_v15.jpg`: 1-page numbered shot grid + `audit_shot_variety()` distance-band audit.
+  - `critique_10s_v15.jpg`: 20-frame silent critique over the first 10 seconds (`0.5s` step) to fix the Top-3 weakest things before full renders.
+- **3D-Ball Face Shading & Distance-Adaptive Outlines (`kit/character/paint.ts` + `build.ts`):** `uBallFace` shades white cartoon heads like a 3D ball (luminous warm-white center, soft edge + chin shadow — zero 50/50 split!), while `distInkScale` (`0.84–1.28`) keeps cartoon ink weight consistent from wide cranes to tight macro close-ups.
+- **Long Shadows, Anti-Haze Mist, Non-Pastel Heat Sunset & Yutapon/2D Cartoon FX (`bridge_world_v13.py` + `HybridBridgeActorsV13.tsx`):** Lower Sun (`58°` daylight / `66°` heatwave) for long directional ground shadows, `start=30m / Factor=0.20` anti-haze mist, bold amber + cool-indigo heatwave (no washed-out pastel pink), beveled Yutapon-cube cuboid debris, and 2D comic impact bursts + directional tire dust trails.
+- **Diegetic-Only SFX (`tools/build_bridge_soundscape.py`):** Removed all 10 arbitrary camera-cut whooshes (sounds ONLY for on-screen physical events!), added crisp `0.55s` pre-climax music drop, kept lively upper-mid BGM (`hi1k >= 4%`, `~12 LU` under voice).
+- **20-Frame Quantitative Parity Gate (`tools/check_visual_parity.py --mp4-20`):** Measures 20 evenly-spaced decoded MP4 frames across 7 bands (`L50`, `dL`, `shadow_pct`, `blk_pct`, `hi_clip_pct`, `C90`, `ink_edge_pct`) and outputs exact named-target + numeric-delta directives.
 
 ## Quick Setup (Any AI Agent)
 
@@ -55,13 +66,15 @@ Requirements:
 - `analisis channel` — YouTube growth diagnostics (`Stayed-to-Watch` + `AVD` + TAM)
 
 ### 4. Key Pipeline Entrypoints
-- `tools/run_topic_automation.py` — Topic selection & episode scaffolding
-- `tools/blender_v11/bridge_motion_v13.py` — Single-source camera, clearances & motion JSON
-- `tools/blender_v11/bridge_world_v13.py` — Pass 1 Blender Cycles OptiX stylized 3D world + frustum culling
-- `src/hybrid/HybridBridgeActorsV13.tsx` — Pass 2 native `1080×1920` RGBA Three.js actors + `Box3` culling
-- `tools/build_bridge_soundscape.py` — Layered living-world Foley & lively BGM mix
+- `tools/score_story_ideas.py` & `tools/run_topic_automation.py` — 12-point story scoring (`>=9/12`) & scaffolding
+- `tools/check_script_glist.py --v15` — Drawable-sentence & breath-length script linter
+- `tools/render_v15_preprod.py` — People silhouette/4-face sheet, 1-page storyboard & 10s silent critique
+- `tools/blender_v11/bridge_motion_v13.py` — Single-source C2 camera, shot-variety audit & motion JSON
+- `tools/blender_v11/bridge_world_v13.py` — Pass 1 Blender Cycles OptiX stylized 3D world + frustum culling + `--world-scale-check`
+- `src/hybrid/HybridBridgeActorsV13.tsx` — Pass 2 native `1080×1920` RGBA Three.js actors (`uBallFace`, `distInkScale`, `Box3` culling, 2D comic FX)
+- `tools/build_bridge_soundscape.py` — Diegetic-only layered soundscape (0 camera whooshes) & lively BGM
 - `tools/blender_v11/composite_v13_hybrid.py` — Zero-temp-PNG hard-cut rawvideo stream compositor
-- `tools/check_v77_parity.py` — Strict decoded MP4 & metadata parity gate
+- `tools/check_v77_parity.py` & `tools/check_visual_parity.py --mp4-20` — Strict MP4 & 20-frame quantitative parity gates
 
 ## License
 MIT (see `package.json`). External assets downloaded locally (Poly Haven CC0, Sketchfab models, CC0 SFX/BGM) retain their respective upstream licenses.

@@ -20,7 +20,7 @@ void main(){
 }`;
 const FRAG = `
 uniform vec3 uColor; uniform sampler2D uMap; uniform float uUseMap;
-uniform vec3 uShade; uniform float uBright; uniform float uRim; uniform float uSheen; uniform float uPaint; uniform vec3 uLight; uniform float uSheenBack;
+uniform vec3 uShade; uniform float uBright; uniform float uRim; uniform float uSheen; uniform float uPaint; uniform vec3 uLight; uniform float uSheenBack; uniform float uBallFace;
 // site light (neutral by default: 1,1,1 and no lamps = the approved look as it is): colour of the key light on the lit side,
 // tint of the shaded side and up to 2 point lamps (lantern, match) that warm the side facing them
 uniform vec3 uLightColor; uniform vec3 uAmbient; uniform vec3 uPLP[2]; uniform vec3 uPLC[2]; uniform float uPLF[2]; uniform float uPLR[2];
@@ -36,6 +36,14 @@ void main(){
   float nl = dot(N, L) + pulse;
   float s = smoothstep(0.35, -0.7, nl);            // continuous gradient towards the side away from the light
   s = max(s, uPaint * 0.8 * smoothstep(-0.02, -0.22, nl));
+  if (uBallFace > 0.5) {
+    // Studio v15.0 3D-Ball Face Shading (Version Six + @RicksClips3000): luminous warm-white center, soft radial edge + chin shade (NO harsh 50/50 vertical split!)
+    float ndv = clamp(dot(N, V), 0.0, 1.0);
+    float edgeWrap = pow(1.0 - ndv, 1.85);
+    float chinShade = smoothstep(0.16, -0.78, N.y);
+    float dirBias = smoothstep(0.42, -0.82, dot(N, L));
+    s = clamp(edgeWrap * 0.70 + chinShade * 0.42 + dirBias * 0.20, 0.0, 1.0);
+  }
   vec3 c = base * mix(vec3(1.0), uShade, s);
   c += uBright * smoothstep(0.15, 1.0, nl);          // lit side
   float fres = pow(max(1e-5, 1.0 - clamp(dot(N, V), 0.0, 1.0)), 3.0);
@@ -64,13 +72,13 @@ void main(){
   gl_FragColor = vec4(c, 1.0);
 }`;
 
-export interface PaintOpts { color?: string; map?: THREE.Texture; shade?: [number, number, number]; bright?: number; rim?: number; sheen?: number; sheenBack?: number; paint?: number; light: [number, number, number]; side?: THREE.Side }
+export interface PaintOpts { color?: string; map?: THREE.Texture; shade?: [number, number, number]; bright?: number; rim?: number; sheen?: number; sheenBack?: number; paint?: number; ballFace?: boolean; light: [number, number, number]; side?: THREE.Side }
 export function paintMat(o: PaintOpts): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG, side: o.side ?? THREE.FrontSide,
     uniforms: {
       uColor: { value: rgb(o.color ?? "#ffffff") }, uMap: { value: o.map ?? null }, uUseMap: { value: o.map ? 1 : 0 },
-      uShade: { value: new THREE.Vector3(...(o.shade ?? [0.92, 0.89, 0.95])) }, uBright: { value: o.bright ?? 0.02 }, uRim: { value: o.rim ?? 0.06 }, uSheen: { value: o.sheen ?? 0 }, uSheenBack: { value: o.sheenBack ?? 0 }, uPaint: { value: o.paint ?? 0 },
+      uShade: { value: new THREE.Vector3(...(o.shade ?? [0.92, 0.89, 0.95])) }, uBright: { value: o.bright ?? 0.02 }, uRim: { value: o.rim ?? 0.06 }, uSheen: { value: o.sheen ?? 0 }, uSheenBack: { value: o.sheenBack ?? 0 }, uPaint: { value: o.paint ?? 0 }, uBallFace: { value: o.ballFace ? 1 : 0 },
       uLight: { value: new THREE.Vector3(...o.light) },
       uLightColor: { value: new THREE.Vector3(1, 1, 1) }, uAmbient: { value: new THREE.Vector3(1, 1, 1) },
       uPLP: { value: [new THREE.Vector3(), new THREE.Vector3()] }, uPLC: { value: [new THREE.Vector3(), new THREE.Vector3()] }, uPLF: { value: [0, 0] }, uPLR: { value: [1, 1] },

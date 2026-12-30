@@ -377,6 +377,60 @@ def eval_camera_blender(frame: int) -> tuple[tuple[float, float, float], tuple[f
     return (pos[0] + sx, pos[1] + sy, max(0.32, pos[2] + sz)), tgt, fov, roll + sr
 
 
+def audit_shot_variety(frames_data: list[dict], shot_cuts: list[int]) -> dict:
+    """
+    Studio v15.0 Shot-Variety & Camera-Motion Auditor (`7tf-im_fLuw` Step 5):
+    - Classifies every shot by camera-to-target distance band (MACRO / CLOSE / MEDIUM / WIDE / AERIAL)
+    - Flags consecutive identical distance bands ('never two shots in a row with the same distance')
+    - Verifies first-5s cut energy (>=2 visual cuts in 0..150f) and continuous subtle camera drift!
+    """
+    bounds = [0] + sorted(c for c in shot_cuts if 0 < c < len(frames_data)) + [len(frames_data)]
+    shots = []
+    same_dist_pairs = []
+    static_shots = []
+    for i in range(len(bounds) - 1):
+        a, b = bounds[i], bounds[i + 1]
+        mid = frames_data[(a + b - 1) // 2]
+        fa = frames_data[a]
+        fb = frames_data[max(a, b - 1)]
+        p_m, t_m = mid["cpos"], mid["ctgt"]
+        dist = math.sqrt((p_m[0] - t_m[0]) ** 2 + (p_m[1] - t_m[1]) ** 2 + (p_m[2] - t_m[2]) ** 2)
+        if p_m[2] >= 5.2 or dist >= 11.5:
+            band = "AERIAL"
+        elif dist < 2.6:
+            band = "MACRO"
+        elif dist < 4.6:
+            band = "CLOSE"
+        elif dist < 7.8:
+            band = "MEDIUM"
+        else:
+            band = "WIDE"
+        move_m = math.sqrt(sum((fb["cpos"][k] - fa["cpos"][k]) ** 2 for k in range(3)))
+        fov_d = abs(fb["vfov"] - fa["vfov"])
+        if move_m < 0.05 and fov_d < 1.0 and (b - a) >= 24:
+            static_shots.append(f"s{i:02d}(f{a}..{b - 1})")
+        shots.append({
+            "idx": i,
+            "f0": a,
+            "f1": b - 1,
+            "mid": (a + b - 1) // 2,
+            "durS": round((b - a) / float(FPS), 2),
+            "distM": round(dist, 2),
+            "band": band,
+            "moveM": round(move_m, 2),
+        })
+        if i > 0 and shots[i - 1]["band"] == band and shots[i - 1]["f0"] < F_LOOP_0:
+            same_dist_pairs.append(f"s{i - 1:02d}->s{i:02d}({band})")
+    cuts_0_5s = sum(1 for c in shot_cuts if 0 < c <= 150)
+    return {
+        "totalShots": len(shots),
+        "cutsInFirst5s": cuts_0_5s,
+        "consecutiveSameBand": same_dist_pairs,
+        "staticShots": static_shots,
+        "shots": shots,
+    }
+
+
 def export_motion_json(out_path: Path) -> dict:
     frames_data = []
     min_car_dist = 1e9
@@ -441,6 +495,7 @@ def export_motion_json(out_path: Path) -> dict:
             "inWork": in_work,
         })
 
+    shot_audit = audit_shot_variety(frames_data, SHOT_CUTS)
     payload = {
         "fps": FPS,
         "frames": FRAMES,
@@ -463,11 +518,12 @@ def export_motion_json(out_path: Path) -> dict:
             "minCamEngWorkDist": round(min_eng_dist, 3),
             "minCamEngWorkFrame": min_eng_f,
         },
+        "shotAudit": shot_audit,
         "data": frames_data,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
-    return payload["audit"]
+    return {**payload["audit"], "shots": shot_audit["totalShots"], "cuts0_5s": shot_audit["cutsInFirst5s"], "sameBandPairs": shot_audit["consecutiveSameBand"], "staticShots": shot_audit["staticShots"]}
 
 
 def main() -> None:

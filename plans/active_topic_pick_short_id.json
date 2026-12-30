@@ -1,6 +1,6 @@
 {
   "studio_version": "9.9",
-  "picked_at": "2026-12-28T15:33:38",
+  "picked_at": "2026-12-30T17:35:39",
   "channel_id": "UC5l1ji6d5uryb_IzhrICYWA",
   "channel_name": "KotakLogika",
   "subs": 604,
@@ -8,7 +8,7 @@
     "tier1_subs_target": 500,
     "tier2_subs_target": 1000,
     "subs_remaining_tier2": 396,
-    "short_views_total": 24064,
+    "short_views_total": 27594,
     "long_views_total": 6,
     "est_long_watch_hours": 0.27,
     "tier2_watch_hours_target": 4000,
@@ -44,30 +44,30 @@
   },
   "pick": {
     "source": "auto_viral_growth_picker",
-    "slug": "kenapa_tutup_pulpen_bolong",
+    "slug": "kenapa_roda_troli_selalu_oleng",
     "lang": "id",
     "format": "short",
     "pillar": "everyday_paradox",
-    "title": "Kenapa Tutup Pulpen Selalu Bolong?",
-    "title_len": 34,
+    "title": "Kenapa Roda Troli Mall Selalu Oleng?",
+    "title_len": 36,
     "viral_score": 100,
     "preset": "modern_metro_cafe",
-    "world_theme": "corporate_office_floor",
-    "thumb_text": "LUBANG NYAWA!",
-    "thumb_highlight": "NYAWA!",
-    "hook_0_3s": "Frame 0 ANEH: Pabrik ini sengaja membor lubang besar di ujung semua tutup pulpen—padahal bikin tinta cepat kering, kenapa?!",
-    "unfaedah_gag": "Bos pabrik protes pakai papan '-99 IQ' mengira tutup pulpen cacat produksi, sampai X-Ray menunjukkan aliran udara penyelamat tenggorokan!",
-    "pinned_comment": "Jujur! Siapa di sini yang dulu suka gigit-gigit tutup pulpen pas sekolah? Baru tahu fungsinya hari ini kan?! 👇",
+    "world_theme": "city_avenue",
+    "thumb_text": "1 RODA GILA!",
+    "thumb_highlight": "GILA!",
+    "hook_0_3s": "Frame 0 ANEH: Dari 4 roda troli baru ini, kenapa SATU roda selalu bergetar liar seperti kesurupan begitu didorong?!",
+    "unfaedah_gag": "Pembeli santai dorong troli malah ngedrift nabrak menara kaleng + papan 'HARI TANPA TABRAKAN' balik ke 0 + bebek karet duduk di troli",
+    "pinned_comment": "Pernah nggak dapat troli belanja yang 4 rodanya beneran lurus semua, atau 100% pasti ada satu yang belok sendiri? 😂",
     "hub_long_slug": "long_rahasia_desain_mall_harian",
     "feeder_shorts": [],
     "chapters": [],
     "related_video_url": "https://www.youtube.com/watch?v=WvSZLl9Qz90",
-    "benchmark_ref": "Universal Everyday Object (Pen everyone holds daily) + Strange Hidden Life-Saving Twist!"
+    "benchmark_ref": "Universal Everyday Object (Shopping Cart everyone pushed) + Strange Physics Twist!"
   },
   "next_commands": {
-    "scaffold": "python tools/new_episode.py kenapa_tutup_pulpen_bolong --format short --lang id --preset modern_metro_cafe --world corporate_office_floor --title \"Kenapa Tutup Pulpen Selalu Bolong?\"",
-    "tts": "python tools/make_voice.py --episode kenapa_tutup_pulpen_bolong --lang id --speaker-voices \"Narrator:Charon,CharA:Fenrir,CharB:Puck\" --tmax 1.08",
-    "qa_stills": "python tools/qa_all.py kenapa_tutup_pulpen_bolong --frames \"0,30,120,240,420,620,820\" --thumb-frame 0 --parity",
-    "parity_gate": "python tools/check_v77_parity.py kenapa_tutup_pulpen_bolong --strict-out"
+    "scaffold": "python tools/new_episode.py kenapa_roda_troli_selalu_oleng --format short --lang id --preset modern_metro_cafe --world city_avenue --title \"Kenapa Roda Troli Mall Selalu Oleng?\"",
+    "tts": "python tools/make_voice.py --episode kenapa_roda_troli_selalu_oleng --lang id --speaker-voices \"Narrator:Charon,CharA:Fenrir,CharB:Puck\" --tmax 1.08",
+    "qa_stills": "python tools/qa_all.py kenapa_roda_troli_selalu_oleng --frames \"0,30,120,240,420,620,820\" --thumb-frame 0 --parity",
+    "parity_gate": "python tools/check_v77_parity.py kenapa_roda_troli_selalu_oleng --strict-out"
   }
 }
