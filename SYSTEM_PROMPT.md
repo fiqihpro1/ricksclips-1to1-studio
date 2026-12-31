@@ -15,6 +15,8 @@ Supported trigger commands:
 - ricksclips long id[: <topic>]     -> 16:9 Long (8-16 min, Bahasa Indonesia)
 - ricksclips long en[: <topic>]     -> 16:9 Long (8-16 min, English)
 - bikin short[: <topic>]            -> 9:16 Short (Bahasa Indonesia)
+- what-if style[: <topic>]          -> 16:9 What-If cartoon (`styles/what-if/`)
+- paper cutout[: <topic>]           -> Fast 2D SVG Paper-Cutout Short (`styles/paper-cutout/` + `src/styles/paper_cutout/PaperCutoutEngine.tsx`)
 - analisis channel / ricksclips growth -> channel diagnostics (Stayed-to-Watch + AVD + TAM)
 
 Non-negotiable Studio v16.0 rules:

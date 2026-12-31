@@ -1,4 +1,4 @@
-# RicksClips 1:1 Studio Autopilot (`Studio v16.0`)
+# RicksClips 1:1 Studio Autopilot (`Studio v16.1`)
 
 Cross-agent production pipeline for **Mock-Genius Viral Story Engine + 73.4% 3-Second Retention Wall + Zero-Repeat Freshness + Stylized Animated 3D Hybrid** YouTube Shorts (`9:16`) & Longs (`16:9`) inspired by `@RicksClips3000`, `@SegmentZero`, and `@BackwardsBrillianceTV` — ready to use in **Muse**, **ChatGPT / Custom GPTs**, **Claude (Desktop / Code)**, **Google Antigravity**, **Gemini**, **Cursor**, and **Codex**.
 
@@ -18,7 +18,12 @@ Cross-agent production pipeline for **Mock-Genius Viral Story Engine + 73.4% 3-S
 | :---: | :---: |
 | ![Short Thumbnail](docs/showcase/thumb_short.jpg) | ![Long Thumbnail](docs/showcase/thumb_long.jpg) |
 
-## What's New in `Studio v16.0`
+## What's New in `Studio v16.1`
+- **All Optional Styles, Blender Studio Helpers & Reference Comparison Tools Integrated:**
+  - **`styles/what-if/`**: Complete horizontal `16:9` "What if you..." cartoon pipeline (`STYLE.md`, 12 measured rules, `src/shots.ts`, `src/acting.ts` with `clap`/`handOver`/`pickUp`/`crowd`/`copies`/`giant`, and `checks/measure.py`).
+  - **`styles/paper-cutout/` + `src/styles/paper_cutout/PaperCutoutEngine.tsx`**: Zero-Blender 2D layered SVG Paper-Cutout Remotion engine (3 curated palettes, `<VectorCharacterSVG>`, 3-layer parallax, `spring()` pop-in captions).
+  - **`tools/blender_studio/`**: WinkLore published Blender Cycles toolkit (`world/painted.py` `luz_suave`, `cards/double_shadow.py` `sombra_doble`/`contacto_pies`, `cards/card_material.py`, `fx/fire.py`, `blank_stage/`, `blender_pro/build_shot.py`).
+  - **`checkers/side_by_side.py` & `checkers/compare.py`**: Same-size ours-vs-reference contact sheets and frame-by-frame SSIM + 5-metric color audit, plus `references/{FINAL_LOOK,PROMPTS_7_ORDER,SHORTS_RETENTION_AUDITOR}.md`.
 - **Pre-Animation 73.4% Opening Wall & 5-Point Retention Grader (`tools/grade_opening_3s.py` + `references/OPENINGS_BENCHMARK.md`):** Grades EVERY Short opening before animating against 31 real published Shorts (`<= 71.8%` stayed caps at ~4K views vs `>= 73.4%` crosses the wall, `> 90%` APV hits `2.8M–3.5M`!). Enforces Mock-Genius 5-Act Fable hooks (mid-action Frame 0, close face `0–1s`, 2nd character doubting/smirking/laughing `0–3s`, anti-crutch check over last 5 shorts, zero dates/textbook Q&A openers, Zero-Spoiler until `"You see..."`/`"Soalnya..."` at `55–65%`, **ZERO wrap-up moral in the final 6s**, and `<= 0.06s` seamless loop tail trim via `make_voice.py --trim-tail 0.06`).
 - **Full Optical-Flow, Statue, Colour-Cast, Flicker & Pass-Through Quantitative Gate (`checkers/` + `check_v77_parity.py --strict-out --full-motion`):** Added `smooth_camera.py` (1-peak bell moves, 0 shakes, dead rest `<= 13f`), `still_frame.py` (0.5s/1s pixel motion vs 29 reference hooks), `held_pose.py` (camera-cancelled statue detector `<= 12f`), `ground_colour.py` (CIE Lab pink/purple cast check), `pass_through.py` (Blender BVHTree intersection check), `references/GATE_27.md`, and `templates/{ONE_SHEET,NOTES,DIRECTION}.md`.
 - **Zero-Repeat Registry & Live Freshness Scout (`tools/topic_freshness_engine.py`):** Auto-syncs `plans/topic_history_registry.json` across ALL uploaded YouTube videos, local `episodes/*`, active picks, and past weekly Long plans; enforces 4-layer bilingual (`ID <-> EN`) semantic/concept deduplication, pillar/world diversity cooldown, and live recency scouting (`<= 90d` Short / `<= 180d` Long) — ZERO fallback to repeated or stale topics!

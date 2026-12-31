@@ -8,6 +8,11 @@
 
 # Dependencies & caches
 node_modules/
+styles/*/project/node_modules/
+styles/*/project/out/
+tools/blender_studio/**/node_modules/
+tools/blender_studio/**/work/
+tools/blender_studio/**/out/
 __pycache__/
 *.pyc
 *.pyo
