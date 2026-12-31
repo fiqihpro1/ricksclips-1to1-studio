@@ -1,6 +1,6 @@
-# RicksClips 1:1 Studio Autopilot (`Studio v15.0`)
+# RicksClips 1:1 Studio Autopilot (`Studio v16.0`)
 
-Cross-agent production pipeline for **Course-Grade Pre-Production + Stylized Animated 3D + True 2-Pass Film Hybrid** YouTube Shorts (`9:16`) & Longs (`16:9`) inspired by `@RicksClips3000`, `@SegmentZero`, and `@BackwardsBrillianceTV` — ready to use in **Muse**, **ChatGPT / Custom GPTs**, **Claude (Desktop / Code)**, **Google Antigravity**, **Gemini**, **Cursor**, and **Codex**.
+Cross-agent production pipeline for **Mock-Genius Viral Story Engine + 73.4% 3-Second Retention Wall + Zero-Repeat Freshness + Stylized Animated 3D Hybrid** YouTube Shorts (`9:16`) & Longs (`16:9`) inspired by `@RicksClips3000`, `@SegmentZero`, and `@BackwardsBrillianceTV` — ready to use in **Muse**, **ChatGPT / Custom GPTs**, **Claude (Desktop / Code)**, **Google Antigravity**, **Gemini**, **Cursor**, and **Codex**.
 
 > **Privacy & Assets Note:** This repository contains source code, rig/kit modules, camera/audio/compositor pipelines, pre-production & quantitative parity tools, episode blueprints, docs, and the portable autopilot rule pack. Rendered `.mp4` videos, `.wav`/`.mp3` audio, `node_modules/`, heavy 3D `.glb`/HDRI downloads (`public/`, `assets/`), and `.env` secrets are intentionally excluded via `.gitignore`.
 
@@ -18,8 +18,10 @@ Cross-agent production pipeline for **Course-Grade Pre-Production + Stylized Ani
 | :---: | :---: |
 | ![Short Thumbnail](docs/showcase/thumb_short.jpg) | ![Long Thumbnail](docs/showcase/thumb_long.jpg) |
 
-## What's New in `Studio v15.1`
-- **Zero-Repeat Registry & Live Freshness Scout (`tools/topic_freshness_engine.py`):** Auto-syncs `plans/topic_history_registry.json` across ALL uploaded YouTube videos, local `episodes/*`, active picks, and past weekly Long plans; enforces 4-layer bilingual (`ID <-> EN`) semantic/concept deduplication, pillar/world diversity cooldown, and live recency scouting (`<= 90d` Short / `<= 180d` Long) from `@RicksClips3000`, `@SegmentZero`, `@BackwardsBrillianceTV`, `@HalfAsInteresting`, `@RealEngineering`, and `@NeoExplains` — ZERO fallback to repeated or stale topics!
+## What's New in `Studio v16.0`
+- **Pre-Animation 73.4% Opening Wall & 5-Point Retention Grader (`tools/grade_opening_3s.py` + `references/OPENINGS_BENCHMARK.md`):** Grades EVERY Short opening before animating against 31 real published Shorts (`<= 71.8%` stayed caps at ~4K views vs `>= 73.4%` crosses the wall, `> 90%` APV hits `2.8M–3.5M`!). Enforces Mock-Genius 5-Act Fable hooks (mid-action Frame 0, close face `0–1s`, 2nd character doubting/smirking/laughing `0–3s`, anti-crutch check over last 5 shorts, zero dates/textbook Q&A openers, Zero-Spoiler until `"You see..."`/`"Soalnya..."` at `55–65%`, **ZERO wrap-up moral in the final 6s**, and `<= 0.06s` seamless loop tail trim via `make_voice.py --trim-tail 0.06`).
+- **Full Optical-Flow, Statue, Colour-Cast, Flicker & Pass-Through Quantitative Gate (`checkers/` + `check_v77_parity.py --strict-out --full-motion`):** Added `smooth_camera.py` (1-peak bell moves, 0 shakes, dead rest `<= 13f`), `still_frame.py` (0.5s/1s pixel motion vs 29 reference hooks), `held_pose.py` (camera-cancelled statue detector `<= 12f`), `ground_colour.py` (CIE Lab pink/purple cast check), `pass_through.py` (Blender BVHTree intersection check), `references/GATE_27.md`, and `templates/{ONE_SHEET,NOTES,DIRECTION}.md`.
+- **Zero-Repeat Registry & Live Freshness Scout (`tools/topic_freshness_engine.py`):** Auto-syncs `plans/topic_history_registry.json` across ALL uploaded YouTube videos, local `episodes/*`, active picks, and past weekly Long plans; enforces 4-layer bilingual (`ID <-> EN`) semantic/concept deduplication, pillar/world diversity cooldown, and live recency scouting (`<= 90d` Short / `<= 180d` Long) — ZERO fallback to repeated or stale topics!
 - **12-Point Story Scorer (`tools/score_story_ideas.py` + `run_topic_automation.py`):** Scores every idea `0..12` on 6 criteria (`strange_one_sentence`, `visually_drawable`, `clever_turn`, `escalation`, `two_sources`, `compact_locations`) with hard `>= 9/12` + `DUP` + `STALE` blocking.
 - **Visual & Breath-Length Script Linter (`tools/check_script_glist.py --v15`):** Flags non-drawable abstract filler (*"if you can't draw it, cut it"*) and run-on sentences `> 16` words (*"split where you run out of breath"*).
 - **Pre-Production Visual Gates (`tools/render_v15_preprod.py` + `--world-scale-check`):**
@@ -67,15 +69,15 @@ Requirements:
 - `analisis channel` — YouTube growth diagnostics (`Stayed-to-Watch` + `AVD` + TAM)
 
 ### 4. Key Pipeline Entrypoints
-- `tools/topic_freshness_engine.py`, `tools/score_story_ideas.py` & `tools/run_topic_automation.py` — Zero-repeat bilingual registry, live trend freshness scout (`<=90d`/`<=180d`), 12-point story scoring (`>=9/12`) & scaffolding
-- `tools/check_script_glist.py --v15` — Drawable-sentence & breath-length script linter
+- `tools/topic_freshness_engine.py`, `tools/score_story_ideas.py`, `tools/grade_opening_3s.py` & `tools/run_topic_automation.py` — Zero-repeat bilingual registry, live trend freshness scout, 12-point story scoring (`>=9/12`), 73.4% opening wall grader & scaffolding
+- `tools/check_script_glist.py --v15 --v16` — Mock-Genius 5-act, zero-spoiler, final-6s anti-swipe, drawable-sentence & breath-length script linter
 - `tools/render_v15_preprod.py` — People silhouette/4-face sheet, 1-page storyboard & 10s silent critique
 - `tools/blender_v11/bridge_motion_v13.py` — Single-source C2 camera, shot-variety audit & motion JSON
 - `tools/blender_v11/bridge_world_v13.py` — Pass 1 Blender Cycles OptiX stylized 3D world + frustum culling + `--world-scale-check`
 - `src/hybrid/HybridBridgeActorsV13.tsx` — Pass 2 native `1080×1920` RGBA Three.js actors (`uBallFace`, `distInkScale`, `Box3` culling, 2D comic FX)
 - `tools/build_bridge_soundscape.py` — Diegetic-only layered soundscape (0 camera whooshes) & lively BGM
 - `tools/blender_v11/composite_v13_hybrid.py` — Zero-temp-PNG hard-cut rawvideo stream compositor
-- `tools/check_v77_parity.py` & `tools/check_visual_parity.py --mp4-20` — Strict MP4 & 20-frame quantitative parity gates
+- `tools/check_v77_parity.py --strict-out --full-motion`, `tools/check_visual_parity.py --mp4-20` & `checkers/{smooth_camera,still_frame,held_pose,ground_colour,flaw_scan,pass_through}.py` — Full optical-flow, motion, statue, colour-cast, flicker, pass-through & 20-frame parity gates
 
 ## License
 MIT (see `package.json`). External assets downloaded locally (Poly Haven CC0, Sketchfab models, CC0 SFX/BGM) retain their respective upstream licenses.

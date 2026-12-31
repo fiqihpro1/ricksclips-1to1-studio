@@ -240,7 +240,7 @@ def main() -> None:
         }
 
     payload = {
-        "studio_version": "15.1",
+        "studio_version": "16.0",
         "picked_at": dt.datetime.now().isoformat(timespec="seconds"),
         "dry_run": bool(args.dry_run),
         "anti_repeat_and_freshness": state.get("anti_repeat_and_freshness"),
@@ -250,18 +250,21 @@ def main() -> None:
         "monetization_ypp": state.get("monetization_ypp"),
         "niche_pillars": state.get("niche_pillars"),
         "two_number_diagnostic_protocol": state.get("two_number_diagnostic_protocol"),
-        "parable_4act_blueprint": {
-            "act1_strange_frame0_and_why_0_3s": "FRAME 0 MUST LOOK STRANGE (NOT pretty!) — pass the 1-second 'What is he doing?!' test (target <= 22-25% swipe-away) AND open with a deliberate oddity forcing viewers to ask 'WHY?' without spoiling the answer!",
-            "act2_rival_mockery_and_escalation_4_18s": "Zero dead seconds: cut every slow beat! Deliver a NEW picture, NEW problem, or NEW visual joke every 2-3.5 seconds while rival mocks the odd action!",
-            "act3_rule_of_three_and_xray_19_36s": "Hold the real answer! Escalate tension via In-World Fresnel X-Ray + DocumentaryProgressHUD + physical comedy while keeping viewers hungry for the 'WHY?' reveal!",
-            "act4_delayed_answer_payoff_and_rewatch_loop_37_52s": "Reveal the true answer ONLY in the final 15-20% (tight 38-52s Short sweet spot for 100-115% AVD rewatch!), slam the irony flip, and loop seamlessly back into Frame 0!",
+        "parable_5act_mock_genius_blueprint": {
+            "act1_frame0_mid_action_and_close_face_0_3s": "FRAME 0 ALREADY MID-ACTION + CLOSE READABLE FACE (0-1s) + SCALE JUMP BEFORE f40 (1.3s)! Open as a high-stakes human scene ('He + verb + absurd act' with job/life/money on the line — NEVER a date 'In 1995...' or textbook Q&A 'Kenapa X?'), zero choppy commas/pauses, cross the 73.4% Stayed-to-Watch Wall!",
+            "act2_second_person_doubts_or_smirks_2_12s": "INSTANT HUMAN CONFLICT: A second character (boss, rival, official, crowd) doubts, smirks, or laughs at the hero within 0-12s (19/21 Shorts ABOVE THE WALL have a doubter; vary the device across last 5 shorts — no repeated crutch!). Link opening clauses smoothly with flowing connectors!",
+            "act3_escalation_and_zero_spoiler_12_30s": "ZERO-SPOILER RULE (0-50%): Escalate physical chaos & stakes with 4-scale camera cycling (tight medium, extreme CU on emotional peaks, full body for motion, macro prop insert every 6-8s; never hold 1 face >1.5s; no character frozen >12f!).",
+            "act4_you_see_xray_cutaway_30_40s": "MAGIC TURN ('You see...' / 'Soalnya...' / 'Ternyata...' at 55-65%): Cut straight into the 3D Fresnel X-Ray mechanism cutaway with one crisp household simile.",
+            "act5_final_6s_anti_swipe_and_loop_40_48s": "KILL THE FINAL-6s CLIFF (>90-105% APV -> multi-million tier!): ZERO wrap-up moral or summary ('Jadi itulah kenapa...' / 'So that's why...'). Land the sharpest irony/mocker's punishment in the LAST 2-3 SECONDS, trim tail silence <0.08s, and glue directly back into Frame 0!",
         },
         "pick": pick,
         "next_commands": {
             "scaffold": f'python tools/new_episode.py {pick["slug"]} --format {args.fmt} --lang {args.lang} --preset {pick["preset"]} --world {pick["world_theme"]} --title "{pick["title"]}"',
+            "grade_opening": f'python tools/grade_opening_3s.py --slug {pick["slug"]} --record',
+            "lint_script": f'python tools/check_script_glist.py {pick["slug"]} --format {args.fmt} --v15 --v16',
             "tts": f'python tools/make_voice.py --episode {pick["slug"]} --lang {args.lang} --speaker-voices "Narrator:Charon,CharA:Fenrir,CharB:Puck" --tmax 1.08',
             "qa_stills": f'python tools/qa_all.py {pick["slug"]} --frames "0,30,120,240,420,620,820" --thumb-frame 0 --parity',
-            "parity_gate": f'python tools/check_v77_parity.py {pick["slug"]} --strict-out',
+            "parity_gate": f'python tools/check_v77_parity.py {pick["slug"]} --strict-out --full-motion',
         },
     }
     if not args.dry_run:

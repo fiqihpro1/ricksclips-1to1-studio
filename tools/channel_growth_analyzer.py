@@ -1446,7 +1446,7 @@ def main() -> None:
     HISTORY_JSON.write_text(json.dumps(history, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     state = {
-        "studio_version": "15.1",
+        "studio_version": "16.0",
         "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
         "lang": args.lang,
         "channel_id": args.channel_id,
@@ -1466,16 +1466,16 @@ def main() -> None:
         },
         "diagnosis": diag,
         "two_number_diagnostic_protocol": {
-            "source_ref": "SK3d5000 1.8M Views Animation Short Blueprint (https://youtu.be/-TWgV77eiWo)",
+            "source_ref": "WinkLore 31-Short Empirical Wall (OPENINGS_BENCHMARK.md) + Elves Work (JtFWx0ZAYkw) + SK3d5000 (-TWgV77eiWo)",
             "banned_distractions": [
                 "DO NOT blame or tweak hashtags",
                 "DO NOT blame or tweak posting time-of-day",
                 "DO NOT spam 10 low-effort videos/day",
             ],
-            "metric_1_stayed_to_watch": "Target >= 75-78% stayed (<= 22-25% swiped away). If LOW -> fix ONLY Frame 0 to look STRANGE (NOT pretty!) passing the 1-second 'What is he doing?!' test.",
-            "metric_2_avd_retention": "Target >= 95-110%+ rewatch (tight 38-52s beats slow 56-66s!). If LOW -> cut EVERY dead second; inject a new picture, new problem, or new joke every 2-3.5s and hold the answer until the final 15-20%.",
-            "metric_3_topic_tam_ceiling": "If BOTH Stayed-to-Watch AND AVD are strong yet views plateau -> pick a BIGGER universal everyday object everyone experiences (bridge, house, boat, car, plane, road, elevator, train, pen, cart) with a dead-simple plain title.",
-            "single_variable_rule": "Change ONLY ONE primary variable per video iteration so you scientifically know what caused the lift!",
+            "metric_1_stayed_to_watch_wall": "EMPIRICAL WALL = >= 73.4% stayed (target >= 80% for 50K–3.5M tier; <= 71.8% caps at ~4K views!). Cross the wall via: Frame 0 mid-action + close face in 0–1s + 2nd person doubting/smirking in 0–3s + scale jump <f40 + ZERO dates/textbook Q&A openers/choppy pauses! Grade BEFORE animating via `tools/grade_opening_3s.py`.",
+            "metric_2_avd_90pct_viral_breakthrough": "Crossing 90–105%+ APV turns 30K into 2.8M–3.5M views! Enforce Zero-Spoiler (lock explanation behind 'You see...' / 'Soalnya...' at 55–65%), DELETE wrap-up morals in the Final 6s (peak irony in last 2–3s!), trim tail silence <0.08s into seamless loop, and pass `still_frame.py` + `smooth_camera.py` + `held_pose.py`!",
+            "metric_3_topic_tam_ceiling": "Pick universal high-stakes human fables ('done wrong, wins by physics') around objects everyone recognizes with dead-simple plain titles <=40c (ZERO jargon, ZERO #Shorts).",
+            "single_variable_rule": "Change ONLY ONE primary variable per video iteration, and never repeat the same opening crutch across your last 5 shorts!",
         },
         "benchmarks_ricksclips3000": RICKS_PROVEN_BENCHMARKS,
         "recommended_next_short": ranked_shorts[0] if ranked_shorts else None,
@@ -1483,12 +1483,12 @@ def main() -> None:
         "top_viral_shorts": ranked_shorts[:12],
         "top_viral_longs": ranked_longs[:7],
         "hard_packaging_rules": [
-            "Frame 0 (first 1s) MUST look STRANGE (NOT pretty!) and pass the 1-second 'What is he doing?!' test (target <= 22-25% swipe-away).",
-            "Open with a deliberate oddity that forces viewers to ask 'WHY?' and HOLD the real answer until the final 15-20% of the video.",
-            "Zero dead seconds: target tight 38-52s rewatch sweet spot (100%+ AVD!) with a NEW picture, NEW problem, or NEW visual joke every 2-3.5 seconds.",
-            "Pick universal everyday objects everyone knows (bridge, house, boat, car, plane, road, escalator, train, pen, cart) + dead-simple plain title <= 40c Short / <= 55c Long (ZERO jargon, ZERO '#Shorts' in title!).",
-            "Every Short MUST include a personal-experience Pinned Comment + 1 background unfaedah 3D easter egg + matching Long video via Related Video.",
-            "Diagnose ONLY YouTube Studio's 2 core numbers (Stayed-to-Watch + AVD) plus Topic TAM — change ONE variable at a time (never blame hashtags/posting times!).",
+            "Grade EVERY opening BEFORE animating via `python tools/grade_opening_3s.py --slug <slug>`: MUST land ABOVE THE 73.4% WALL (mid-action Frame 0, close face in 0–1s, 2nd character doubting/smirking in 0–3s, non-repeated opening device across last 5 shorts).",
+            "Mock-Genius 5-Act Fable (NO dry textbook 'Kenapa X?' lectures or dates 'In 1995...' in line 1!): Hold the real mechanism behind 'You see...' / 'Soalnya...' at 55–65% into a 3D X-Ray cutaway.",
+            "KILL THE FINAL-6s WRAP-UP CLIFF (for >90–105% APV): ZERO moral/summary sentences ('Jadi itulah kenapa...' / 'So that's why...'); land the sharpest twist/punishment in the final 2–3s with <0.08s tail silence looping cleanly into Frame 0.",
+            "4-Scale Camera Cycling + Micro-Acting: Scale jump before f40 (1.3s), tight medium/close for ~50% of runtime, macro prop inserts every 6–8s, swap facial expression <=1.5s, never freeze a character >12f (`held_pose.py`), smooth 1-peak bell camera (`smooth_camera.py`), motion >= reference median in first 3s (`still_frame.py`).",
+            "Every Short includes a personal-experience Pinned Comment + dead-simple plain title <=40c (ZERO '#Shorts') + matching Long video via Related Video.",
+            "One Builds, One Judges + Every Note Becomes a Test: log every fix in `NOTES.md` and run `flaw_scan.py`, `ground_colour.py`, `smooth_camera.py`, `still_frame.py`, and `check_visual_parity.py --mp4-20` before delivery.",
         ],
     }
     STATE_JSON.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

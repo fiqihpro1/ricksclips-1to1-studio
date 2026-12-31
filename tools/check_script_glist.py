@@ -23,6 +23,21 @@ ABSTRACT_NONDRAWABLE_PATTERNS = (
     r"\b(was in trouble|in big trouble|everything changed forever|a serious problem occurred|things got complicated|history was made)\b",
 )
 
+WRAPUP_MORAL_PATTERNS = (
+    r"\b(jadi itulah kenapa|itulah sebabnya|itulah alasannya|kesimpulannya|pelajarannya adalah|dan sejak hari itu|sejak saat itu|mengubah sejarah selamanya)\b",
+    r"\b(so that'?s why|and that'?s why|and that changed history|ever since then|the lesson is|in conclusion|from that day on|had to redesign its entire)\b",
+)
+
+TEXTBOOK_OPENER_RE = re.compile(
+    r"^\s*(how does|how do|why do|why does|what is|did you know|pernahkah kamu|tahukah kamu|kenapa sih|apa itu)\b",
+    re.IGNORECASE,
+)
+
+DOUBTER_RE = re.compile(
+    r"\b(laugh|laughed|laughs|smirk|mock|mocked|doubt|bet|wager|ketawa|tertawa|menertawakan|ngejek|mengejek|nyinyir|meremehkan|sombong|taruhan|bosnya|rival|inspektur|pejabat|polisi|kaisar|raja|sheriff|officer|boss|crowd)\b",
+    re.IGNORECASE,
+)
+
 
 def split_sentences(text: str) -> list[str]:
     parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+", text.strip()) if p.strip()]
@@ -34,6 +49,7 @@ def main() -> None:
     ap.add_argument("slug", help="Episode slug under episodes/")
     ap.add_argument("--format", choices=["short", "legacy_short", "long"], default="short")
     ap.add_argument("--v15", action="store_true", help="Enable Studio v15.0 breath-length & drawable-sentence linter (7tf-im_fLuw Step 2)")
+    ap.add_argument("--v16", action="store_true", help="Enable Studio v16.0 Mock-Genius Wall + Final-6s Anti-Swipe + Zero-Spoiler checks (default ON for shorts)")
     args = ap.parse_args()
 
     ep_dir = STUDIO / "episodes" / args.slug
@@ -76,11 +92,29 @@ def main() -> None:
         if not (10 <= len(sents) <= 22):
             report.append(f"WARN G14 sentences={len(sents)} (target: 11-20 punchy beats — something new every 2-3.5s!)")
             warns += 1
-        # Studio v9.9 Delayed-Payoff Check: never spoil the true 'because/rahasianya' answer inside the opening 22%!
-        early_slice = clean_text[: max(40, int(len(clean_text) * 0.22))].lower()
-        if re.search(r"\b(rahasianya adalah|jawabannya adalah|the secret is|the answer is|that's why it works)\b", early_slice):
-            report.append("WARN V99_EARLY_SPOILER: Do NOT reveal the answer in the first 22% — hold the 'WHY?' payoff until the final 15-20%!")
+        # Studio v16.0 Zero-Spoiler Rule (0-45%): NEVER explain the secret before the "You see..." / "Soalnya..." turn!
+        early_slice = " ".join(words[: max(15, int(len(words) * 0.45))]).lower()
+        if re.search(r"\b(rahasianya adalah|jawabannya adalah|karena secara fisika|the secret is|the answer is|that's why it works|this works because)\b", early_slice):
+            report.append("WARN V16_EARLY_SPOILER: Do NOT reveal the explanation in the first 45% — lock the secret behind 'You see...' / 'Soalnya...' / 'Ternyata...' at 55-65%!")
             warns += 1
+        # Studio v16.0 Empirical 73.4% Wall Checks (WinkLore OPENINGS.md + Elves Work JtFWx0ZAYkw)
+        if sents and TEXTBOOK_OPENER_RE.match(sents[0]):
+            report.append("WARN V16_TEXTBOOK_OPENER: Opening reads like a dry Q&A ('Kenapa/How does...' = 45.4% stayed, BELOW THE 73.4% WALL!). Open mid-action on a protagonist + visible stakes!")
+            warns += 1
+        if sents and sents[0].count(",") >= 3:
+            report.append("WARN V16_CHOPPY_OPENING: >=3 commas in Sentence 1 create swipe-trigger pauses — connect opening beats smoothly with 'dan/lalu/sampai' or 'and/so/until'!")
+            warns += 1
+        open_3 = " ".join(sents[:3])
+        if not DOUBTER_RE.search(open_3):
+            report.append("WARN V16_NO_DOUBTER_EARLY: No second person doubts, smirks, or laughs in the opening 3 sentences (9/10 shorts BELOW THE 73.4% WALL lacked a doubter!)")
+            warns += 1
+        last_2 = " ".join(sents[-2:]).lower() if len(sents) >= 2 else clean_text.lower()
+        for wpat in WRAPUP_MORAL_PATTERNS:
+            mw = re.search(wpat, last_2)
+            if mw:
+                report.append(f"FAIL V16_FINAL_6S_WRAPUP_KILLER: Wrap-up moral/summary '{mw.group(0)}' kills the final 6s & blocks >90% APV! Delete it and end dead on the sharpest twist/irony!")
+                fails += 1
+                break
     if hook_words > 15:
         report.append(f"FAIL G3 hook_words={hook_words} (max 15 words)")
         fails += 1

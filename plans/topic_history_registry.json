@@ -1,6 +1,6 @@
 {
   "schema_version": "15.1",
-  "updated_at": "2026-12-30T22:08:48",
+  "updated_at": "2026-12-31T10:18:18",
   "counts": {
     "total": 62,
     "uploaded": 21,
@@ -46,7 +46,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "city_avenue",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-30",
       "concepts": [
         "c_cart_wheel_wobble"

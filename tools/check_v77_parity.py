@@ -24,7 +24,7 @@ from pathlib import Path
 STUDIO = Path(__file__).resolve().parent.parent
 
 
-def audit_episode(slug: str, strict_out: bool = False) -> tuple[list[str], list[str]]:
+def audit_episode(slug: str, strict_out: bool = False, full_motion: bool = False) -> tuple[list[str], list[str]]:
     ep = STUDIO / "episodes" / slug
     if not ep.exists():
         return [f"Episode folder not found: {ep}"], []
@@ -161,6 +161,28 @@ def audit_episode(slug: str, strict_out: bool = False) -> tuple[list[str], list[
                     seam_diff = float(_np.mean(_np.abs(f0_im - fl_im)))
                     if seam_diff > 25.0:
                         fails.append(f"MP4_LOOP_SEAM: frame 0 vs last mean RGB diff={seam_diff:.2f} (>25.0)!")
+
+                # Studio v16.0 Optical-Flow Smooth Camera + Reference Still-Frame Motion + Local Flaw Scan!
+                if full_motion:
+                    sc_py = STUDIO / "checkers" / "smooth_camera.py"
+                    sf_py = STUDIO / "checkers" / "still_frame.py"
+                    fl_py = STUDIO / "checkers" / "flaw_scan.py"
+                    if sc_py.exists():
+                        r_sc = _sp.run([sys.executable, str(sc_py), str(final_mp4)], capture_output=True, text=True, check=False)
+                        if r_sc.returncode != 0:
+                            last_ln = (r_sc.stdout or r_sc.stderr).strip().splitlines()[-1] if (r_sc.stdout or r_sc.stderr).strip() else "FAIL"
+                            warns.append(f"V16_SMOOTH_CAMERA: {last_ln}")
+                    if sf_py.exists():
+                        r_sf = _sp.run([sys.executable, str(sf_py), str(final_mp4)], capture_output=True, text=True, check=False)
+                        if r_sf.returncode != 0:
+                            last_ln = (r_sf.stdout or r_sf.stderr).strip().splitlines()[-1] if (r_sf.stdout or r_sf.stderr).strip() else "FAIL"
+                            warns.append(f"V16_STILL_FRAME_MOTION: {last_ln} (add acting, NEVER camera shakes!)")
+                    if fl_py.exists():
+                        flaw_out = out_dir_check / "qa_flaws"
+                        r_fl = _sp.run([sys.executable, str(fl_py), str(final_mp4), str(flaw_out), "--sheets", "6"], capture_output=True, text=True, check=False)
+                        if r_fl.returncode != 0:
+                            last_ln = (r_fl.stdout or r_fl.stderr).strip().splitlines()[-1] if (r_fl.stdout or r_fl.stderr).strip() else "FAIL"
+                            warns.append(f"V16_FLAW_SCAN: {last_ln}")
 
             for req_thumb in ("thumb_short.jpg", "thumb_short_160px.jpg", "thumb_long.jpg", "thumb_long_120px.jpg"):
                 if not (out_dir_check / req_thumb).exists():
@@ -498,10 +520,11 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Studio v10.0 Masterpiece Cinema + Real-World Spatial Zoning + Diverse Cast + 1.8M Retention Hard Audit (Helium/Neon/Claude)")
     ap.add_argument("slug", help="Episode slug under episodes/")
     ap.add_argument("--strict-out", action="store_true", help="Also require final MP4, 4 locked brand thumbnails & viral publish_meta.json")
+    ap.add_argument("--full-motion", action="store_true", help="Studio v16.0: Also run smooth_camera.py, still_frame.py & flaw_scan.py on final MP4")
     args = ap.parse_args()
 
-    fails, warns = audit_episode(args.slug, strict_out=args.strict_out)
-    print(f"=== STUDIO v13.0 TRUE 2-PASS FILM HYBRID (CYCLES OPTIX WORLD x NATIVE 1080P THREE.JS ACTORS) GATE: {args.slug} ===")
+    fails, warns = audit_episode(args.slug, strict_out=args.strict_out, full_motion=args.full_motion)
+    print(f"=== STUDIO v16.0 2-PASS FILM HYBRID + MOTION/RETENTION GATE: {args.slug} ===")
     for w in warns:
         print(f"  WARN  {w}")
     for f in fails:

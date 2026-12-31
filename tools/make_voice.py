@@ -557,6 +557,7 @@ def main() -> None:
     ap.add_argument("--tmax", type=float, default=1.14, help="Max automatic WSOLA atempo cap (default 1.14 — snappy & 100% intelligible, never chipmunk!)")
     ap.add_argument("--speed", type=float, default=None, help="Explicit WSOLA atempo override")
     ap.add_argument("--whisper-model", default=None, help="faster-whisper model (default: base.en for en, small for id)")
+    ap.add_argument("--trim-tail", type=float, default=0.06, help="Studio v16.0 seamless-loop max tail silence after last word in seconds (default 0.06s < 0.08s; 0=off)")
     ap.add_argument("--skip-tts", action="store_true", help="Reuse existing audio/vo_raw.mp3")
     args = ap.parse_args()
 
@@ -625,6 +626,25 @@ def main() -> None:
     raw_words = json.loads(words_json.read_text(encoding="utf-8"))
     aligned = align_words_to_script(raw_words, clean_txt)
     words_json.write_text(json.dumps(aligned, indent=1, ensure_ascii=False), encoding="utf-8")
+    # Studio v16.0 Seamless-Loop Tail Trim (< 0.08s silence after final word -> prevents final-second swipe drop!)
+    if aligned and args.trim_tail > 0 and voice_wav.exists():
+        last_b = float(aligned[-1]["b"])
+        target_end = round(last_b + args.trim_tail, 3)
+        pr = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(voice_wav)],
+            capture_output=True, text=True, check=False,
+        )
+        cur_dur = float(pr.stdout.strip()) if pr.returncode == 0 and pr.stdout.strip() else 0.0
+        if cur_dur > target_end + 0.04:
+            tmp_trim = audio_dir / "_voice_trim.wav"
+            fade_st = max(0.0, target_end - 0.025)
+            subprocess.run(
+                ["ffmpeg", "-v", "error", "-y", "-i", str(voice_wav), "-t", f"{target_end:.3f}",
+                 "-af", f"afade=t=out:st={fade_st:.3f}:d=0.025", str(tmp_trim)],
+                check=True,
+            )
+            tmp_trim.replace(voice_wav)
+            print(f"Seamless-loop tail trim: {cur_dur:.3f}s -> {target_end:.3f}s (tail={args.trim_tail:.2f}s <= 0.08s)")
     print(f"Aligned {len(aligned)} exact script tokens -> {words_json}")
     if aligned:
         first_a = float(aligned[0]["a"])
