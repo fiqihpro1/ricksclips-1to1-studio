@@ -34,6 +34,13 @@ import {
   TROLI_V13_HEIGHT,
   TROLI_V13_WIDTH,
 } from "./hybrid/HybridTroliActorsV13";
+import {
+  HybridTmaActorsV16,
+  TMA_V16_FPS,
+  TMA_V16_FRAMES,
+  TMA_V16_HEIGHT,
+  TMA_V16_WIDTH,
+} from "./hybrid/HybridTmaActorsV16";
 import { Episode as AcMobilBauEpisode, EPISODE_META as AcMobilBauMeta } from "../episodes/ac_mobil_bau/Episode";
 import { Episode as BatuRelKeretaEpisode, EPISODE_META as BatuRelKeretaMeta } from "../episodes/batu_rel_kereta/Episode";
 import { Episode as BentukPenyelamatRollerCoasterEpisode, EPISODE_META as BentukPenyelamatRollerCoasterMeta } from "../episodes/bentuk_penyelamat_roller_coaster/Episode";
@@ -80,6 +87,7 @@ export const Root: React.FC = () => (
       <Composition id="HybridPenCapThumbV13" component={HybridPenCapThumbV13} durationInFrames={1} fps={PENCAP_V13_FPS} width={PENCAP_V13_WIDTH} height={PENCAP_V13_HEIGHT} />
       <Composition id="HybridTroliActorsV13" component={HybridTroliActorsV13} durationInFrames={TROLI_V13_FRAMES} fps={TROLI_V13_FPS} width={TROLI_V13_WIDTH} height={TROLI_V13_HEIGHT} />
       <Composition id="HybridTroliThumbV13" component={HybridTroliThumbV13} durationInFrames={1} fps={TROLI_V13_FPS} width={TROLI_V13_WIDTH} height={TROLI_V13_HEIGHT} />
+      <Composition id="HybridTmaActorsV16" component={HybridTmaActorsV16} durationInFrames={TMA_V16_FRAMES} fps={TMA_V16_FPS} width={TMA_V16_WIDTH} height={TMA_V16_HEIGHT} />
       <Composition id="AcMobilBau" component={AcMobilBauEpisode} durationInFrames={AcMobilBauMeta.frames} fps={AcMobilBauMeta.fps} width={AcMobilBauMeta.width} height={AcMobilBauMeta.height} defaultProps={{ captions: true, skeleton: false }} />
       <Composition id="AcMobilBauNoCaptions" component={AcMobilBauEpisode} durationInFrames={AcMobilBauMeta.frames} fps={AcMobilBauMeta.fps} width={AcMobilBauMeta.width} height={AcMobilBauMeta.height} defaultProps={{ captions: false, skeleton: false }} />
       <Composition id="AcMobilBauSkeleton" component={AcMobilBauEpisode} durationInFrames={AcMobilBauMeta.frames} fps={AcMobilBauMeta.fps} width={AcMobilBauMeta.width} height={AcMobilBauMeta.height} defaultProps={{ captions: true, skeleton: true }} />

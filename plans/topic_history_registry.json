@@ -1,6 +1,6 @@
 {
   "schema_version": "15.1",
-  "updated_at": "2026-12-31T10:18:18",
+  "updated_at": "2026-12-31T10:20:14",
   "counts": {
     "total": 62,
     "uploaded": 21,
@@ -135,7 +135,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "city_avenue",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-29",
       "concepts": [
         "c_pen_cap_hole"
@@ -170,7 +170,7 @@
       "pillar": "railway_civil_eng",
       "world_theme": "highway_countryside",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-28",
       "concepts": [
         "c_bridge_thermal"
@@ -238,7 +238,7 @@
       "pillar": "wwii_coldwar_espionage",
       "world_theme": "wwii_battlefield_trench",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-27",
       "concepts": [
         "c_czech_tank_trap"
@@ -368,7 +368,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "amusement_park_coaster",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-26",
       "concepts": [
         "c_roller_coaster_loop"
@@ -471,7 +471,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "city_avenue",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-25",
       "concepts": [
         "c_escalator_handrail"
@@ -507,7 +507,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "stormy_ocean_galleon",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-24",
       "concepts": [
         "c_ship_1_degree"
@@ -662,7 +662,7 @@
       "pillar": "railway_civil_eng",
       "world_theme": "highway_countryside",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-23",
       "concepts": [
         "c_braess_26_lane_tol"
@@ -716,7 +716,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "city_avenue",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-23",
       "concepts": [
         "c_rocket_typo_ariane"
@@ -845,7 +845,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "city_avenue",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-22",
       "concepts": [
         "c_passport_4_colors"
@@ -1067,7 +1067,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "city_avenue",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-21",
       "concepts": [
         "c_elevator_floor4"
@@ -1206,7 +1206,7 @@
       "pillar": "railway_civil_eng",
       "world_theme": "highway_countryside",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-20",
       "concepts": [
         "c_3_billion_blunders",
@@ -1263,7 +1263,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "highway_countryside",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-20",
       "concepts": [
         "c_walkie_melt_car"
@@ -1516,7 +1516,7 @@
       "pillar": "railway_civil_eng",
       "world_theme": "highway_countryside",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-19",
       "concepts": [
         "c_tacoma_bridge_1940"
@@ -1578,7 +1578,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "city_avenue",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-18",
       "concepts": [
         "c_gallon_vortex"
@@ -1639,7 +1639,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "highway_countryside",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-17",
       "concepts": [
         "c_car_ac_smell"
@@ -1727,7 +1727,7 @@
       "pillar": "railway_civil_eng",
       "world_theme": "highway_countryside",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-16",
       "concepts": [
         "c_singing_road_dutch"
@@ -1819,7 +1819,7 @@
       "pillar": "railway_civil_eng",
       "world_theme": "canyon_railroad_gorge",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-15",
       "concepts": [
         "c_france_1300_stations"
@@ -1868,7 +1868,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "airport_runway_cabin",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-14",
       "concepts": [
         "c_car_wind_20hz"
@@ -1915,7 +1915,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "city_avenue",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-12",
       "concepts": [
         "c_wobbly_cafe_table"
@@ -1966,7 +1966,7 @@
       "pillar": "everyday_paradox",
       "world_theme": "city_avenue",
       "status": "uploaded",
-      "source": "live_ytdlp",
+      "source": "CHANNEL_LEARNING_MEMORY.json",
       "date": "2026-12-12",
       "concepts": [
         "c_wobbly_cafe_table"
