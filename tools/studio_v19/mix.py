@@ -13,11 +13,14 @@ TUNES = {"funny": ("bgm-sneaky-snitch", "bgm-scheming-weasel-faster", "bgm-quirk
 
 
 def tone(f0, f1, d, harm=(1, .5, .3), dec=3.): n = int(d * SR); t = np.arange(n) / SR; ph = 2 * np.pi * np.cumsum(np.linspace(f0, f1, n)) / SR; return (sum(a * np.sin(ph * (i + 1)) for i, a in enumerate(harm)) * np.exp(-t * dec))[:, None] * np.ones((1, 2))
+def heard(x, part=.15):
+    """Seconds until a sound is really there; recordings often begin with silence."""
+    e = np.convolve(np.abs(x).max(1), np.ones(240) / 240, "same"); return int(np.argmax(e > e.max() * part)) / SR if len(x) and e.max() > 0 else 0.
 def find(*names, d=None, a=0., rate=1.):
     if not LIB or not SFX.exists(): return None
     for n in names:
         L = sorted(p for p in SFX.rglob("*") if p.suffix in (".wav", ".ogg", ".flac", ".mp3") and n in str(p.relative_to(SFX)).replace("\\", "/"))
-        if L: return load(L[0], a, d, rate)
+        if L: x = load(L[0], a, d and d + 1.5, rate); i = int(max(0, heard(x) - .01) * SR); return x[i:i + int(d * SR)] if d else x[i:]      # on its word, not after it
     return None
 def trumpet(): x = tone(230, 520, .34, (1, .8, .7, .6, .5, .4), .6); y = tone(520, 640, .42, (1, .8, .7, .6, .5, .4), 1.4); z = np.concatenate([x, y]); w = 1 + .35 * np.sin(2 * np.pi * 27 * np.arange(len(z)) / SR); return np.tanh(z * w[:, None] * 1.3) + .15 * noise(len(z) / SR, 600, 4000, 2)[:len(z)]
 def crowd(up=True): n = noise(1.7, 300, 3200, 4); m = np.interp(np.arange(len(n)) / len(n), [0, .2, .6, 1], [0, 1, .8, 0]); g = 1 + .5 * np.sin(2 * np.pi * 5.3 * np.arange(len(n)) / SR) * np.sin(2 * np.pi * 1.7 * np.arange(len(n)) / SR); return n * (m * g)[:, None]
@@ -37,6 +40,15 @@ MADE = {  # the sound library is not in the repository: these stand in for it on
     "crash": lambda: burst(.9, 120, 7000, 6) + ring((310, 487, 733, 1120), .9, 6) * .5, "thud": lambda: tone(110, 38, .35, (1, .3), 12) + burst(.35, 60, 700, 20), "bell": lambda: ring((660, 1320, 1584, 2640), 1.5, 2.6), "whistle": lambda: wob(2300, .9, 22, .03, .6, (1, .2)), "steam": lambda: burst(1.1, 2500, 11000, 2.4), "engine": lambda: np.tanh(wob(72, 1.5, 9, .06, .4, (1, .8, .7, .5, .4)) * 1.5), "horse": lambda: hits(8, .19, lambda i: ring((720 + 190 * (i % 2), 1500), .07, 50) + burst(.07, 400, 3000, 50, i)),
     "dog": lambda: hits(2, .26, lambda i: np.tanh(tone(470, 250, .15, (1, .9, .7, .5), 9) * 2)), "cat": lambda: np.concatenate([tone(560, 860, .22, (1, .6, .5, .3), .5), tone(860, 520, .38, (1, .6, .5, .3), 3)]), "bird": lambda: hits(7, .21, lambda i: tone(2900 + 420 * (i % 3), 3900 - 300 * (i % 2), .09, (1, .2), 12)), "applause": lambda: hits(150, .013, lambda i: burst(.03, 700, 5200, 110, i) * (.4 + .6 * ((i * 7) % 5) / 5)), "laugh": lambda: hits(6, .15, lambda i: np.tanh(tone(250 - 11 * i, 190 - 11 * i, .10, (1, .9, .8, .5), 9) * 1.6)), "boing": lambda: wob(210, .7, 11, .32, 4),
     "rain": lambda: noise(2.4, 1500, 9000, 7) * .7, "fire": lambda: noise(1.9, 120, 900, 9) * .6, "door": lambda: burst(.14, 90, 1600, 26) + tone(120, 70, .14, (1,), 18), "footsteps": lambda: hits(6, .28, step), "train": lambda: hits(10, .22, lambda i: burst(.08, 200, 2600, 34, i) * (1 if i % 4 < 2 else .35)), "glass": lambda: ring((2400, 3330, 4710, 6120), .5, 9), "metal": lambda: ring((520, 911, 1490, 2210), .6, 8), "wood": lambda: ring((260, 410), .12, 32) + burst(.12, 200, 1800, 40), "swish": lambda: fade(noise(.22, 900, 6000, 5), .08, .12)}
+# sounds of movement jokes and of things that change; made here, so they exist on every computer
+glide = lambda a, b, d, v=6: (lambda n: (np.sin(2 * np.pi * np.cumsum(np.geomspace(a, b, n) * (1 + .012 * np.sin(2 * np.pi * v * np.arange(n) / SR))) / SR) * np.interp(np.arange(n) / n, [0, .06, .8, 1], [0, 1, .8, 0]))[:, None] * np.ones((1, 2)))(int(d * SR))
+def mixd(*L): o = np.zeros((max(int(t * SR) + len(x) for t, x in L), 2)); [o.__setitem__(slice(int(t * SR), int(t * SR) + len(x)), o[int(t * SR):int(t * SR) + len(x)] + x) for t, x in L]; return o
+S.update({
+    "slap": (lambda: mixd((0, burst(.11, 1100, 9500, 42)), (.006, burst(.09, 700, 5000, 50, 3)), (0, tone(210, 110, .09, (1, .3), 30))), .34), "scribble": (lambda: hits(6, .075, lambda i: fade(noise(.062, 2600, 8200, i) * (.55 + .45 * (i % 2)), .012, .03)), .075), "zip": (lambda: glide(260, 2100, .26, 0) * .8 + fade(noise(.26, 900, 7000, 2), .05, .12) * .5, .15), "slide_up": (lambda: glide(420, 1500, .48), .13), "slide_down": (lambda: glide(1400, 330, .62), .13), "squeak": (lambda: mixd((0, glide(760, 1180, .12, 0)), (.16, glide(900, 1400, .14, 0))), .10),
+    "gulp": (lambda: mixd((0, tone(120, 215, .10, (1, .5, .2), 9)), (.11, tone(210, 88, .15, (1, .5, .2), 12))), .30), "sneeze": (lambda: mixd((.0, fade(noise(.22, 700, 3000, 5), .12, .05) * .35), (.34, fade(noise(.24, 800, 3600, 6), .14, .05) * .5), (.84, burst(.34, 500, 8500, 11, 7)), (.84, tone(330, 180, .2, (1, .7, .4), 10) * .6)), .26), "sizzle": (lambda: fade(noise(1.3, 3200, 12000, 4) * (.5 + .5 * np.abs(noise(1.3, 9, 60, 8))), .12, .4), .10), "shatter": (lambda: mixd((0, burst(.5, 150, 6500, 9)), *[(.04 + .055 * i + .03 * ((i * 7) % 3), ring((300 + 140 * ((i * 5) % 7), 700 + 210 * (i % 4)), .10, 26) * (.8 - .05 * i) + burst(.10, 300, 5200, 34, i) * .5) for i in range(10)]), .40),
+    "click": (lambda: mixd((0, burst(.03, 1500, 9000, 120)), (.07, burst(.03, 900, 6000, 130, 2) * .7)), .22), "ratchet": (lambda: hits(9, .062, lambda i: burst(.028, 1200, 7000, 120, i)), .14), "clink": (lambda: ring((1850, 3120, 4890), .6, 7), .14), "ding": (lambda: ring((1318, 2637, 3951), 1.1, 3.4), .13)})
+
+
 LIB = not os.environ.get("STUDIO_NO_LIBRARY")
 
 
@@ -64,6 +76,13 @@ def tune(mood, seconds, seed):
 AIR = {"room": None, "water": ("rubberduck-water",), "default": ("amb-outside",)}
 
 
+def under(V, F, db=6.5):
+    """Effects step back while a word is spoken, at least db below it where speech is understood (400-5000 Hz); thumps and sparkle lose half of that. In the pauses they keep their full level."""
+    w = SR // 50; k = len(V) // w + 1; mid = band(F, 400, 5000); E = lambda x: np.sqrt((np.pad(x.mean(1), (0, k * w - len(x))).reshape(k, w) ** 2).mean(1) + 1e-12); v, f = E(band(V, 400, 5000)), E(mid)
+    v = np.array([v[max(0, i - 3):i + 4].max() for i in range(k)]); g = np.where(v > v.max() * .06, np.minimum(1, v * 10 ** (-(db + 4) / 20) / f), 1)      # the loudest moment of a syllable lies about 4 dB above its average
+    g = np.array([g[max(0, i - 2):i + 3].min() for i in range(k)]); h = np.hanning(9)[1:-1]; g = np.convolve(np.pad(g, 3, mode="edge"), h / h.sum(), "valid"); g = np.interp(np.arange(len(F)), (np.arange(k) + .5) * w, g)[:, None]; return F * (1 + g) / 2 - mid * (1 - g) / 2
+
+
 def main():
     slug, work, out = sys.argv[1], Path(sys.argv[2]), sys.argv[3]; ep = ROOT / "episodes" / slug; s = json.loads((ep / "story.json").read_text(encoding="utf-8")); c = json.loads((work / "cues.json").read_text()); n = int(c["frames"] / 30 * SR); V, F = np.zeros((n, 2)), np.zeros((n, 2)); h = int(hashlib.sha1(slug.encode()).hexdigest(), 16)
     put(V, load(ep / "audio/voice.wav"), 0); V = band(V, 75, 15000); V += .22 * band(V, 2500, 6500); V = peak(np.tanh(V / (np.abs(V).max() + 1e-9) * 1.5), .80)
@@ -79,7 +98,7 @@ def main():
         x = find("rubberduck-water" if p["sea"] else "amb-outside", d=d + .1); x = x if x is not None else noise(d + .1, 200, 1400, int(a * 30)) * .5; put(F, fade(peak(x, 1), .08, .10), a, .09)
     for x in c["sfx"]:
         g = S[x["name"]][1]; y = sound(x["name"]); put(F, fade(peak(y, 1), .002, .06), max(0, x["t"] - .02), g * x.get("gain", 1), .12 if int(x["t"] * 7) % 2 else -.12)
-    g = duck(V); print("LUFS", round(master(V + B * g + F * (1 - (1 - g) * .40), out), 2), "mood", mood)
+    g = duck(V); print("LUFS", round(master(V + B * g + under(V, F), out), 2), "mood", mood)
 
 
 if __name__ == "__main__": main()

@@ -80,4 +80,5 @@ export const PROPS = {
   tablet(M) { M.use(P('#1c1c24', .6)).box(.40, .30, .022, [0, .10, .05], { bev: .012, rot: [-.3, 0, 0] }); M.use({ col: '#8fd8f8', rough: .3, glow: .7 }).box(.35, .25, .004, [0, .105, .064], { rot: [-.3, 0, 0] }); return { up: 1 } },
   whip(M) { M.use(P('#4a2a1a')).tube([[0, -.16, 0], [0, .1, 0]], .024, { seg: 7 }).tube([[0, .1, 0], [.1, .4, .1], [.35, .5, .2], [.5, .2, .3], [.42, -.2, .34]], [.016, .012, .009, .006, .003], { seg: 5 }) },
 };
+PROPS.card = M => { M.use(P('#fbf6e6')).box(.44, .28, .018, [0, .14, .06], { bev: .006 }); return { up: 1 } };
 export const propNames = Object.keys(PROPS);

@@ -117,6 +117,14 @@
     "accent": "#b23a4a",
     "gear": "saddle"
    }
+  },
+  "ayam": {
+   "animal": {
+    "kind": "chicken",
+    "color": "#c8702c",
+    "color2": "#f4e8cc",
+    "color3": "#3a2a24"
+   }
   }
  },
  "vehicles": {
@@ -151,22 +159,162 @@
  "objects": {
   "papan_hitung": {
    "kind": "chalkboard",
-   "text": "JEMBATAN = 2 + 2"
-  },
-  "model": {
-   "kind": "bridge_model"
-  },
-  "uang": {
-   "kind": "money_bag"
+   "text": "BEBAN < KUAT|2 + 2 = 4|= AMAN!"
   },
   "pengumuman": {
-   "kind": "poster",
-   "lines": [
-    "PEMBUKAAN",
-    "JEMBATAN",
-    "3 HARI LAGI"
-   ],
-   "icon": "🌉"
+   "build": [
+    {
+     "s": "box",
+     "m": "wood",
+     "at": [
+      0,
+      0.06,
+      1.25
+     ],
+     "size": [
+      1.62,
+      0.07,
+      2.2
+     ]
+    },
+    {
+     "s": "box",
+     "m": "darkwood",
+     "at": [
+      -0.86,
+      0.04,
+      1.25
+     ],
+     "size": [
+      0.12,
+      0.12,
+      2.55
+     ]
+    },
+    {
+     "s": "box",
+     "m": "darkwood",
+     "at": [
+      0.86,
+      0.04,
+      1.25
+     ],
+     "size": [
+      0.12,
+      0.12,
+      2.55
+     ]
+    },
+    {
+     "s": "box",
+     "m": "darkwood",
+     "at": [
+      0,
+      0.02,
+      2.44
+     ],
+     "size": [
+      2.0,
+      0.3,
+      0.09
+     ]
+    },
+    {
+     "s": "label",
+     "look": "poster",
+     "text": "PEMBUKAAN|JEMBATAN|BARU",
+     "at": [
+      0,
+      0.0,
+      0.98
+     ],
+     "size": [
+      1.34,
+      1.16
+     ],
+     "icon": "🌉"
+    },
+    {
+     "s": "label",
+     "look": "note",
+     "text": "3 HARI|LAGI",
+     "at": [
+      0,
+      -0.01,
+      1.96
+     ],
+     "size": [
+      0.84,
+      0.64
+     ]
+    },
+    {
+     "s": "label",
+     "look": "note",
+     "text": "2 HARI|LAGI",
+     "at": [
+      0.05,
+      -0.03,
+      1.95
+     ],
+     "size": [
+      0.84,
+      0.64
+     ],
+     "step": 1,
+     "rot": [
+      0,
+      -4,
+      0
+     ],
+     "bg": "#f6b24a"
+    },
+    {
+     "s": "label",
+     "look": "note",
+     "text": "1 HARI|LAGI",
+     "at": [
+      -0.04,
+      -0.05,
+      1.97
+     ],
+     "size": [
+      0.84,
+      0.64
+     ],
+     "step": 2,
+     "rot": [
+      0,
+      5,
+      0
+     ],
+     "bg": "#e8563c",
+     "m": "#fff6e0"
+    },
+    {
+     "s": "kit",
+     "kind": "bolts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": 0.016,
+     "pts": [
+      [
+       -0.7,
+       0.01,
+       2.3
+      ],
+      [
+       0.7,
+       0.01,
+       2.3
+      ]
+     ],
+     "n": 8
+    }
+   ]
   },
   "papan_rapuh": {
    "build": [
@@ -386,139 +534,1673 @@
    ]
   },
   "telur": {
-   "scale": 0.66,
+   "scale": 0.92,
    "build": [
     {
-     "s": "ball",
-     "size": [
-      0.34,
-      0.34,
-      0.46
-     ],
-     "at": [
-      0,
-      0,
-      1.16
-     ],
-     "m": "#f4ead6"
-    },
-    {
-     "s": "cyl",
-     "size": [
-      0.34,
-      0.1
-     ],
-     "at": [
-      0,
-      0,
-      1.66
-     ],
-     "m": "metal"
-    },
-    {
-     "s": "cyl",
-     "size": [
-      0.34,
-      0.1
-     ],
-     "at": [
-      0,
-      0,
-      0.66
-     ],
-     "m": "metal"
-    },
-    {
-     "s": "cyl",
-     "size": [
-      0.07,
-      0.6
-     ],
-     "at": [
-      0,
-      0,
-      2.0
-     ],
-     "m": "metal"
-    },
-    {
      "s": "box",
-     "size": [
-      1.5,
-      0.24,
-      0.16
-     ],
-     "at": [
-      0,
-      0,
-      2.34
-     ],
-     "m": "wood"
-    },
-    {
-     "s": "box",
-     "size": [
-      0.16,
-      0.24,
-      1.8
-     ],
-     "at": [
-      -0.67,
-      0,
-      1.44
-     ],
-     "m": "wood"
-    },
-    {
-     "s": "box",
-     "size": [
-      0.16,
-      0.24,
-      1.8
-     ],
-     "at": [
-      0.67,
-      0,
-      1.44
-     ],
-     "m": "wood"
-    },
-    {
-     "s": "box",
-     "size": [
-      1.7,
-      0.8,
-      0.56
-     ],
+     "m": "wood",
      "at": [
       0,
       0,
       0.3
      ],
-     "m": "wood"
+     "size": [
+      1.5,
+      0.76,
+      0.6
+     ]
     },
     {
-     "s": "wheel",
-     "size": [
-      0.36,
-      0.08
+     "s": "label",
+     "look": "brass",
+     "text": "PENEKAN TELUR",
+     "at": [
+      0,
+      -0.4,
+      0.34
      ],
+     "size": [
+      0.86,
+      0.17
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "steel",
+     "at": [
+      -0.55,
+      0,
+      1.2
+     ],
+     "size": [
+      0.045,
+      1.3
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "steel",
+     "at": [
+      0.55,
+      0,
+      1.2
+     ],
+     "size": [
+      0.045,
+      1.3
+     ]
+    },
+    {
+     "s": "box",
+     "m": "iron",
      "at": [
       0,
       0,
-      2.62
+      1.86
      ],
-     "m": "iron",
+     "size": [
+      1.36,
+      0.24,
+      0.14
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "steel",
+     "at": [
+      0,
+      0,
+      0.645
+     ],
+     "size": [
+      0.24,
+      0.07
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "egg",
+     "at": [
+      0,
+      0,
+      0.68
+     ],
+     "size": 0.66
+    },
+    {
+     "s": "kit",
+     "kind": "face",
+     "at": [
+      0,
+      -0.235,
+      1.0
+     ],
+     "size": 0.24,
+     "feel": "smug"
+    },
+    {
+     "s": "cyl",
+     "m": "steel",
+     "at": [
+      0,
+      0,
+      1.43
+     ],
+     "size": [
+      0.24,
+      0.08
+     ],
+     "group": "ulir",
+     "move": {
+      "slide": [
+       0,
+       0,
+       -0.055
+      ],
+      "on": "fill"
+     }
+    },
+    {
+     "s": "cyl",
+     "m": "steel",
+     "at": [
+      0,
+      0,
+      1.8
+     ],
+     "size": [
+      0.05,
+      0.7
+     ],
+     "group": "ulir"
+    },
+    {
+     "s": "kit",
+     "kind": "valve",
+     "at": [
+      0,
+      0,
+      2.2
+     ],
+     "size": 0.62,
      "rot": [
-      90,
+      -90,
       0,
       0
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "gauge",
+     "at": [
+      0.86,
+      -0.1,
+      1.26
+     ],
+     "size": 0.42,
+     "name": "TEKANAN",
+     "value": 0.05
+    },
+    {
+     "s": "tube",
+     "m": "copper",
+     "pts": [
+      [
+       0.55,
+       0,
+       1.1
+      ],
+      [
+       0.72,
+       0,
+       1.1
+      ],
+      [
+       0.86,
+       0.02,
+       1.2
+      ]
+     ],
+     "r": 0.03
+    }
+   ]
+  },
+  "loket": {
+   "build": [
+    {
+     "s": "box",
+     "m": "#8a2f2a",
+     "at": [
+      0,
+      0,
+      0.475
+     ],
+     "size": [
+      1.3,
+      0.7,
+      0.95
+     ]
+    },
+    {
+     "s": "box",
+     "m": "lightwood",
+     "at": [
+      0,
+      0,
+      0.975
+     ],
+     "size": [
+      1.42,
+      0.82,
+      0.05
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "wood",
+     "at": [
+      -0.6,
+      0.1,
+      1.5
+     ],
+     "size": [
+      0.04,
+      1.1
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "wood",
+     "at": [
+      0.6,
+      0.1,
+      1.5
+     ],
+     "size": [
+      0.04,
+      1.1
+     ]
+    },
+    {
+     "s": "label",
+     "look": "board",
+     "text": "KARCIS FERI",
+     "at": [
+      0,
+      0.05,
+      2.02
+     ],
+     "size": [
+      1.25,
+      0.32
+     ]
+    },
+    {
+     "s": "box",
+     "m": "brass",
+     "at": [
+      -0.38,
+      -0.05,
+      1.07
+     ],
+     "size": [
+      0.44,
+      0.32,
+      0.14
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "coins",
+     "at": [
+      -0.38,
+      -0.05,
+      1.14
+     ],
+     "size": 0.09,
+     "n": 16
+    },
+    {
+     "s": "kit",
+     "kind": "money",
+     "at": [
+      0.1,
+      -0.12,
+      1.0
+     ],
+     "size": 0.24,
+     "n": 3
+    },
+    {
+     "s": "label",
+     "look": "stamp",
+     "text": "BAYAR DULU",
+     "at": [
+      0,
+      -0.366,
+      0.52
+     ],
+     "size": [
+      0.85,
+      0.24
+     ],
+     "m": "#f4e6c8"
+    },
+    {
+     "s": "kit",
+     "kind": "candle",
+     "at": [
+      0.58,
+      0.12,
+      1.0
+     ],
+     "size": 0.2
+    },
+    {
+     "s": "label",
+     "look": "digits",
+     "text": "0412",
+     "at": [
+      0.44,
+      -0.26,
+      1.12
+     ],
+     "size": [
+      0.36,
+      0.15
+     ]
+    },
+    {
+     "s": "label",
+     "look": "digits",
+     "text": "0413",
+     "at": [
+      0.44,
+      -0.285,
+      1.12
+     ],
+     "size": [
+      0.36,
+      0.15
+     ],
+     "step": 1
+    }
+   ]
+  },
+  "loket_sepi": {
+   "build": [
+    {
+     "s": "box",
+     "m": "#8a2f2a",
+     "at": [
+      0,
+      0,
+      0.475
+     ],
+     "size": [
+      1.3,
+      0.7,
+      0.95
+     ]
+    },
+    {
+     "s": "box",
+     "m": "lightwood",
+     "at": [
+      0,
+      0,
+      0.975
+     ],
+     "size": [
+      1.42,
+      0.82,
+      0.05
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "wood",
+     "at": [
+      -0.6,
+      0.1,
+      1.5
+     ],
+     "size": [
+      0.04,
+      1.1
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "wood",
+     "at": [
+      0.6,
+      0.1,
+      1.5
+     ],
+     "size": [
+      0.04,
+      1.1
+     ]
+    },
+    {
+     "s": "label",
+     "look": "board",
+     "text": "KARCIS FERI",
+     "at": [
+      0,
+      0.05,
+      2.02
+     ],
+     "size": [
+      1.25,
+      0.32
+     ]
+    },
+    {
+     "s": "label",
+     "look": "stamp",
+     "text": "BAYAR DULU",
+     "at": [
+      0,
+      -0.366,
+      0.52
+     ],
+     "size": [
+      0.85,
+      0.24
+     ],
+     "m": "#f4e6c8"
+    },
+    {
+     "s": "label",
+     "look": "digits",
+     "text": "0000",
+     "at": [
+      0.44,
+      -0.26,
+      1.12
+     ],
+     "size": [
+      0.36,
+      0.15
+     ]
+    },
+    {
+     "s": "label",
+     "look": "paper",
+     "text": "DISKON|50%",
+     "at": [
+      -0.28,
+      -0.06,
+      1.62
+     ],
+     "size": [
+      0.56,
+      0.5
+     ],
+     "step": 1,
+     "rot": [
+      0,
+      4,
+      0
+     ]
+    },
+    {
+     "s": "label",
+     "look": "paper",
+     "text": "GRATIS!|naik saja",
+     "at": [
+      0.2,
+      -0.1,
+      1.5
+     ],
+     "size": [
+      0.66,
+      0.54
+     ],
+     "step": 2,
+     "rot": [
+      0,
+      -6,
+      0
+     ],
+     "m": "#b8281e"
+    },
+    {
+     "s": "kit",
+     "kind": "cobweb",
+     "at": [
+      -0.56,
+      0.02,
+      1.86
+     ],
+     "size": 0.34
+    }
+   ]
+  },
+  "lemari": {
+   "build": [
+    {
+     "s": "box",
+     "m": "darkwood",
+     "at": [
+      0,
+      0.17,
+      1.05
+     ],
+     "size": [
+      1.56,
+      0.05,
+      2.1
+     ],
+     "plain": true
+    },
+    {
+     "s": "box",
+     "m": "wood",
+     "at": [
+      -0.78,
+      0,
+      1.05
+     ],
+     "size": [
+      0.06,
+      0.38,
+      2.1
+     ],
+     "plain": true
+    },
+    {
+     "s": "box",
+     "m": "wood",
+     "at": [
+      0.78,
+      0,
+      1.05
+     ],
+     "size": [
+      0.06,
+      0.38,
+      2.1
+     ],
+     "plain": true
+    },
+    {
+     "s": "box",
+     "m": "wood",
+     "at": [
+      0,
+      0,
+      2.12
+     ],
+     "size": [
+      1.72,
+      0.46,
+      0.08
+     ]
+    },
+    {
+     "s": "box",
+     "m": "wood",
+     "at": [
+      0,
+      0,
+      0.06
+     ],
+     "size": [
+      1.62,
+      0.42,
+      0.12
+     ]
+    },
+    {
+     "s": "box",
+     "m": "lightwood",
+     "at": [
+      0,
+      0,
+      0.55
+     ],
+     "size": [
+      1.5,
+      0.36,
+      0.04
+     ]
+    },
+    {
+     "s": "box",
+     "m": "lightwood",
+     "at": [
+      0,
+      0,
+      1.05
+     ],
+     "size": [
+      1.5,
+      0.36,
+      0.04
+     ]
+    },
+    {
+     "s": "box",
+     "m": "lightwood",
+     "at": [
+      0,
+      0,
+      1.55
+     ],
+     "size": [
+      1.5,
+      0.36,
+      0.04
+     ]
+    },
+    {
+     "s": "label",
+     "look": "board",
+     "text": "JEMBATAN BUATANKU",
+     "at": [
+      0,
+      -0.24,
+      1.9
+     ],
+     "size": [
+      1.34,
+      0.22
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "marble",
+     "at": [
+      -0.45,
+      0,
+      0.61
+     ],
+     "size": [
+      0.13,
+      0.08
+     ]
+    },
+    {
+     "s": "label",
+     "look": "brass",
+     "text": "KE-1",
+     "at": [
+      -0.45,
+      -0.185,
+      0.5499999999999999
+     ],
+     "size": [
+      0.2,
+      0.075
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "marble",
+     "at": [
+      0.02,
+      0,
+      0.61
+     ],
+     "size": [
+      0.13,
+      0.08
+     ]
+    },
+    {
+     "s": "label",
+     "look": "brass",
+     "text": "KE-2",
+     "at": [
+      0.02,
+      -0.185,
+      0.5499999999999999
+     ],
+     "size": [
+      0.2,
+      0.075
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "marble",
+     "at": [
+      0.48,
+      0,
+      0.61
+     ],
+     "size": [
+      0.13,
+      0.08
+     ]
+    },
+    {
+     "s": "label",
+     "look": "brass",
+     "text": "KE-3",
+     "at": [
+      0.48,
+      -0.185,
+      0.5499999999999999
+     ],
+     "size": [
+      0.2,
+      0.075
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "marble",
+     "at": [
+      -0.45,
+      0,
+      1.11
+     ],
+     "size": [
+      0.13,
+      0.08
+     ]
+    },
+    {
+     "s": "label",
+     "look": "brass",
+     "text": "KE-4",
+     "at": [
+      -0.45,
+      -0.185,
+      1.05
+     ],
+     "size": [
+      0.2,
+      0.075
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "marble",
+     "at": [
+      0.02,
+      0,
+      1.11
+     ],
+     "size": [
+      0.13,
+      0.08
+     ]
+    },
+    {
+     "s": "label",
+     "look": "brass",
+     "text": "KE-5",
+     "at": [
+      0.02,
+      -0.185,
+      1.05
+     ],
+     "size": [
+      0.2,
+      0.075
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "marble",
+     "at": [
+      0.48,
+      0,
+      1.11
+     ],
+     "size": [
+      0.13,
+      0.08
+     ]
+    },
+    {
+     "s": "label",
+     "look": "brass",
+     "text": "KE-6",
+     "at": [
+      0.48,
+      -0.185,
+      1.05
+     ],
+     "size": [
+      0.2,
+      0.075
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "cobweb",
+     "at": [
+      -0.74,
+      -0.1,
+      1.5
+     ],
+     "size": 0.42
+    },
+    {
+     "s": "kit",
+     "kind": "cobweb",
+     "at": [
+      -0.74,
+      -0.08,
+      1.0
+     ],
+     "size": 0.36
+    },
+    {
+     "s": "kit",
+     "kind": "cobweb",
+     "at": [
+      -0.2,
+      -0.12,
+      1.54
+     ],
+     "size": 0.22
+    },
+    {
+     "s": "label",
+     "look": "tag",
+     "text": "KOSONG",
+     "at": [
+      0.42,
+      -0.1,
+      1.28
+     ],
+     "size": [
+      0.26,
+      0.34
      ]
     }
    ]
   },
-  "tong": {
-   "kind": "barrel"
+  "rambu": {
+   "build": [
+    {
+     "s": "cyl",
+     "m": "wood",
+     "at": [
+      0,
+      0,
+      0.62
+     ],
+     "size": [
+      0.045,
+      1.24
+     ]
+    },
+    {
+     "s": "label",
+     "look": "board",
+     "text": "AWAS!|PAPAN RAPUH",
+     "at": [
+      0,
+      -0.06,
+      1.26
+     ],
+     "size": [
+      0.92,
+      0.5
+     ],
+     "bg": "#e8c84a",
+     "m": "#3a1f14"
+    },
+    {
+     "s": "kit",
+     "kind": "bolts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": 0.014,
+     "pts": [
+      [
+       0,
+       -0.1,
+       1.4
+      ],
+      [
+       0,
+       -0.1,
+       1.12
+      ]
+     ],
+     "n": 2
+    },
+    {
+     "s": "cyl",
+     "m": "wood",
+     "at": [
+      0,
+      0.02,
+      0.05
+     ],
+     "size": [
+      0.1,
+      0.1
+     ]
+    }
+   ]
+  },
+  "spanduk": {
+   "build": [
+    {
+     "s": "cyl",
+     "m": "wood",
+     "at": [
+      -3.5,
+      0,
+      2.3
+     ],
+     "size": [
+      0.07,
+      4.6
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "wood",
+     "at": [
+      3.5,
+      0,
+      2.3
+     ],
+     "size": [
+      0.07,
+      4.6
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "ball",
+     "at": [
+      -3.5,
+      0,
+      4.58
+     ],
+     "size": 0.22,
+     "m": "gold"
+    },
+    {
+     "s": "kit",
+     "kind": "ball",
+     "at": [
+      3.5,
+      0,
+      4.58
+     ],
+     "size": 0.22,
+     "m": "gold"
+    },
+    {
+     "s": "label",
+     "look": "banner",
+     "text": "HARI INI: UJI GAJAH!",
+     "at": [
+      0,
+      -0.05,
+      4.0
+     ],
+     "size": [
+      6.2,
+      0.95
+     ]
+    }
+   ]
+  },
+  "timbangan": {
+   "scale": 0.67,
+   "build": [
+    {
+     "s": "box",
+     "m": "wood",
+     "at": [
+      0,
+      0,
+      0.12
+     ],
+     "size": [
+      1.3,
+      0.5,
+      0.24
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "brass",
+     "at": [
+      0,
+      0,
+      1.0
+     ],
+     "size": [
+      0.06,
+      1.6
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "ball",
+     "at": [
+      0,
+      0,
+      2.12
+     ],
+     "size": 0.16,
+     "m": "gold"
+    },
+    {
+     "s": "label",
+     "look": "brass",
+     "text": "TIMBANGAN|KOTA",
+     "at": [
+      0,
+      -0.26,
+      0.13
+     ],
+     "size": [
+      0.6,
+      0.16
+     ]
+    },
+    {
+     "s": "box",
+     "m": "brass",
+     "at": [
+      0,
+      0,
+      2.1
+     ],
+     "size": [
+      1.9,
+      0.07,
+      0.07
+     ],
+     "group": "lengan",
+     "move": {
+      "turn": [
+       0,
+       13,
+       0
+      ],
+      "pivot": [
+       0,
+       0,
+       2.1
+      ],
+      "time": 0.8
+     }
+    },
+    {
+     "s": "ball",
+     "m": "#8d8798",
+     "at": [
+      -0.72,
+      0,
+      1.66
+     ],
+     "size": [
+      0.24,
+      0.17,
+      0.19
+     ],
+     "group": "lengan"
+    },
+    {
+     "s": "ball",
+     "m": "#8d8798",
+     "at": [
+      -0.98,
+      0,
+      1.74
+     ],
+     "size": [
+      0.14,
+      0.12,
+      0.14
+     ],
+     "group": "lengan"
+    },
+    {
+     "s": "tube",
+     "m": "#8d8798",
+     "pts": [
+      [
+       -1.08,
+       0,
+       1.74
+      ],
+      [
+       -1.18,
+       0,
+       1.62
+      ],
+      [
+       -1.16,
+       0,
+       1.5
+      ],
+      [
+       -1.22,
+       0,
+       1.46
+      ]
+     ],
+     "r": 0.035,
+     "group": "lengan"
+    },
+    {
+     "s": "cyl",
+     "m": "#8d8798",
+     "at": [
+      -0.86,
+      -0.09,
+      1.47
+     ],
+     "size": [
+      0.05,
+      0.18
+     ],
+     "plain": true,
+     "group": "lengan"
+    },
+    {
+     "s": "cyl",
+     "m": "#8d8798",
+     "at": [
+      -0.86,
+      0.09,
+      1.47
+     ],
+     "size": [
+      0.05,
+      0.18
+     ],
+     "plain": true,
+     "group": "lengan"
+    },
+    {
+     "s": "cyl",
+     "m": "#8d8798",
+     "at": [
+      -0.58,
+      -0.09,
+      1.47
+     ],
+     "size": [
+      0.05,
+      0.18
+     ],
+     "plain": true,
+     "group": "lengan"
+    },
+    {
+     "s": "cyl",
+     "m": "#8d8798",
+     "at": [
+      -0.58,
+      0.09,
+      1.47
+     ],
+     "size": [
+      0.05,
+      0.18
+     ],
+     "plain": true,
+     "group": "lengan"
+    },
+    {
+     "s": "ball",
+     "m": "#a79fb0",
+     "at": [
+      -0.9,
+      -0.13,
+      1.76
+     ],
+     "size": [
+      0.03,
+      0.1,
+      0.12
+     ],
+     "group": "lengan"
+    },
+    {
+     "s": "cyl",
+     "m": "#2f5d48",
+     "at": [
+      0.64,
+      0,
+      1.66
+     ],
+     "size": [
+      0.14,
+      0.56
+     ],
+     "rot": [
+      0,
+      90,
+      0
+     ],
+     "plain": true,
+     "group": "lengan"
+    },
+    {
+     "s": "box",
+     "m": "#7a2f2a",
+     "at": [
+      1.0,
+      0,
+      1.72
+     ],
+     "size": [
+      0.26,
+      0.3,
+      0.38
+     ],
+     "plain": true,
+     "group": "lengan"
+    },
+    {
+     "s": "cyl",
+     "m": "dark",
+     "at": [
+      0.44,
+      0,
+      1.86
+     ],
+     "size": [
+      0.05,
+      0.2
+     ],
+     "plain": true,
+     "group": "lengan"
+    },
+    {
+     "s": "box",
+     "m": "dark",
+     "at": [
+      0.74,
+      0,
+      1.49
+     ],
+     "size": [
+      0.82,
+      0.3,
+      0.06
+     ],
+     "plain": true,
+     "group": "lengan"
+    },
+    {
+     "s": "kit",
+     "kind": "wheel",
+     "at": [
+      0.48,
+      -0.17,
+      1.45
+     ],
+     "size": 0.2,
+     "m": "#b5432e",
+     "n": 6,
+     "group": "lengan"
+    },
+    {
+     "s": "kit",
+     "kind": "wheel",
+     "at": [
+      0.72,
+      -0.17,
+      1.45
+     ],
+     "size": 0.2,
+     "m": "#b5432e",
+     "n": 6,
+     "group": "lengan"
+    },
+    {
+     "s": "kit",
+     "kind": "wheel",
+     "at": [
+      0.98,
+      -0.17,
+      1.45
+     ],
+     "size": 0.2,
+     "m": "#b5432e",
+     "n": 6,
+     "group": "lengan"
+    },
+    {
+     "s": "tube",
+     "m": "brass",
+     "pts": [
+      [
+       -0.85,
+       0,
+       2.08
+      ],
+      [
+       -1.15,
+       0,
+       1.4
+      ]
+     ],
+     "r": 0.012,
+     "group": "lengan"
+    },
+    {
+     "s": "tube",
+     "m": "brass",
+     "pts": [
+      [
+       -0.85,
+       0,
+       2.08
+      ],
+      [
+       -0.55,
+       0,
+       1.4
+      ]
+     ],
+     "r": 0.012,
+     "group": "lengan"
+    },
+    {
+     "s": "tube",
+     "m": "brass",
+     "pts": [
+      [
+       0.8,
+       0,
+       2.08
+      ],
+      [
+       0.5,
+       0,
+       1.4
+      ]
+     ],
+     "r": 0.012,
+     "group": "lengan"
+    },
+    {
+     "s": "tube",
+     "m": "brass",
+     "pts": [
+      [
+       0.8,
+       0,
+       2.08
+      ],
+      [
+       1.1,
+       0,
+       1.4
+      ]
+     ],
+     "r": 0.012,
+     "group": "lengan"
+    },
+    {
+     "s": "cyl",
+     "m": "brass",
+     "at": [
+      -0.85,
+      0,
+      1.37
+     ],
+     "size": [
+      0.34,
+      0.035
+     ],
+     "plain": true,
+     "group": "lengan"
+    },
+    {
+     "s": "cyl",
+     "m": "brass",
+     "at": [
+      0.8,
+      0,
+      1.37
+     ],
+     "size": [
+      0.46,
+      0.035
+     ],
+     "plain": true,
+     "group": "lengan"
+    },
+    {
+     "s": "label",
+     "look": "tag",
+     "text": "GAJAH",
+     "at": [
+      -0.85,
+      -0.34,
+      1.19
+     ],
+     "size": [
+      0.52,
+      0.26
+     ],
+     "group": "lengan"
+    },
+    {
+     "s": "label",
+     "look": "tag",
+     "text": "1 LOKO",
+     "at": [
+      0.8,
+      -0.46,
+      1.19
+     ],
+     "size": [
+      0.54,
+      0.27
+     ],
+     "group": "lengan"
+    }
+   ]
+  },
+  "kalender": {
+   "build": [
+    {
+     "s": "cyl",
+     "m": "wood",
+     "at": [
+      0,
+      0.05,
+      0.55
+     ],
+     "size": [
+      0.06,
+      1.1
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "wood",
+     "at": [
+      0,
+      0.05,
+      0.05
+     ],
+     "size": [
+      0.22,
+      0.1
+     ]
+    },
+    {
+     "s": "box",
+     "m": "wood",
+     "at": [
+      0,
+      0.04,
+      1.62
+     ],
+     "size": [
+      1.1,
+      0.06,
+      1.3
+     ]
+    },
+    {
+     "s": "label",
+     "look": "calendar",
+     "text": "JUNI|14",
+     "at": [
+      0,
+      -0.02,
+      1.62
+     ],
+     "size": [
+      0.92,
+      1.1
+     ],
+     "m": "#2f6f62"
+    },
+    {
+     "s": "label",
+     "look": "calendar",
+     "text": "JULI|2",
+     "at": [
+      0,
+      -0.07,
+      1.62
+     ],
+     "size": [
+      0.92,
+      1.1
+     ],
+     "step": 1
+    },
+    {
+     "s": "kit",
+     "kind": "bolts",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "size": 0.018,
+     "pts": [
+      [
+       -0.48,
+       0,
+       2.22
+      ],
+      [
+       0.48,
+       0,
+       2.22
+      ]
+     ],
+     "n": 5
+    },
+    {
+     "s": "label",
+     "look": "sticker",
+     "text": "",
+     "at": [
+      0.5,
+      -0.09,
+      1.1
+     ],
+     "size": [
+      0.26,
+      0.26
+     ],
+     "icon": "🐘"
+    }
+   ]
+  },
+  "alat_ukur": {
+   "build": [
+    {
+     "s": "tube",
+     "m": "wood",
+     "pts": [
+      [
+       0,
+       0,
+       1.0
+      ],
+      [
+       -0.42,
+       -0.2,
+       0
+      ]
+     ],
+     "r": 0.03
+    },
+    {
+     "s": "tube",
+     "m": "wood",
+     "pts": [
+      [
+       0,
+       0,
+       1.0
+      ],
+      [
+       0.42,
+       -0.2,
+       0
+      ]
+     ],
+     "r": 0.03
+    },
+    {
+     "s": "tube",
+     "m": "wood",
+     "pts": [
+      [
+       0,
+       0,
+       1.0
+      ],
+      [
+       0,
+       0.45,
+       0
+      ]
+     ],
+     "r": 0.03
+    },
+    {
+     "s": "box",
+     "m": "brass",
+     "at": [
+      0,
+      0,
+      1.12
+     ],
+     "size": [
+      0.5,
+      0.2,
+      0.26
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "gauge",
+     "at": [
+      0,
+      -0.13,
+      1.56
+     ],
+     "size": 0.62,
+     "text": "0|5|10|15|20",
+     "name": "GESER (CM)",
+     "value": 0
+    },
+    {
+     "s": "label",
+     "look": "digits",
+     "text": "0 CM",
+     "at": [
+      0,
+      -0.12,
+      1.12
+     ],
+     "size": [
+      0.4,
+      0.17
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "brass",
+     "at": [
+      0,
+      0,
+      1.3
+     ],
+     "size": [
+      0.04,
+      0.16
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "level",
+     "at": [
+      0.36,
+      -0.02,
+      1.15
+     ],
+     "size": 0.3,
+     "m": "#7ad06a",
+     "value": 0.5
+    }
+   ]
   }
  },
  "places": {
@@ -547,16 +2229,16 @@
    "stage": {
     "insinyur": {
      "at": [
-      -0.45,
-      1.25
+      -0.66,
+      1.0
      ]
     },
-    "model": {
+    "lemari": {
      "at": [
-      0.15,
-      0.1
+      0.86,
+      1.5
      ],
-     "turn": -12
+     "turn": -8
     }
    }
   },
@@ -570,11 +2252,12 @@
       0
      ]
     },
-    "uang": {
+    "loket": {
      "at": [
-      1.0,
+      1.15,
       -0.1
-     ]
+     ],
+     "turn": -6
     },
     "insinyur": {
      "at": [
@@ -687,6 +2370,13 @@
       1.9,
       0.6
      ]
+    },
+    "loket": {
+     "at": [
+      -3.5,
+      1.6
+     ],
+     "turn": 10
     }
    }
   },
@@ -715,10 +2405,25 @@
     },
     "papan_rapuh": {
      "at": [
-      1.7,
+      1.5,
       0.5
      ],
      "turn": 72
+    },
+    "rambu": {
+     "at": [
+      2.9,
+      1.1
+     ],
+     "turn": -10
+    },
+    "ayam": {
+     "at": [
+      1.4,
+      0.45,
+      0.52
+     ],
+     "face": "left"
     }
    }
   },
@@ -792,6 +2497,12 @@
      "do": "look",
      "look": "gajah",
      "feel": "curious"
+    },
+    "spanduk": {
+     "at": [
+      0,
+      10.4
+     ]
     }
    }
   },
@@ -812,6 +2523,13 @@
       23
      ],
      "turn": 0
+    },
+    "kalender": {
+     "at": [
+      0,
+      1.2
+     ],
+     "turn": -6
     }
    }
   },
@@ -821,14 +2539,15 @@
    "stage": {
     "telur": {
      "at": [
-      0.55,
+      0.62,
       0.3
-     ]
+     ],
+     "turn": -6
     },
     "insinyur": {
      "at": [
-      -0.75,
-      0.35
+      -0.95,
+      0.45
      ]
     }
    }
@@ -839,15 +2558,16 @@
    "stage": {
     "juragan": {
      "at": [
-      -0.5,
+      -0.75,
       0
      ]
     },
-    "tong": {
+    "loket_sepi": {
      "at": [
-      1.2,
-      0.5
-     ]
+      0.95,
+      0.35
+     ],
+     "turn": -8
     },
     "feri": {
      "at": [
@@ -931,8 +2651,8 @@
        "feel": "proud"
       },
       "insinyur": {
-       "do": "shrug",
-       "feel": "tense"
+       "do": "cover_eyes",
+       "feel": "fear"
       }
      },
      "from_word": 4,
@@ -956,7 +2676,7 @@
        "feel": "calm"
       },
       "insinyur": {
-       "do": "peek",
+       "do": "gulp",
        "feel": "fear",
        "look": "down"
       }
@@ -1001,22 +2721,29 @@
       "type": "two",
       "on": [
        "insinyur",
-       "model"
+       "lemari"
       ]
      },
      "put": {
       "insinyur": {
        "do": [
         {
-         "act": "hips",
+         "act": "show",
+         "hold": {
+          "R": {
+           "kind": "plan",
+           "text": "JEMBATAN",
+           "icon": "🌉"
+          }
+         },
          "feel": "proud",
-         "look": "model"
+         "look": "camera"
         },
         {
-         "word": 3,
-         "act": "show",
-         "hold": "plan",
-         "feel": "calm"
+         "word": 4,
+         "act": "look",
+         "look": "lemari",
+         "feel": "tense"
         }
        ]
       }
@@ -1025,25 +2752,24 @@
     {
      "place": "kantor",
      "cam": {
-      "type": "insert",
-      "on": "model"
+      "type": "medium",
+      "on": "lemari",
+      "from": 4
      },
      "put": {
-      "model": {
+      "insinyur": {
        "do": [
         {
-         "act": "still"
+         "act": "scratch",
+         "feel": "tense",
+         "look": "lemari"
         },
         {
          "word": 8,
-         "act": "shake"
+         "act": "shrink",
+         "feel": "sad"
         }
        ]
-      },
-      "insinyur": {
-       "do": "scratch",
-       "feel": "tense",
-       "look": "model"
       }
      },
      "from_word": 5,
@@ -1051,7 +2777,7 @@
       {
        "kind": "stamp",
        "text": "0 JEMBATAN",
-       "on": "model",
+       "on": "lemari",
        "word": 8
       }
      ],
@@ -1090,6 +2816,12 @@
          "word": 2,
          "act": "laugh",
          "feel": "mocking"
+        },
+        {
+         "word": 3,
+         "act": "roll_laugh",
+         "feel": "mocking",
+         "toward": "left"
         }
        ]
       },
@@ -1110,13 +2842,17 @@
      "place": "dermaga",
      "cam": {
       "type": "push",
-      "on": "uang"
+      "on": "loket"
      },
      "put": {
-      "uang": {
+      "loket": {
        "do": [
         {
          "act": "still"
+        },
+        {
+         "word": 7,
+         "act": "write"
         },
         {
          "word": 9,
@@ -1125,21 +2861,28 @@
        ]
       },
       "juragan": {
-       "do": "beckon",
-       "feel": "greed",
-       "look": "uang"
+       "do": "walk",
+       "to": [
+        -2.15,
+        0.85
+       ],
+       "feel": "proud"
       }
      },
      "from_word": 5,
      "fx": [
       {
        "name": "coins",
-       "on": "uang",
+       "on": "loket",
        "word": 9,
-       "up": 1
+       "up": 0.6
       }
      ],
      "sfx": [
+      {
+       "name": "bell",
+       "word": 7
+      },
       {
        "name": "coins",
        "word": 9
@@ -1149,7 +2892,7 @@
       {
        "kind": "number",
        "text": "+1 PENUMPANG",
-       "on": "uang",
+       "on": "loket",
        "word": 7
       }
      ]
@@ -1164,30 +2907,39 @@
     {
      "place": "dermaga",
      "cam": {
-      "type": "close",
-      "on": "juragan"
+      "type": "two",
+      "on": [
+       "juragan",
+       "insinyur"
+      ]
      },
      "put": {
       "juragan": {
-       "do": "point",
-       "toward": "insinyur",
-       "feel": "mocking"
+       "do": [
+        {
+         "act": "in_face",
+         "with": "insinyur",
+         "word": 0,
+         "feel": "mocking"
+        }
+       ]
       },
       "insinyur": {
-       "do": "crossarms",
-       "feel": "deadpan",
-       "look": "juragan"
+       "hold": {
+        "R": {
+         "kind": "plan",
+         "text": "JEMBATAN",
+         "icon": "🌉"
+        }
+       }
       }
      }
     },
     {
      "place": "dermaga",
      "cam": {
-      "type": "over",
-      "on": [
-       "juragan",
-       "insinyur"
-      ]
+      "type": "close",
+      "on": "insinyur"
      },
      "put": {
       "juragan": {
@@ -1196,9 +2948,9 @@
        "look": "insinyur"
       },
       "insinyur": {
-       "do": "crossarms",
+       "do": "roll_eyes",
        "feel": "deadpan",
-       "look": "juragan"
+       "look": "camera"
       }
      },
      "from_word": 3
@@ -1249,6 +3001,22 @@
       ]
      },
      "put": {
+      "papan_hitung": {
+       "do": [
+        {
+         "word": 1,
+         "act": "write"
+        },
+        {
+         "word": 2,
+         "act": "write"
+        },
+        {
+         "word": 3,
+         "act": "write"
+        }
+       ]
+      },
       "insinyur": {
        "do": [
         {
@@ -1257,7 +3025,7 @@
          "look": "papan_hitung"
         },
         {
-         "word": 2,
+         "word": 3,
          "act": "point",
          "toward": "papan_hitung",
          "feel": "proud"
@@ -1293,8 +3061,17 @@
      },
      "put": {
       "ibu": {
-       "do": "sleep",
-       "feel": "calm"
+       "do": [
+        {
+         "act": "sleep",
+         "feel": "calm"
+        },
+        {
+         "word": 6,
+         "act": "yawn",
+         "feel": "calm"
+        }
+       ]
       },
       "kakek": {
        "do": "sleep",
@@ -1303,7 +3080,7 @@
       "bocah": {
        "do": [
         {
-         "act": "shrug",
+         "act": "roll_eyes",
          "feel": "deadpan"
         },
         {
@@ -1332,12 +3109,25 @@
     {
      "place": "gerbang",
      "cam": {
-      "type": "crash",
-      "on": "pengumuman"
+      "type": "medium",
+      "on": "pengumuman",
+      "from": -6
      },
      "put": {
+      "pengumuman": {
+       "do": [
+        {
+         "word": 1,
+         "act": "write"
+        },
+        {
+         "word": 2,
+         "act": "write"
+        }
+       ]
+      },
       "kakek": {
-       "do": "look",
+       "do": "double_take",
        "feel": "curious",
        "look": "pengumuman"
       },
@@ -1351,6 +3141,10 @@
       {
        "name": "wood",
        "word": 1
+      },
+      {
+       "name": "wood",
+       "word": 2
       }
      ]
     },
@@ -1407,8 +3201,8 @@
      },
      "put": {
       "juragan": {
-       "do": "thumbs",
-       "feel": "smug",
+       "do": "rub_hands",
+       "feel": "greed",
        "look": "camera"
       },
       "feri": {
@@ -1440,7 +3234,18 @@
       "insinyur": {
        "do": "read",
        "feel": "tense",
-       "hold": "book"
+       "hold": {
+        "R": {
+         "kind": "card",
+         "look": "board",
+         "text": "KEPERCAYAAN|KUNO",
+         "paper": "#6a2c3a",
+         "size": [
+          0.5,
+          0.62
+         ]
+        }
+       }
       }
      }
     },
@@ -1454,7 +3259,7 @@
       "insinyur": {
        "do": [
         {
-         "act": "panic",
+         "act": "eye_pop",
          "feel": "surprised"
         },
         {
@@ -1506,6 +3311,9 @@
         1.1
        ],
        "feel": "calm"
+      },
+      "ayam": {
+       "do": "peck"
       }
      },
      "frame": "film"
@@ -1520,6 +3328,35 @@
       "gajah": {
        "do": "feel_ground",
        "feel": "tense"
+      },
+      "papan_rapuh": {
+       "do": [
+        {
+         "act": "shake"
+        },
+        {
+         "word": 5,
+         "act": "break"
+        }
+       ]
+      },
+      "ayam": {
+       "do": [
+        {
+         "act": "look",
+         "feel": "fear"
+        },
+        {
+         "word": 5,
+         "act": "fly",
+         "feel": "fear",
+         "to": [
+          0.2,
+          -0.6,
+          1.4
+         ]
+        }
+       ]
       }
      },
      "from_word": 3,
@@ -1527,7 +3364,15 @@
      "sfx": [
       {
        "name": "creak",
-       "word": 6
+       "word": 4
+      },
+      {
+       "name": "wood",
+       "word": 5
+      },
+      {
+       "name": "bird",
+       "word": 5
       }
      ]
     },
@@ -1542,6 +3387,12 @@
        "do": "no",
        "feel": "deadpan",
        "look": "papan_rapuh"
+      },
+      "papan_rapuh": {
+       "do": "still"
+      },
+      "ayam": {
+       "do": "panic"
       }
      },
      "from_word": 6,
@@ -1552,7 +3403,8 @@
        "on": "gajah",
        "part": "head",
        "word": 8,
-       "size": 0.8
+       "size": 0.8,
+       "at": "top"
       }
      ]
     }
@@ -1647,7 +3499,7 @@
        "look": "gajah"
       },
       "juragan": {
-       "do": "crossarms",
+       "do": "rub_hands",
        "feel": "smug",
        "look": "gajah"
       }
@@ -1727,15 +3579,15 @@
      },
      "put": {
       "ibu": {
-       "do": "pray",
+       "do": "hold_breath",
        "feel": "fear"
       },
       "bocah": {
-       "do": "hide",
+       "do": "hold_breath",
        "feel": "fear"
       },
       "kakek": {
-       "do": "shiver",
+       "do": "hold_breath",
        "feel": "fear"
       },
       "juragan": {
@@ -1743,8 +3595,13 @@
        "feel": "curious",
        "look": "gajah"
       },
+      "insinyur": {
+       "do": "hold_breath",
+       "feel": "tense",
+       "look": "gajah"
+      },
       "crowd_kiri": {
-       "do": "pray",
+       "do": "hold_breath",
        "feel": "fear"
       },
       "crowd_kanan": {
@@ -1752,26 +3609,11 @@
        "feel": "fear"
       }
      },
-     "from_word": 5
-    },
-    {
-     "place": "jembatan_ramai",
-     "cam": {
-      "type": "close",
-      "on": "insinyur"
-     },
-     "put": {
-      "insinyur": {
-       "do": "pray",
-       "feel": "tense",
-       "look": "gajah"
-      }
-     },
-     "from_word": 8,
+     "from_word": 5,
      "sfx": [
       {
        "name": "heartbeat",
-       "word": 8
+       "word": 7
       }
      ]
     }
@@ -1788,7 +3630,7 @@
       "type": "insert",
       "on": "gajah",
       "part": "feet",
-      "from": -52
+      "from": 28
      },
      "put": {
       "gajah": {
@@ -1851,12 +3693,21 @@
        "feel": "excited"
       },
       "kakek": {
-       "do": "cheer",
+       "do": "mind_blown",
        "feel": "excited"
       },
       "juragan": {
-       "do": "facepalm",
-       "feel": "sad"
+       "do": [
+        {
+         "act": "jaw_drop",
+         "feel": "surprised"
+        },
+        {
+         "word": 5,
+         "act": "rage",
+         "feel": "angry"
+        }
+       ]
       },
       "crowd_kiri": {
        "do": "cheer",
@@ -1885,13 +3736,9 @@
     {
      "place": "jembatan_ramai",
      "cam": {
-      "type": "crane",
-      "on": [
-       "ibu",
-       "bocah",
-       "kakek",
-       "gajah"
-      ]
+      "type": "medium",
+      "on": "juragan",
+      "from": -30
      },
      "put": {
       "ibu": {
@@ -1911,8 +3758,8 @@
        "feel": "triumphant"
       },
       "juragan": {
-       "do": "cry",
-       "feel": "sad"
+       "do": "rage",
+       "feel": "angry"
       },
       "gajah": {
        "do": "cheer",
@@ -1943,49 +3790,85 @@
       {
        "name": "applause",
        "word": 1
+      },
+      {
+       "name": "steam",
+       "word": 1
       }
      ]
     },
     {
      "place": "kantor",
      "cam": {
-      "type": "medium",
-      "on": "insinyur"
+      "type": "two",
+      "on": [
+       "insinyur",
+       "timbangan"
+      ],
+      "from": 3
      },
      "put": {
+      "lemari": {
+       "hidden": true
+      },
+      "timbangan": {
+       "at": [
+        0,
+        0.5
+       ],
+       "turn": 0,
+       "do": [
+        {
+         "act": "still"
+        },
+        {
+         "word": 6,
+         "act": "move",
+         "part": "lengan"
+        }
+       ]
+      },
       "insinyur": {
+       "at": [
+        0.05,
+        1.35
+       ],
        "do": [
         {
          "act": "shrug",
          "feel": "sarcastic"
         },
         {
-         "word": 8,
-         "act": "point",
-         "toward": "up",
+         "word": 6,
+         "act": "roll_eyes",
          "feel": "deadpan"
         }
        ],
        "look": "camera"
       }
      },
-     "from_word": 3,
+     "from_word": 2,
      "marks": [
       {
-       "kind": "bars",
-       "on": "insinyur",
-       "word": 4,
-       "bars": [
-        [
-         "GAJAH",
-         0.14
-        ],
-        [
-         "LOKO",
-         1
-        ]
+       "kind": "arrow",
+       "on": [
+        0.56,
+        0.3,
+        1.36
        ],
-       "size": 1.15
+       "dir": "down",
+       "word": 8,
+       "size": 0.7
+      }
+     ],
+     "sfx": [
+      {
+       "name": "metal",
+       "word": 6
+      },
+      {
+       "name": "thud",
+       "word": 7
       }
      ]
     }
@@ -1999,30 +3882,41 @@
     {
      "place": "jembatan_senja",
      "cam": {
-      "type": "ground",
-      "on": "lok_kiri",
-      "from": 14
+      "type": "insert",
+      "on": "kalender",
+      "from": -10
      },
      "put": {
+      "kalender": {
+       "do": [
+        {
+         "act": "still"
+        },
+        {
+         "word": 2,
+         "act": "write"
+        }
+       ]
+      },
       "lok_kiri": {
        "do": "drive",
        "to": [
         -1.75,
-        10.5
+        13.5
        ]
       },
       "lok_kanan": {
        "do": "drive",
        "to": [
         1.75,
-        15
+        18
        ]
       }
      },
      "sfx": [
       {
-       "name": "train",
-       "word": 0
+       "name": "swish",
+       "word": 2
       }
      ]
     },
@@ -2033,11 +3927,14 @@
       "on": "lok_kanan"
      },
      "put": {
+      "kalender": {
+       "hidden": true
+      },
       "lok_kiri": {
        "do": "drive",
        "to": [
         -1.75,
-        7.5
+        8.5
        ]
       },
       "lok_kanan": {
@@ -2048,11 +3945,24 @@
        ]
       }
      },
-     "from_word": 3,
+     "from_word": 5,
+     "marks": [
+      {
+       "kind": "number",
+       "text": "14",
+       "on": "lok_kanan",
+       "word": 6,
+       "size": 1.5
+      }
+     ],
      "sfx": [
       {
+       "name": "train",
+       "word": 5
+      },
+      {
        "name": "whistle",
-       "word": 4
+       "word": 6
       }
      ]
     },
@@ -2067,6 +3977,9 @@
       "from": 10
      },
      "put": {
+      "kalender": {
+       "hidden": true
+      },
       "lok_kiri": {
        "do": "drive",
        "to": [
@@ -2082,16 +3995,7 @@
        ]
       }
      },
-     "from_word": 6,
-     "marks": [
-      {
-       "kind": "number",
-       "text": "14",
-       "on": "lok_kiri",
-       "word": 6,
-       "size": 1.5
-      }
-     ],
+     "from_word": 8,
      "sfx": [
       {
        "name": "steam",
@@ -2119,7 +4023,17 @@
          "act": "still"
         },
         {
-         "word": 3,
+         "word": 1,
+         "act": "open"
+        },
+        {
+         "word": 1,
+         "act": "fill",
+         "value": 0.92,
+         "time": 1.3
+        },
+        {
+         "word": 5,
          "act": "shake"
         }
        ]
@@ -2134,12 +4048,21 @@
       {
        "kind": "arrow",
        "on": "telur",
+       "part": [
+        0,
+        0,
+        1.95
+       ],
        "dir": "down",
        "word": 4,
-       "size": 0.9
+       "size": 0.7
       }
      ],
      "sfx": [
+      {
+       "name": "metal",
+       "word": 1
+      },
       {
        "name": "creak",
        "word": 3
@@ -2156,6 +4079,17 @@
       ]
      },
      "put": {
+      "telur": {
+       "do": [
+        {
+         "act": "shake"
+        },
+        {
+         "word": 7,
+         "act": "still"
+        }
+       ]
+      },
       "insinyur": {
        "do": [
         {
@@ -2165,8 +4099,8 @@
         },
         {
          "word": 7,
-         "act": "thumbs",
-         "feel": "proud"
+         "act": "wipe_brow",
+         "feel": "relieved"
         }
        ]
       }
@@ -2199,6 +4133,9 @@
       "from": -20
      },
      "put": {
+      "kalender": {
+       "hidden": true
+      },
       "lok_kiri": {
        "do": "still"
       },
@@ -2246,13 +4183,29 @@
     {
      "place": "jembatan_senja",
      "cam": {
-      "type": "top",
-      "on": [
-       "lok_kiri",
-       "lok_kanan"
-      ]
+      "type": "insert",
+      "on": "alat_ukur",
+      "from": 8
      },
      "put": {
+      "kalender": {
+       "hidden": true
+      },
+      "alat_ukur": {
+       "at": [
+        0,
+        0.2
+       ],
+       "do": [
+        {
+         "act": "still"
+        },
+        {
+         "word": 1,
+         "act": "shake"
+        }
+       ]
+      },
       "lok_kiri": {
        "do": "still"
       },
@@ -2262,25 +4215,40 @@
      },
      "marks": [
       {
-       "kind": "label",
-       "text": "GESER: 0 CM",
-       "on": [
+       "kind": "circle",
+       "on": "alat_ukur",
+       "part": [
         0,
-        3,
-        3.2
+        -0.2,
+        1.12
        ],
        "word": 1,
-       "size": 1.3
+       "size": 0.9
       }
      ]
     },
     {
      "place": "dermaga_sepi",
      "cam": {
-      "type": "medium",
-      "on": "juragan"
+      "type": "two",
+      "on": [
+       "juragan",
+       "loket_sepi"
+      ]
      },
      "put": {
+      "loket_sepi": {
+       "do": [
+        {
+         "word": 3,
+         "act": "write"
+        },
+        {
+         "word": 5,
+         "act": "write"
+        }
+       ]
+      },
       "juragan": {
        "do": [
         {
@@ -2289,8 +4257,8 @@
          "look": "feri"
         },
         {
-         "word": 6,
-         "act": "facepalm",
+         "word": 4,
+         "act": "melt",
          "feel": "sad"
         }
        ]
@@ -2301,6 +4269,10 @@
      },
      "from_word": 3,
      "sfx": [
+      {
+       "name": "wood",
+       "word": 4
+      },
       {
        "name": "bird",
        "word": 6
@@ -2337,21 +4309,58 @@
      },
      "put": {
       "juragan": {
-       "do": "talk",
-       "feel": "relieved",
-       "look": "insinyur"
+       "do": [
+        {
+         "act": "talk",
+         "feel": "relieved",
+         "look": "insinyur"
+        },
+        {
+         "word": 2,
+         "act": "blush",
+         "feel": "relieved"
+        }
+       ]
       },
       "insinyur": {
-       "do": "sip",
-       "feel": "deadpan",
-       "look": "juragan"
+       "hold": {
+        "R": "mug"
+       },
+       "do": [
+        {
+         "act": "sip",
+         "feel": "deadpan",
+         "look": "juragan"
+        },
+        {
+         "word": 1,
+         "act": "spit_take",
+         "feel": "surprised",
+         "toward": "juragan"
+        }
+       ]
       },
       "gajah": {
        "do": "look",
        "feel": "curious",
        "look": "juragan"
       }
-     }
+     },
+     "marks": [
+      {
+       "kind": "thought",
+       "text": "⛴️",
+       "on": "juragan",
+       "word": 1,
+       "until_word": 3
+      }
+     ],
+     "sfx": [
+      {
+       "name": "splash",
+       "word": 4
+      }
+     ]
     },
     {
      "place": "akhir",
@@ -2368,7 +4377,7 @@
          "look": "juragan"
         },
         {
-         "word": 4,
+         "word": 5,
          "act": "no",
          "feel": "deadpan"
         }
@@ -2384,20 +4393,20 @@
        "feel": "deadpan"
       }
      },
-     "from_word": 2,
+     "from_word": 4,
      "marks": [
       {
        "kind": "question",
        "text": "?!",
        "on": "gajah",
        "part": "head",
-       "word": 3
+       "word": 4
       }
      ],
      "sfx": [
       {
        "name": "elephant",
-       "word": 4
+       "word": 5
       }
      ]
     }
@@ -2433,13 +4442,13 @@
    "shot": {
     "place": "jembatan",
     "cam": {
-     "type": "medium",
+     "type": "close",
      "on": "insinyur"
     },
     "put": {
      "insinyur": {
       "at": [
-       -0.55,
+       -0.9,
        0
       ],
       "do": "panic",
@@ -2447,12 +4456,13 @@
      },
      "gajah": {
       "at": [
-       -0.75,
-       2.6
+       1.7,
+       2.3
       ],
       "do": "look",
+      "look": "insinyur",
       "feel": "sarcastic",
-      "face": "right"
+      "face": "left"
      }
     }
    }

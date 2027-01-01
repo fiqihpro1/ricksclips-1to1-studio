@@ -22,7 +22,7 @@ def browser():
 
 class Session:
     """with Session(job, on_frame=f, on_file=g) as s: s.wait(seconds)"""
-    def __init__(s, job, on_frame=None, on_file=None, on_json=None, quiet=False, show=False): s.job, s.on_frame, s.on_file, s.on_json, s.quiet, s.show = job, on_frame, on_file, on_json, quiet, show; s.done = threading.Event(); s.result = None; s.error = ""; s.beat = time.time(); s.lines = []; s.closing = False
+    def __init__(s, job, on_frame=None, on_file=None, on_json=None, quiet=False, show=False): s.job, s.on_frame, s.on_file, s.on_json, s.quiet, s.show = job, on_frame, on_file, on_json, quiet, show; s.done = threading.Event(); s.result = None; s.error = ""; s.beat = time.time(); s.lines = []; s.gone = []; s.closing = False
 
     def serve(s):
         """Only the web server: the preview opens in the person's own browser."""
@@ -38,7 +38,9 @@ class Session:
                 if p == "job": return self._send(200, json.dumps(me.job).encode(), TYPES[".json"])
                 if p in ("", "index.html"): p = "engine/index.html"
                 k, _, q = p.partition("/"); base = roots.get(k); f = (base / q).resolve() if base else None
-                if not f or not f.is_file() or not str(f).startswith(str(base.resolve())): return self._send(404)
+                if not f or not f.is_file() or not str(f).startswith(str(base.resolve())):
+                    if p != "favicon.ico": me.gone.append(p)
+                    return self._send(404)
                 self._send(200, f.read_bytes(), TYPES.get(f.suffix.lower(), "application/octet-stream"))
             def do_POST(self):
                 u = urllib.parse.urlparse(self.path); q = dict(urllib.parse.parse_qsl(u.query)); b = self.rfile.read(int(self.headers.get("Content-Length", 0))); me.beat = time.time(); out = b""
@@ -75,7 +77,7 @@ class Session:
             if s.p.poll() is not None: s.error = s.error or f"the browser stopped (code {s.p.returncode})"; break
             if time.time() - s.beat > idle: s.error = f"no sign of life from the renderer for {idle} s"; break
             if time.time() - t0 > seconds: s.error = "time limit"; break
-        if s.error: raise RuntimeError(s.error[:3000])
+        if s.error: raise RuntimeError(s.error[:3000] + ("\nMissing files (get the whole repository again): " + ", ".join(sorted(set(s.gone))[:6]) if s.gone else ""))
         return s.result
 
     def __exit__(s, *a):

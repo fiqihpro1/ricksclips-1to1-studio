@@ -40,11 +40,25 @@ Words of a line are counted from 0. Almost everything can wait for its word.
 ```
 
 - **A new picture every 1.3 to 2.5 seconds.** Two or three shots per line; the later ones start on `from_word`.
-- **Stay in one place for two or three shots.** Then the camera flies through the set from person to person, like the reference channels. A new place is reached by a fast whip with motion blur.
+- **Stay in one place for two or three shots.** Then the camera flies through the set from person to person, like the reference channels. A new place is reached by a dissolve or by a fast whip with motion blur; `"move": "melt"`, `"whip"` or `"cut"` in `cam` decides it yourself.
+- **What the voice names must be in the picture.** `check` lists every named thing that nobody can see. Put it in a hand, on the stage, on a label or in a mark.
 - **Show what is said, on the word that says it:** an action with `word`, a mark, an effect, or the next shot. At least two thirds of the lines need this.
 - `do` is one action or a list. Everybody breathes, blinks, looks at the speaker and turns to the lens without being told.
 - `look` and `toward`: a name, or `left right up down camera back away`. Looking at the camera is a joke; use it for deadpan and smug moments.
-- `hold`: something in the hand, for example `"hold": "lantern"` or `{"L": "map", "R": "pen"}`.
+- `hold`: something in the hand, for example `"hold": "lantern"` or `{"L": "map", "R": "pen"}`. It can carry print: `{"R": {"kind": "news", "text": "JEMBATAN ROBOH|Seluruh kota panik", "icon": "🐘"}}`. With print: `news paper letter sign clipboard map plan box tablet phone card`; a `card` takes any label `look` and a `size`.
+
+## Movement jokes
+
+Gestures such as `hips` or `nod` keep people alive. A joke is what viewers remember. Use three to six in a Short, each on the word it belongs to, never twice the same one.
+
+- **Alone:** `rage` (the face turns purple, steam from the ears), `jaw_drop`, `eye_pop`, `double_take`, `spit_take`, `slip`, `zip` (gone in a cloud of dust) and `zip_in`, `frozen`, `sooty` (after a blast), `blush`, `sick`, `shrink` (from shame), `tower` (from pride), `puff_up`, `squash`, `melt`, `roll_laugh`, `mind_blown`, `bonk`, `sneeze`, `flex`, `rub_hands`, `chef_kiss`, `tip_hat`, `cover_eyes`, `zip_lips`, `tap_foot`, `gulp`, `toss` and more.
+- **With somebody:** `{"act": "slap", "with": "juragan", "word": 6}`. Also `shove high_five handshake hug pat poke hit_head whisper_to in_face clink give snatch tug dance_with`. The one who acts walks up by himself and arrives on the word, and the other one answers by himself. Write an action for the other one only when the answer must be a special one.
+- `throw` with `"with"` and `"item": "egg"` really flies. He catches it if he has the action `catch`; otherwise it hits his head. `pull` with `"with"` draws a rope.
+
+```json
+"put": {"juragan": {"do": [{"act": "laugh", "feel": "mocking"}, {"word": 7, "act": "jaw_drop"}]},
+        "insinyur": {"do": [{"act": "stand"}, {"word": 4, "act": "snatch", "with": "juragan", "item": "moneybag"}]}}
+```
 
 ## Places keep their people
 
@@ -82,14 +96,28 @@ Words of a line are counted from 0. Almost everything can wait for its word.
 
 `plans/used_assets.json` remembers every finished episode. `check` refuses a person or animal with the same shape and colours as any earlier one, and a vehicle or a place (with the same time of day) from the last 12 episodes. Let the story choose: a tale from a desert caravan needs other people, animals and things than one from a submarine. People differ most by `hat`, `hair`, `top`, `girth` (0.85 to 1.3), `legs` (short, normal, long) and `size`.
 
-When the kind you need does not exist, describe it with `build`: a list of simple parts. Metres, z up, the front faces -y.
+## Things made for this story
+
+The reference videos never stay with stock things. Each has a few that exist only there: a fuel gauge next to an envelope that says WINTER BONUS, a tank with 950 L on a plate, a newspaper with the town's own headline. Make at least two or three. Describe them with `build`: a list of parts in metres, z up, the front faces -y. Large plain boxes get boards, rivets or a pressed panel by themselves.
 
 ```json
-"mesin_kopi": {"build": [
-  {"s": "box", "size": [0.9, 0.6, 1.1], "at": [0, 0, 0.55], "m": "#8a3b2e", "bev": 0.06},
-  {"s": "cyl", "size": [0.18, 0.5], "at": [0, -0.2, 1.3], "m": "metal"},
-  {"s": "tube", "pts": [[0.3, -0.3, 0.8], [0.3, -0.55, 0.8], [0.3, -0.55, 0.6]], "r": 0.03, "m": "metal"},
-  {"s": "ball", "size": [0.08, 0.08, 0.08], "at": [-0.3, -0.34, 0.9], "m": "red"}]}
+"tangki": {"build": [
+  {"s": "kit", "kind": "tank", "size": [0.9, 1.5], "at": [0, 0, 0]},
+  {"s": "kit", "kind": "gauge", "size": 0.34, "at": [-0.16, -0.47, 1.15], "name": "TEKANAN"},
+  {"s": "label", "look": "plate", "text": "950 L", "size": [0.34, 0.16], "at": [-0.16, -0.46, 0.78]},
+  {"s": "kit", "kind": "valve", "size": 0.3, "at": [0.05, -0.5, 0.42]},
+  {"s": "label", "look": "brass", "text": "BUANG", "size": [0.26, 0.09], "at": [0, -0.47, 0.62]}]},
+"peti": {"build": [
+  {"s": "box", "m": "wood", "size": [1.2, 0.7, 0.6], "at": [0, 0, 0.3]},
+  {"s": "box", "m": "darkwood", "size": [1.24, 0.74, 0.1], "at": [0, 0, 0.66], "group": "tutup", "move": {"lid": 78, "on": "open"}},
+  {"s": "kit", "kind": "money", "size": 0.3, "at": [0, 0, 0.5]},
+  {"s": "label", "look": "stamp", "text": "RAHASIA", "size": [0.7, 0.22], "at": [0, -0.37, 0.28]}]}
 ```
 
-`size` is [x, y, z] for box and ball, [radius, height, top radius] for cyl and cone, [radius, width] for wheel. `rot` is in degrees. `m` is body, trim, dark, glass, metal, wood, light, glow, tire, white, red, yellow, blue, green, stone, or any "#rrggbb". Objects with writing take `text` (sign, chalkboard, gravestone) or `lines` (poster: three short lines, plus `icon`).
+- **Shapes:** `box` [x, y, z], `cyl` and `cone` [radius, height, top radius], `ball` [x, y, z], `dome` [radius, height], `capsule` [radius, length], `torus` [radius, thickness], `arch` and `wedge` [x, y, z], `wheel` [radius], `tube` with `pts` and `r`, `plate` with `pts` [[x, z], ...]. `rot` is in degrees. `m` is body, trim, glass, a surface from the list (wood, brick, copper, brass, steel, canvas, marble ...) or "#rrggbb".
+- **`label`** is anything with writing. `text` lines are separated by `|`, `icon` is an emoji, `m` the colour of the letters, `bg` the ground. Looks: plate brass board paper note envelope poster news ticket tag chalk paint neon screen digits warning sticker stamp calendar banner tin dial map plan.
+- **`kit`** is a ready piece that works: gauge thermometer level valve lever button fan gear propeller spring clock pipe hose chain bolts vent padlock door drawer window lamp bulb face (eyes on a machine) ... Mounted pieces take the middle as `at`; standing ones (bottle can box tank books money candle pot ...) the spot they stand on. Put both a little in front of the surface.
+- **Parts that move:** give them a `group` name and a `move`: `{"lid": 78}`, `{"door": 100}`, `{"drawer": 0.4}`, `{"flap": 90}`, `{"rise": 0.5}`, `{"push": 0.1}`, `{"turn": [x, y, z], "pivot": [x, y, z]}`, or without end `{"spin": [0, 90, 0]}`, `{"swing": [0, 12, 0]}`, `{"bob": [0, 0, 0.05]}`. They start with `"on": "open"` (or start, press, fill, ring), or when the action `move` names them: `{"act": "move", "part": "tutup", "word": 4}`.
+- **Things act on words as well**, and remember it in later shots: `open close`, `start stop`, `fill` and `empty` with `value` 0 to 1 (needles and levels follow), `press`, `light dark`, `heat freeze burn rust gold paint` (with `color`) and `cool`, `break mend`, `squash inflate deflate melt`, `shake tip hop ring`.
+- **`write`** lets writing appear: each `write` shows the next part that has `"step": 1`, `"step": 2` ... A `chalkboard` with `"text": "2+2 = 4|3+2 = ?"` writes one line at a time.
+- **`add`** puts parts on a ready object or vehicle, for example a name on the side of a truck: `"truk": {"kind": "truck", "add": [{"s": "label", "look": "paint", "text": "MADU CAIR", "size": [1.8, 0.5], "at": [1.02, 0, 1.5], "rot": [0, 0, 90]}]}`.

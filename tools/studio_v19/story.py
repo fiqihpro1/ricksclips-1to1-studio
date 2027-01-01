@@ -1,15 +1,17 @@
 """The story file: one JSON that says everything, and the checks that keep it true, new, varied, and tied to the words.
 
 Messages are written so that any model can act on them: what is wrong, where, and what to write instead."""
-import hashlib, json, re
+import hashlib, json, re, unicodedata
 from pathlib import Path
 H = Path(__file__).resolve().parent; ROOT = H.parents[1]; USED = ROOT / "plans/used_assets.json"
 V = json.loads((H / "vocab.json").read_text(encoding="utf-8"))          # every word comes from the code that draws it
 FEELS = ("calm", "curious", "excited", "tense", "fear", "angry", "sad", "proud", "mocking", "sarcastic", "surprised", "relieved", "whisper", "triumphant", "deadpan", "urgent")
 DIRS = ("left", "right", "up", "down", "camera", "back", "away")
-SFX = ("splash", "crash", "thud", "bell", "whistle", "steam", "engine", "horn", "horse", "dog", "cat", "bird", "elephant", "crowd", "applause", "laugh", "boing", "pop", "creak", "wind", "rain", "fire", "coins", "door", "footsteps", "train", "glass", "metal", "wood", "swish", "explosion", "cow", "heartbeat", "gasp", "drumroll")
-SHAPES = {"box": 3, "cyl": 2, "cone": 2, "ball": 3, "tube": 0, "wheel": 2, "torus": 2, "rock": 3, "roof": 3, "hull": 3, "sail": 3, "prop": 1}
-HEX = re.compile(r"^#[0-9a-fA-F]{6}$"); LIMIT = {"short": (28, 75), "long": (240, 1200)}; MOVES = ("fly", "whip", "cut"); WEATHER = ("", "rain", "snow", "fog", "storm")
+SFX = ("splash", "crash", "thud", "bell", "whistle", "steam", "engine", "horn", "horse", "dog", "cat", "bird", "elephant", "crowd", "applause", "laugh", "boing", "pop", "creak", "wind", "rain", "fire", "coins", "door", "footsteps", "train", "glass", "metal", "wood", "swish", "explosion", "cow", "heartbeat", "gasp", "drumroll", "slap", "scribble", "zip", "slide_up", "slide_down", "squeak", "gulp", "sneeze", "sizzle", "shatter", "click", "ratchet", "clink", "ding")
+SHAPES = {"box": 3, "cyl": 2, "cone": 2, "ball": 3, "tube": 0, "wheel": 2, "torus": 2, "rock": 3, "roof": 3, "hull": 3, "sail": 3, "prop": 1, "dome": 1, "capsule": 2, "arch": 3, "wedge": 3, "plate": 1, "label": 2, "kit": 0}
+MOVE = {"lid", "door", "flap", "drawer", "rise", "push", "turn", "slide", "spin", "swing", "bob", "grow", "pivot", "on", "time", "hz"}; MOVE_ON = ("open", "start", "press", "fill", "ring")
+PAINT = {"body", "trim", "glass", "glass_lit"}
+HEX = re.compile(r"^#[0-9a-fA-F]{6}$"); LIMIT = {"short": (28, 75), "long": (240, 1200)}; MOVES = ("fly", "whip", "melt", "cut"); WEATHER = ("", "rain", "snow", "fog", "storm")
 SLOP = ("di era modern", "tahukah kamu", "menakjubkan", "luar biasa sekali", "siapa sangka", "fakta menarik", "jangan lupa like", "simak terus", "mari kita", "in today's world", "you won't believe", "mind-blowing", "let's dive", "little did", "game-changer", "a testament to")
 
 
@@ -39,6 +41,10 @@ def signatures(s):
 def beats(v):
     """'do' is one action or a list of actions, each on its own word."""
     return [d if isinstance(d, dict) else {"act": d} for d in lst(v.get("do"))] or [{}]
+
+
+def parts(v): return [p for k in ("build", "add") for p in v.get(k) or [] if isinstance(p, dict)]
+def held(h): return [x if isinstance(x, dict) else {"kind": x} for x in (h.values() if isinstance(h, dict) and "kind" not in h else [h]) if x]
 
 
 def visible(s, q): st = s["places"].get(q.get("place"), {}).get("stage", {}); put = q.get("put", {}); return {k for k in {*st, *put} if not put.get(k, {}).get("hidden")}
@@ -87,13 +93,8 @@ def names(s, e, w, slug, pick):
     for kind in ("vehicles", "objects"):
         for k, v in s.get(kind, {}).items():
             at = f"{kind}.{k}"
-            if "build" in v:
-                for i, p in enumerate(v["build"]):
-                    n = SHAPES.get(p.get("s"))
-                    if n is None: e(f"{at}.build[{i}].s='{p.get('s')}' is unknown. Choose: {pick(SHAPES)}")
-                    elif p["s"] == "tube" and len(p.get("pts", [])) < 2: e(f"{at}.build[{i}]: a tube needs pts (2 or more [x,y,z]) and r")
-                    elif p["s"] != "tube" and (len(p.get("size", [])) < n or len(p.get("at", [])) != 3): e(f"{at}.build[{i}]: '{p['s']}' needs size with {n} numbers and at [x,y,z]")
-                len(v["build"]) >= 4 or e(f"{at}.build: use at least 4 parts, or it will look like a plain block")
+            for i, p in enumerate(parts(v)): part(p, f"{at}.{'build' if i < len(v.get('build') or []) else 'add'}[{i if i < len(v.get('build') or []) else i - len(v.get('build') or [])}]", e, pick)
+            if "build" in v: len(v["build"]) >= 4 or e(f"{at}.build: use at least 4 parts, or it will look like a plain block")
             elif "model" in v: v["model"] in V["model"] or e(f"{at}.model='{v['model']}' is unknown. Choose: {pick(V['model'])}")
             elif v.get("kind") not in V[kind[:-1]]: e(f"{at}.kind='{v.get('kind')}' is unknown. Choose: {pick(V[kind[:-1]])}; or describe it yourself with 'build'")
             [e(f"{at}.{f} must be a colour like #aa5533") for f in ("body", "trim") if f in v and not HEX.match(v[f])]
@@ -115,6 +116,24 @@ def names(s, e, w, slug, pick):
     return things
 
 
+def part(p, at, e, pick):
+    """One part of a thing that the story invents."""
+    k = p.get("s"); n = SHAPES.get(k); z = p.get("size"); z = z if isinstance(z, list) else [] if z is None else [z]
+    if n is None: return e(f"{at}.s='{k}' is unknown. Choose: {pick(SHAPES)}")
+    if k == "tube" or p.get("kind") in ("chain", "pipe", "hose", "cable", "rope", "bolts", "screws"):
+        if len(p.get("pts", [])) < 2: e(f"{at}: '{p.get('kind', k)}' needs pts (2 or more [x,y,z])")
+    elif len(z) < n or len(p.get("at", [])) != 3: e(f"{at}: '{k}' needs size with {n} numbers and at [x,y,z]")
+    m = p.get("m")
+    if m and not (HEX.match(str(m)) or m in PAINT or m in V["surface"] or k == "label"): e(f"{at}.m='{m}' is unknown. Use a colour like #aa5533, {pick(sorted(PAINT))} or a surface: {pick(V['surface'])}")
+    if k == "label":
+        p.get("look", "plate") in V["look"] or e(f"{at}.look='{p.get('look')}' is unknown. Choose: {pick(V['look'])}"); p.get("text") or p.get("icon") or e(f"{at}: a label needs text (lines are separated by |) or an icon")
+        if any(len(t) > 26 for t in str(p.get("text", "")).split("|")): e(f"{at}.text: 26 characters at most in one line; separate lines with |")
+    if k == "kit" and p.get("kind") not in V["kit"]: e(f"{at}.kind='{p.get('kind')}' is unknown. Choose: {pick(V['kit'])}")
+    for x in p.get("move") or {}:
+        if x not in MOVE: e(f"{at}.move.{x} is unknown. Choose: {pick(sorted(MOVE))}")
+    if (p.get("move") or {}).get("on", "open") not in MOVE_ON: e(f"{at}.move.on: {pick(MOVE_ON)}, or leave it out and use the action 'move' with 'part'")
+
+
 def spot(v): a = v.get("at"); return isinstance(a, list) and len(a) in (2, 3) and all(isinstance(x, (int, float)) for x in a)
 
 
@@ -124,7 +143,7 @@ def scenes(s, things, e, w, fmt, pick):
     acts = lambda k: V["animal_act"] if "animal" in s["cast"].get(k, {}) else V["act"] if k in s["cast"] or k.startswith("crowd") else V["thing_act"]
     for i, l in enumerate(T):
         t = l.get("text", ""); n = len(words(t)); nw += n; at = f"lines[{i}]"; num = lambda x, lo=0: isinstance(x, int) and lo <= x < max(1, n); timed = False
-        l.get("who") in who or e(f"{at}.who='{l.get('who')}' is not Narrator or a cast name"); l.get("feel") in FEELS or e(f"{at}.feel='{l.get('feel')}' is unknown. Choose: {pick(FEELS)}")
+        saw = set(); l.get("who") in who or e(f"{at}.who='{l.get('who')}' is not Narrator or a cast name"); l.get("feel") in FEELS or e(f"{at}.feel='{l.get('feel')}' is unknown. Choose: {pick(FEELS)}")
         if n > 20: e(f"{at} has {n} words. Split it: 20 at most, 8 to 16 is best")
         if n < 2: e(f"{at}.text is empty or too short")
         if not l.get("shots"): e(f"{at} has no shots: every line needs something to see")
@@ -137,6 +156,8 @@ def scenes(s, things, e, w, fmt, pick):
             if not vis: e(f"{a} shows nobody: put characters or things on the place's stage or in put")
             for o in lst(cam.get("on")) or [None]:
                 if o not in vis: e(f"{a}.cam.on='{o}' is not in this shot. Visible here: {pick(sorted(vis)) or '-'}")
+            for o, v in [(o, {**s["places"][q["place"]].get("stage", {}).get(o, {}), **put.get(o, {})}) for o in vis]: saw |= shown(s, o, v)
+            saw |= {q["place"], *q["place"].split("_"), s["places"][q["place"]].get("kind"), s["places"][q["place"]].get("weather")} | {t for m in q.get("marks", []) for f in ("text", "title", "icon", "bars") for t in said(m.get(f) or "")} | {(x.partition("@")[0] if isinstance(x, str) else x.get("name")) for x in q.get("fx", [])}
             if cam.get("move") not in (None, *MOVES): e(f"{a}.cam.move: {pick(MOVES)}, or leave it out")
             if isinstance(cam.get("part"), str) and cam["part"] not in ("head", "feet", "hands", "trunk"): e(f"{a}.cam.part: head, feet, hands or trunk")
             if not (isinstance(fw, int) and last < fw < max(1, n)): e(f"{a}.from_word={fw}: must rise from 0 and stay below {n}")
@@ -148,14 +169,20 @@ def scenes(s, things, e, w, fmt, pick):
                 if k not in st and not spot(v) and v.get("on") not in vis and not v.get("hidden"): e(f"{b} needs at [x, y] in metres (x right, y away from the camera), or on: '<name>' to ride something, or a position in places.{q['place']}.stage")
                 if v.get("on") and v["on"] not in vis: e(f"{b}.on='{v['on']}' is not in this shot")
                 for m, d in enumerate(beats(v)):
-                    c = b + (f".do[{m}]" if isinstance(v.get("do"), list) else ""); x = d.get("act", "stand"); x in acts(k) or e(f"{c}='{x}' is unknown for {k}. Choose: {pick(acts(k))}"); f = d.get("feel", v.get("feel", "calm")); f in V["feel"] or e(f"{c}.feel='{f}' is unknown. Choose: {pick(V['feel'])}")
+                    c = b + (f".do[{m}]" if isinstance(v.get("do"), list) else ""); x = d.get("act", "stand" if k in s["cast"] or k.startswith("crowd") else "still"); v.get("hidden") or x in acts(k) or e(f"{c}='{x}' is unknown for {k}. Choose: {pick(acts(k))}"); f = d.get("feel", v.get("feel", "calm")); f in V["feel"] or e(f"{c}.feel='{f}' is unknown. Choose: {pick(V['feel'])}")
                     if "word" in d: num(d["word"]) or e(f"{c}.word={d['word']}: a word number of this line, 0 to {n - 1}"); timed = True
                     for g in ("toward", "look"):
                         z = d.get(g, v.get(g))
                         if isinstance(z, str) and z not in DIRS and z not in things: e(f"{c}.{g}='{z}': use a name from this story or one of {pick(DIRS)}")
-                    h = d.get("hold", v.get("hold"))
-                    for p in (h.values() if isinstance(h, dict) else [h]):
-                        if p and p not in V["prop"]: e(f"{c}.hold='{p}' is unknown. Choose: {pick(V['prop'])}")
+                    for p in held(d.get("hold", v.get("hold"))) + held(d.get("item")):
+                        if p.get("kind") not in V["prop"]: e(f"{c}.hold='{p.get('kind')}' is unknown. Choose: {pick(V['prop'])}")
+                        if p.get("look") and p["look"] not in V["look"]: e(f"{c}.hold.look='{p['look']}' is unknown. Choose: {pick(V['look'])}")
+                    o = d.get("with")
+                    if x in V["duo"] and k in s["cast"] and not o: e(f"{c}='{x}' needs somebody: \"with\": \"<name>\"")
+                    if o and (o == k or o not in vis): e(f"{c}.with='{o}' is not in this shot, or is {k} itself")
+                    if d.get("color") and not HEX.match(str(d["color"])): e(f"{c}.color must be a colour like #aa5533")
+                    if x == "move" and k not in s["cast"]:
+                        G = {p.get("group") for p in parts({**s.get("objects", {}), **s.get("vehicles", {})}.get(k, {}))} - {None}; d.get("part") in G or e(f"{c}: 'move' needs \"part\": the name of a group in {k}. It has: {pick(sorted(G)) or 'none; give some parts a group and a move'}")
             for x in q.get("marks", []):
                 x.get("kind") in V["mark"] or e(f"{a}.marks kind '{x.get('kind')}' is unknown. Choose: {pick(V['mark'])}"); "word" in x and (num(x["word"]) or e(f"{a}.marks.word={x['word']}: 0 to {n - 1}")); timed |= "word" in x
                 if isinstance(x.get("on"), str) and x["on"] not in vis: e(f"{a}.marks.on='{x['on']}' is not in this shot")
@@ -165,6 +192,7 @@ def scenes(s, things, e, w, fmt, pick):
                 if isinstance(x, dict) and "word" in x: num(x["word"]) or e(f"{a}.fx.word={x['word']}: 0 to {n - 1}"); timed = True
             for x in q.get("sfx", []): x.get("name") in SFX or e(f"{a}.sfx name '{x.get('name')}' is unknown. Choose: {pick(SFX)}"); num(x.get("word", fw)) or e(f"{a}.sfx.word must be a word number of this line (0 to {n - 1})")
             fr = q.get("frame"); fr = fr.get("kind") if isinstance(fr, dict) else fr; fr in (None, *V["frame"]) or e(f"{a}.frame: {pick(V['frame'])}, or leave it out")
+        for a_, b_ in unseen(t, saw, s["lang"]): w(f"{at}: the voice says '{a_}' but nothing like it is in the picture. Show it ({pick(b_[:5])}), or let a mark or a label name it")
         if not timed and n > 5: w(f"{at}: nothing happens on a particular word. Give an action, a mark or a second shot a word number, so the picture follows the voice")
     [w(f"'{k}' is defined but never shown") for k in sorted(things - seen)]; est = nw / 3.05; lo, hi = LIMIT[fmt]
     if not lo <= est <= hi: e(f"about {est:.0f} s of speech ({nw} words). A {fmt} needs {lo} to {hi} s")
@@ -178,6 +206,39 @@ def scenes(s, things, e, w, fmt, pick):
     if marks < max(2, est / 12): e(f"only {marks} marks (arrow, circle, number, icon ...). Point at what the voice names: at least {max(2, int(est / 12) + 1)} in this video")
 
 
+def shown(s, k, v):
+    """Every word that says what a viewer sees of one person or thing in a shot."""
+    o = {*k.lower().split("_")}; c = s["cast"].get(k, {}); t = {**s.get("vehicles", {}), **s.get("objects", {})}.get(k, {})
+    if "person" in c: p = c["person"]; o |= {p.get("top"), p.get("hat"), "hat" if p.get("hat") else None}
+    if "animal" in c: o.add(c["animal"].get("kind"))
+    o |= {t.get("kind"), t.get("model")} | {x for p in parts(t) for x in (p.get("kind"), p.get("look"), p.get("group"), p.get("m"))} | {w for p in [t, *parts(t)] for f in ("text", "icon", "lines") for w in said(p.get(f) or "")}
+    for d in beats(v): o.add(d.get("act")); o |= {x for p in held(d.get("hold", v.get("hold"))) + held(d.get("item")) for x in (p.get("kind"), p.get("look"), *said(p.get("text", "")), *said(p.get("icon", "")))}
+    return {x for x in o if x}
+
+
+def said(t):
+    """Words of a text, and what its emoji show: an elephant emoji counts as 'elephant'."""
+    t = str(t); return set(re.findall(r"\w+", t.lower())) | {w for c in t if ord(c) > 0x2100 for w in unicodedata.name(c, "").lower().split()}
+
+
+NOUNS = {w: (R.split(), {*R.split(), *a.split()}) for L in (H / "nouns.txt").read_text(encoding="utf-8").splitlines() if "=" in L and L[0] != "#" for a, R in [L.split("=")] for w in a.split()}
+
+
+NUM = r"(?:\d+|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|belas|puluh|ratus|berapa|beberapa|setengah|per)"; HOURS = rf"\b{NUM}\s+jam\b|\bjam\s+{NUM}\b"      # "tiga jam" is a time, not a clock
+
+
+def unseen(text, saw, lang="id"):
+    """Things the voice names and the picture does not show: [(word, what would show it)]."""
+    forms = lambda x: (x, re.sub(r"(nya|ku|mu|kah|lah|pun)$", "", x), *([x.rstrip("s")] if lang == "en" else []))
+    T = re.sub(HOURS, " ", re.sub(r"[^\w\s-]", " ", text.lower())).split(); two = {i: "-".join(x) for i, x in enumerate(zip(T, T[1:])) if any(y in NOUNS for y in forms("-".join(x)))}; o = []
+    for x in [two.get(i, x) for i, x in enumerate(T) if i - 1 not in two]:
+        for y in forms(x):
+            if y in NOUNS and not (lang == "en" and y == "ban"):
+                if not saw & NOUNS[y][1] and y not in (a for a, _ in o): o.append((y, NOUNS[y][0]))
+                break
+    return o
+
+
 def craft(s, e, w):
     """The shape shared by the reference stories."""
     T = s["lines"]; f = T[0]; fs = (f.get("shots") or [{}])[0]; cum = [sum(len(words(x["text"])) for x in T[:i]) for i in range(len(T))]
@@ -189,6 +250,11 @@ def craft(s, e, w):
     if len({l["who"] for l in T}) < 2: e("give at least one character a spoken line: a doubter early and a pay-off late")
     if len({l["feel"] for l in T}) < 5: e("use at least 5 different 'feel' values, or the voice will sound flat")
     if re.match(r"^(jadi|nah jadi|itulah|so |that's why|and that|dan sejak|pelajaran|kesimpulan)", T[-1]["text"].lower()): e("the last line must be a punchline or a reversal, not a summary")
+    things = {**s.get("vehicles", {}), **s.get("objects", {})}; own = [k for k, v in things.items() if sum(p.get("s") in ("label", "kit") for p in parts(v)) >= 2]; acts = [d.get("act") for l in T for q in l.get("shots", []) for v in q.get("put", {}).values() for d in beats(v)]; fun = [x for x in acts if x in V["gag"] or x in V["duo"]]
+    if not own: e("nothing in this story was made for it. Invent at least one thing with 'build' (or 'add' on a ready one) and give it two or more parts of the kind 'label' or 'kit': a machine with a gauge, a tank with its name on it, an envelope, a board")
+    elif len(own) < 2: w("only one thing was made for this story; the reference videos have three or more (a labelled tank, a poster, a gauge)")
+    if not fun: e(f"no movement joke in the whole video. Use at least two: alone ({', '.join(V['gag'][:12])} ...) or with somebody ({', '.join(V['duo'])})")
+    elif len(fun) < 3: w(f"only {len(fun)} movement joke(s): {', '.join(fun)}. Three to six make a Short livelier")
     if not s.get("setup_word"): e("setup_word: a word from the early mockery that returns in the last two lines")
     elif s["setup_word"].lower() not in " ".join(l["text"] for l in T[-2:]).lower(): e(f"setup_word '{s['setup_word']}' must come back in the last two lines (the early joke turns around)")
     slop = [x for x in SLOP if x in " ".join(l["text"] for l in T).lower()]; slop and e(f"worn-out phrases: {', '.join(slop)}. Say what happens instead")
