@@ -85,7 +85,7 @@ class Session:
         s.sv.shutdown(); s.sv.server_close(); shutil.rmtree(s.prof, ignore_errors=True)
 
 
-AGAIN = ("context lost", "the browser stopped", "no sign of life")   # faults of the machine, not of the story
+AGAIN = ("context lost", "the browser stopped", "no sign of life", "the video writer stopped", "Failed to fetch")   # faults of the machine, not of the story
 
 
 def ask(job, seconds=240, tries=3, **k):

@@ -22,9 +22,13 @@ class Pipe:
     def put(s, i, b):
         with s.lock:
             s.wait[i] = b
-            while s.next in s.wait: s.p.stdin.write(s.wait.pop(s.next)); s.next += s.step
+            try:
+                while s.next in s.wait: s.p.stdin.write(s.wait.pop(s.next)); s.next += s.step
+            except OSError: raise RuntimeError("the video writer stopped (the computer may be short of memory)") from None
     def close(s, ok=True):
-        s.p.stdin.close(); s.p.wait(); good = ok and not s.p.returncode and not s.wait
+        try: s.p.stdin.close()
+        except OSError: ok = False
+        s.p.wait(); good = ok and not s.p.returncode and not s.wait
         if good: s.tmp.replace(s.path)
         else: s.tmp.unlink(missing_ok=True)
         return good
@@ -63,7 +67,7 @@ def render(slug, out, w=None, h=None, samples=16, minutes=0, crf=19, preset="med
         if s.error and not stop.is_set():
             faults += 1
             if faults > 4 or not any(t in s.error for t in engine.AGAIN): raise RuntimeError(s.error[:3000])
-            print("  the graphics card or browser stopped; going on from the last finished piece", flush=True); time.sleep(3)
+            print("  drawing stopped (" + s.error.split(": ")[-1][:90] + "); going on from the last finished piece", flush=True); time.sleep(4 * faults)
         todo = [x for x in S if not (D / f"seg_{x[0]:06d}.mp4").exists()]
         if stop.is_set() and todo: return None, dict(left=len(todo), of=len(S))
     L = D / "list.txt"; L.write_text("".join(f"file 'seg_{a:06d}.mp4'\n" for a, _ in S)); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(L), "-c", "copy", str(out)], check=True); facts = {**I, **facts, "frames": N, "seconds_film": I["seconds"], "work": round(time.time() - t0, 1)}; return out, facts
