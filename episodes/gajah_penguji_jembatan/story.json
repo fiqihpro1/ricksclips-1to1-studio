@@ -54,7 +54,8 @@
     "top": "waistcoat",
     "top_color": "#2f6f62",
     "accent": "#d9a441",
-    "girth": 0.95,
+    "girth": 0.9,
+    "legs": "long",
     "boots": "#3a2a26"
    }
   },
@@ -64,7 +65,7 @@
     "hair_color": "#a8501f",
     "hat": "bowler",
     "hat_color": "#6a2c3a",
-    "mustache": true,
+    "mustache": "handlebar",
     "top": "jacket",
     "top_color": "#7d3550",
     "under_color": "#e8d9b0",
@@ -79,7 +80,8 @@
     "hair_color": "#3c2822",
     "top": "dress",
     "top_color": "#c98a3a",
-    "accent": "#5b3a78"
+    "accent": "#5b3a78",
+    "lashes": true
    }
   },
   "bocah": {
@@ -91,6 +93,20 @@
     "under_color": "#d9604c",
     "accent": "#d9604c",
     "size": 0.66
+   }
+  },
+  "kakek": {
+   "person": {
+    "hair": "bald_side",
+    "hair_color": "#e4e0d8",
+    "hat": "flatcap",
+    "hat_color": "#5a6a4a",
+    "mustache": "walrus",
+    "top": "sweater",
+    "top_color": "#8a4a3a",
+    "accent": "#e8d8a8",
+    "girth": 1.08,
+    "glasses": "half"
    }
   },
   "gajah": {
@@ -105,218 +121,767 @@
  },
  "vehicles": {
   "feri": {
-   "kind": "fishing_boat",
-   "body": "#8c3b2e",
-   "trim": "#e9dcc0",
-   "scale": 1.0
+   "kind": "ferry",
+   "body": "#a8342a",
+   "trim": "#f2ede0"
   },
-  "lok_satu": {
+  "lok_kiri": {
    "kind": "steam_train",
    "body": "#2f5d48",
-   "trim": "#b5432e"
+   "trim": "#b5432e",
+   "repeat": 7,
+   "colors": [
+    "#2f5d48",
+    "#7a2f2a",
+    "#2f4a6a"
+   ]
   },
-  "lok_dua": {
+  "lok_kanan": {
    "kind": "steam_train",
    "body": "#3b4a7a",
-   "trim": "#d6a23c"
+   "trim": "#d6a23c",
+   "repeat": 7,
+   "colors": [
+    "#3b4a7a",
+    "#3a5a3a",
+    "#6a3a2a"
+   ]
   }
  },
  "objects": {
   "papan_hitung": {
+   "kind": "chalkboard",
+   "text": "JEMBATAN = 2 + 2"
+  },
+  "model": {
+   "kind": "bridge_model"
+  },
+  "uang": {
+   "kind": "money_bag"
+  },
+  "pengumuman": {
+   "kind": "poster",
+   "lines": [
+    "PEMBUKAAN",
+    "JEMBATAN",
+    "3 HARI LAGI"
+   ],
+   "icon": "🌉"
+  },
+  "papan_rapuh": {
    "build": [
     {
      "s": "box",
      "size": [
-      1.9,
-      0.08,
-      1.3
+      0.24,
+      2.6,
+      0.07
      ],
      "at": [
+      -0.62,
       0,
-      0,
-      1.55
+      0.42
      ],
-     "m": "#2c4a3e",
-     "bev": 0.03
+     "m": "wood",
+     "rot": [
+      0,
+      4,
+      2
+     ]
     },
     {
      "s": "box",
      "size": [
-      2.05,
-      0.1,
-      0.12
+      0.24,
+      2.5,
+      0.07
      ],
      "at": [
-      0,
-      0,
-      2.24
+      -0.34,
+      0.05,
+      0.4
      ],
-     "m": "wood"
+     "m": "wood",
+     "rot": [
+      2,
+      0,
+      -3
+     ]
     },
     {
      "s": "box",
      "size": [
-      2.05,
-      0.1,
-      0.12
+      0.22,
+      1.1,
+      0.07
      ],
      "at": [
-      0,
-      0,
-      0.88
+      -0.05,
+      0.7,
+      0.36
      ],
-     "m": "wood"
+     "m": "wood",
+     "rot": [
+      -9,
+      0,
+      4
+     ]
     },
     {
      "s": "box",
      "size": [
-      0.1,
-      0.1,
-      2.2
+      0.22,
+      0.9,
+      0.07
      ],
      "at": [
-      -0.98,
-      0,
-      1.1
+      -0.04,
+      -0.75,
+      0.33
      ],
-     "m": "wood"
+     "m": "wood",
+     "rot": [
+      12,
+      0,
+      -3
+     ]
     },
     {
      "s": "box",
      "size": [
-      0.1,
-      0.1,
-      2.2
+      0.24,
+      2.6,
+      0.07
      ],
      "at": [
-      0.98,
+      0.26,
       0,
-      1.1
+      0.41
      ],
-     "m": "wood"
+     "m": "wood",
+     "rot": [
+      0,
+      -3,
+      2
+     ]
+    },
+    {
+     "s": "box",
+     "size": [
+      0.24,
+      2.4,
+      0.07
+     ],
+     "at": [
+      0.55,
+      -0.05,
+      0.43
+     ],
+     "m": "wood",
+     "rot": [
+      -2,
+      0,
+      -2
+     ]
+    },
+    {
+     "s": "cyl",
+     "size": [
+      0.09,
+      0.9
+     ],
+     "at": [
+      -0.78,
+      1.1,
+      0.3
+     ],
+     "m": "wood",
+     "rot": [
+      0,
+      8,
+      0
+     ]
+    },
+    {
+     "s": "cyl",
+     "size": [
+      0.09,
+      0.8
+     ],
+     "at": [
+      0.74,
+      1.1,
+      0.3
+     ],
+     "m": "wood",
+     "rot": [
+      0,
+      -6,
+      0
+     ]
+    },
+    {
+     "s": "cyl",
+     "size": [
+      0.09,
+      0.9
+     ],
+     "at": [
+      -0.78,
+      -1.1,
+      0.3
+     ],
+     "m": "wood",
+     "rot": [
+      0,
+      5,
+      0
+     ]
+    },
+    {
+     "s": "cyl",
+     "size": [
+      0.09,
+      0.7
+     ],
+     "at": [
+      0.74,
+      -1.1,
+      0.3
+     ],
+     "m": "wood",
+     "rot": [
+      0,
+      -9,
+      0
+     ]
     },
     {
      "s": "tube",
      "pts": [
       [
-       -0.75,
-       -0.06,
-       1.25
+       -0.78,
+       1.1,
+       0.72
       ],
       [
+       -0.8,
+       0.3,
+       0.55
+      ],
+      [
+       -0.79,
        -0.4,
-       -0.06,
-       1.7
+       0.54
       ],
       [
-       0,
-       -0.06,
-       1.85
-      ],
-      [
-       0.4,
-       -0.06,
-       1.7
-      ],
-      [
-       0.75,
-       -0.06,
-       1.25
+       -0.78,
+       -1.1,
+       0.72
       ]
      ],
      "r": 0.025,
-     "m": "white"
-    },
-    {
-     "s": "tube",
-     "pts": [
-      [
-       -0.8,
-       -0.06,
-       1.22
-      ],
-      [
-       0.8,
-       -0.06,
-       1.22
-      ]
-     ],
-     "r": 0.022,
-     "m": "white"
-    },
-    {
-     "s": "tube",
-     "pts": [
-      [
-       -0.4,
-       -0.06,
-       1.22
-      ],
-      [
-       -0.4,
-       -0.06,
-       1.7
-      ]
-     ],
-     "r": 0.015,
-     "m": "yellow"
-    },
-    {
-     "s": "tube",
-     "pts": [
-      [
-       0,
-       -0.06,
-       1.22
-      ],
-      [
-       0,
-       -0.06,
-       1.85
-      ]
-     ],
-     "r": 0.015,
-     "m": "yellow"
-    },
-    {
-     "s": "tube",
-     "pts": [
-      [
-       0.4,
-       -0.06,
-       1.22
-      ],
-      [
-       0.4,
-       -0.06,
-       1.7
-      ]
-     ],
-     "r": 0.015,
-     "m": "yellow"
+     "m": "#b89a5a"
     }
    ]
   },
-  "uang": {
-   "kind": "money_bag"
+  "telur": {
+   "scale": 0.66,
+   "build": [
+    {
+     "s": "ball",
+     "size": [
+      0.34,
+      0.34,
+      0.46
+     ],
+     "at": [
+      0,
+      0,
+      1.16
+     ],
+     "m": "#f4ead6"
+    },
+    {
+     "s": "cyl",
+     "size": [
+      0.34,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      1.66
+     ],
+     "m": "metal"
+    },
+    {
+     "s": "cyl",
+     "size": [
+      0.34,
+      0.1
+     ],
+     "at": [
+      0,
+      0,
+      0.66
+     ],
+     "m": "metal"
+    },
+    {
+     "s": "cyl",
+     "size": [
+      0.07,
+      0.6
+     ],
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "m": "metal"
+    },
+    {
+     "s": "box",
+     "size": [
+      1.5,
+      0.24,
+      0.16
+     ],
+     "at": [
+      0,
+      0,
+      2.34
+     ],
+     "m": "wood"
+    },
+    {
+     "s": "box",
+     "size": [
+      0.16,
+      0.24,
+      1.8
+     ],
+     "at": [
+      -0.67,
+      0,
+      1.44
+     ],
+     "m": "wood"
+    },
+    {
+     "s": "box",
+     "size": [
+      0.16,
+      0.24,
+      1.8
+     ],
+     "at": [
+      0.67,
+      0,
+      1.44
+     ],
+     "m": "wood"
+    },
+    {
+     "s": "box",
+     "size": [
+      1.7,
+      0.8,
+      0.56
+     ],
+     "at": [
+      0,
+      0,
+      0.3
+     ],
+     "m": "wood"
+    },
+    {
+     "s": "wheel",
+     "size": [
+      0.36,
+      0.08
+     ],
+     "at": [
+      0,
+      0,
+      2.62
+     ],
+     "m": "iron",
+     "rot": [
+      90,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "tong": {
+   "kind": "barrel"
   }
  },
  "places": {
   "jembatan": {
    "kind": "river_bridge",
-   "time": "day"
-  },
-  "dermaga": {
-   "kind": "harbor",
-   "time": "day"
+   "time": "morning",
+   "stage": {
+    "insinyur": {
+     "at": [
+      -1.25,
+      -0.2
+     ]
+    },
+    "gajah": {
+     "at": [
+      1.45,
+      1.2
+     ],
+     "face": "left"
+    }
+   }
   },
   "kantor": {
    "kind": "workshop",
-   "time": "day"
+   "time": "day",
+   "stage": {
+    "insinyur": {
+     "at": [
+      -0.45,
+      1.25
+     ]
+    },
+    "model": {
+     "at": [
+      0.15,
+      0.1
+     ],
+     "turn": -12
+    }
+   }
+  },
+  "dermaga": {
+   "kind": "harbor",
+   "time": "day",
+   "stage": {
+    "juragan": {
+     "at": [
+      -0.6,
+      0
+     ]
+    },
+    "uang": {
+     "at": [
+      1.0,
+      -0.1
+     ]
+    },
+    "insinyur": {
+     "at": [
+      -3.3,
+      1.0
+     ]
+    },
+    "feri": {
+     "at": [
+      1.5,
+      15.5
+     ],
+     "turn": 82
+    }
+   }
+  },
+  "balai": {
+   "kind": "classroom",
+   "time": "day",
+   "stage": {
+    "insinyur": {
+     "at": [
+      -1.7,
+      2.0
+     ]
+    },
+    "papan_hitung": {
+     "at": [
+      0.1,
+      2.5
+     ],
+     "turn": -6
+    },
+    "ibu": {
+     "at": [
+      -0.5,
+      -0.9
+     ]
+    },
+    "kakek": {
+     "at": [
+      0.9,
+      -0.8
+     ]
+    },
+    "bocah": {
+     "at": [
+      2.1,
+      -1.1
+     ]
+    }
+   }
+  },
+  "gerbang": {
+   "kind": "old_town",
+   "time": "golden",
+   "stage": {
+    "pengumuman": {
+     "at": [
+      0,
+      0.6
+     ],
+     "turn": -8
+    },
+    "kakek": {
+     "at": [
+      1.9,
+      1.0
+     ]
+    },
+    "ibu": {
+     "at": [
+      -1.7,
+      0.7
+     ]
+    }
+   }
+  },
+  "dermaga_ramai": {
+   "kind": "harbor",
+   "time": "golden",
+   "stage": {
+    "juragan": {
+     "at": [
+      -2.3,
+      2.4
+     ]
+    },
+    "feri": {
+     "at": [
+      1.5,
+      15.5
+     ],
+     "turn": 82
+    },
+    "ibu": {
+     "at": [
+      -0.6,
+      -0.6
+     ]
+    },
+    "bocah": {
+     "at": [
+      0.7,
+      -1.0
+     ]
+    },
+    "kakek": {
+     "at": [
+      1.9,
+      0.6
+     ]
+    }
+   }
+  },
+  "kamar": {
+   "kind": "bedroom",
+   "time": "night",
+   "stage": {
+    "insinyur": {
+     "at": [
+      0.2,
+      0.6
+     ]
+    }
+   }
+  },
+  "hutan": {
+   "kind": "kampung",
+   "time": "morning",
+   "stage": {
+    "gajah": {
+     "at": [
+      -2.6,
+      1.4
+     ],
+     "face": "right"
+    },
+    "papan_rapuh": {
+     "at": [
+      1.7,
+      0.5
+     ],
+     "turn": 72
+    }
+   }
+  },
+  "jembatan_ramai": {
+   "kind": "river_bridge",
+   "time": "day",
+   "stage": {
+    "gajah": {
+     "at": [
+      0.5,
+      6.2
+     ],
+     "face": "front"
+    },
+    "insinyur": {
+     "at": [
+      2.5,
+      3.4
+     ]
+    },
+    "ibu": {
+     "at": [
+      -2.9,
+      1.3
+     ]
+    },
+    "bocah": {
+     "at": [
+      -2.2,
+      0.5
+     ]
+    },
+    "kakek": {
+     "at": [
+      -2.9,
+      2.9
+     ]
+    },
+    "juragan": {
+     "at": [
+      2.7,
+      1.2
+     ]
+    },
+    "crowd_kiri": {
+     "n": 6,
+     "at": [
+      -3.0,
+      7.2
+     ],
+     "spread": [
+      0.35,
+      2.6
+     ],
+     "style": "old",
+     "do": "look",
+     "look": "gajah",
+     "feel": "curious"
+    },
+    "crowd_kanan": {
+     "n": 6,
+     "at": [
+      3.1,
+      7.4
+     ],
+     "spread": [
+      0.35,
+      2.6
+     ],
+     "style": "old",
+     "do": "look",
+     "look": "gajah",
+     "feel": "curious"
+    }
+   }
   },
   "jembatan_senja": {
    "kind": "river_bridge",
-   "time": "dusk"
+   "time": "dusk",
+   "stage": {
+    "lok_kiri": {
+     "at": [
+      -1.75,
+      19
+     ],
+     "turn": 0
+    },
+    "lok_kanan": {
+     "at": [
+      1.75,
+      23
+     ],
+     "turn": 0
+    }
+   }
+  },
+  "dapur": {
+   "kind": "kitchen",
+   "time": "day",
+   "stage": {
+    "telur": {
+     "at": [
+      0.55,
+      0.3
+     ]
+    },
+    "insinyur": {
+     "at": [
+      -0.75,
+      0.35
+     ]
+    }
+   }
+  },
+  "dermaga_sepi": {
+   "kind": "harbor",
+   "time": "overcast",
+   "stage": {
+    "juragan": {
+     "at": [
+      -0.5,
+      0
+     ]
+    },
+    "tong": {
+     "at": [
+      1.2,
+      0.5
+     ]
+    },
+    "feri": {
+     "at": [
+      1.5,
+      15.5
+     ],
+     "turn": 82
+    }
+   }
+  },
+  "akhir": {
+   "kind": "river_bridge",
+   "time": "golden",
+   "stage": {
+    "juragan": {
+     "at": [
+      -1.0,
+      0
+     ]
+    },
+    "insinyur": {
+     "at": [
+      1.0,
+      0.1
+     ]
+    },
+    "gajah": {
+     "at": [
+      0.4,
+      3.6
+     ],
+     "face": "left"
+    }
+   }
   }
  },
  "lines": [
@@ -328,34 +893,100 @@
     {
      "place": "jembatan",
      "cam": {
-      "type": "reveal",
+      "type": "low",
       "on": "insinyur"
      },
      "put": {
       "insinyur": {
-       "at": [
-        -1.5,
-        0
-       ],
-       "do": "think",
-       "feel": "tense"
+       "do": [
+        {
+         "act": "hide",
+         "feel": "fear",
+         "look": "gajah"
+        },
+        {
+         "word": 2,
+         "act": "point",
+         "toward": "gajah",
+         "feel": "tense"
+        }
+       ]
       },
       "gajah": {
-       "at": [
-        1.7,
-        2.2
-       ],
        "do": "look",
-       "feel": "calm",
-       "face": "left"
+       "feel": "curious",
+       "look": "insinyur"
+      }
+     }
+    },
+    {
+     "place": "jembatan",
+     "cam": {
+      "type": "wide",
+      "on": "gajah"
+     },
+     "put": {
+      "gajah": {
+       "do": "trunk_up",
+       "feel": "proud"
+      },
+      "insinyur": {
+       "do": "shrug",
+       "feel": "tense"
       }
      },
+     "from_word": 4,
      "sfx": [
       {
        "name": "elephant",
-       "word": 8
+       "word": 5
       }
      ]
+    },
+    {
+     "place": "jembatan",
+     "cam": {
+      "type": "insert",
+      "on": "gajah",
+      "part": "feet"
+     },
+     "put": {
+      "gajah": {
+       "do": "step",
+       "feel": "calm"
+      },
+      "insinyur": {
+       "do": "peek",
+       "feel": "fear",
+       "look": "down"
+      }
+     },
+     "from_word": 6,
+     "marks": [
+      {
+       "kind": "circle",
+       "on": "gajah",
+       "part": "feet",
+       "word": 7
+      }
+     ],
+     "sfx": [
+      {
+       "name": "thud",
+       "word": 8
+      }
+     ],
+     "fx": [
+      {
+       "name": "poof",
+       "on": "gajah",
+       "word": 8,
+       "up": 0.02,
+       "size": 1.1,
+       "color": "#d8c8a8"
+      }
+     ],
+     "shake": 8
     }
    ]
   },
@@ -367,29 +998,71 @@
     {
      "place": "kantor",
      "cam": {
-      "type": "medium",
-      "on": "insinyur"
+      "type": "two",
+      "on": [
+       "insinyur",
+       "model"
+      ]
      },
      "put": {
       "insinyur": {
-       "at": [
-        -0.6,
-        0.4
-       ],
-       "do": "write",
-       "feel": "calm"
-      },
-      "papan_hitung": {
-       "at": [
-        1.0,
-        1.6
+       "do": [
+        {
+         "act": "hips",
+         "feel": "proud",
+         "look": "model"
+        },
+        {
+         "word": 3,
+         "act": "show",
+         "hold": "plan",
+         "feel": "calm"
+        }
        ]
       }
+     }
+    },
+    {
+     "place": "kantor",
+     "cam": {
+      "type": "insert",
+      "on": "model"
      },
+     "put": {
+      "model": {
+       "do": [
+        {
+         "act": "still"
+        },
+        {
+         "word": 8,
+         "act": "shake"
+        }
+       ]
+      },
+      "insinyur": {
+       "do": "scratch",
+       "feel": "tense",
+       "look": "model"
+      }
+     },
+     "from_word": 5,
+     "marks": [
+      {
+       "kind": "stamp",
+       "text": "0 JEMBATAN",
+       "on": "model",
+       "word": 8
+      }
+     ],
      "sfx": [
       {
-       "name": "swish",
-       "word": 2
+       "name": "thud",
+       "word": 8
+      },
+      {
+       "name": "creak",
+       "word": 6
       }
      ]
     }
@@ -403,43 +1076,81 @@
     {
      "place": "dermaga",
      "cam": {
-      "type": "two",
-      "on": [
-       "juragan",
-       "uang"
-      ]
+      "type": "medium",
+      "on": "juragan"
      },
      "put": {
       "juragan": {
-       "at": [
-        0,
-        0
-       ],
-       "do": "laugh",
-       "feel": "mocking"
-      },
-      "uang": {
-       "at": [
-        1.0,
-        -0.3
+       "do": [
+        {
+         "act": "hips",
+         "feel": "proud"
+        },
+        {
+         "word": 2,
+         "act": "laugh",
+         "feel": "mocking"
+        }
        ]
       },
-      "feri": {
-       "at": [
-        -2.6,
-        15
-       ],
-       "turn": 80
+      "insinyur": {
+       "do": "stand",
+       "feel": "deadpan",
+       "look": "juragan"
       }
      },
      "sfx": [
       {
        "name": "laugh",
        "word": 2
+      }
+     ]
+    },
+    {
+     "place": "dermaga",
+     "cam": {
+      "type": "push",
+      "on": "uang"
+     },
+     "put": {
+      "uang": {
+       "do": [
+        {
+         "act": "still"
+        },
+        {
+         "word": 9,
+         "act": "hop"
+        }
+       ]
       },
+      "juragan": {
+       "do": "beckon",
+       "feel": "greed",
+       "look": "uang"
+      }
+     },
+     "from_word": 5,
+     "fx": [
       {
        "name": "coins",
-       "word": 8
+       "on": "uang",
+       "word": 9,
+       "up": 1
+      }
+     ],
+     "sfx": [
+      {
+       "name": "coins",
+       "word": 9
+      }
+     ],
+     "marks": [
+      {
+       "kind": "number",
+       "text": "+1 PENUMPANG",
+       "on": "uang",
+       "word": 7
       }
      ]
     }
@@ -458,23 +1169,68 @@
      },
      "put": {
       "juragan": {
-       "at": [
-        0,
-        0
-       ],
        "do": "point",
-       "feel": "mocking",
-       "toward": "left"
+       "toward": "insinyur",
+       "feel": "mocking"
       },
       "insinyur": {
-       "at": [
-        -2.0,
-        0.6
-       ],
-       "do": "stand",
-       "feel": "deadpan"
+       "do": "crossarms",
+       "feel": "deadpan",
+       "look": "juragan"
       }
      }
+    },
+    {
+     "place": "dermaga",
+     "cam": {
+      "type": "over",
+      "on": [
+       "juragan",
+       "insinyur"
+      ]
+     },
+     "put": {
+      "juragan": {
+       "do": "talk",
+       "feel": "mocking",
+       "look": "insinyur"
+      },
+      "insinyur": {
+       "do": "crossarms",
+       "feel": "deadpan",
+       "look": "juragan"
+      }
+     },
+     "from_word": 3
+    },
+    {
+     "place": "dermaga",
+     "cam": {
+      "type": "dutch",
+      "on": "juragan"
+     },
+     "put": {
+      "juragan": {
+       "do": "laugh",
+       "feel": "mocking",
+       "look": "camera"
+      }
+     },
+     "from_word": 6,
+     "marks": [
+      {
+       "kind": "thought",
+       "text": "🐘",
+       "on": "juragan",
+       "word": 7
+      }
+     ],
+     "sfx": [
+      {
+       "name": "pop",
+       "word": 7
+      }
+     ]
     }
    ]
   },
@@ -484,36 +1240,87 @@
    "text": "Dia tunjukkan semua hitungannya, tapi tidak ada yang mau membaca.",
    "shots": [
     {
-     "place": "kantor",
+     "place": "balai",
      "cam": {
-      "type": "push",
-      "on": "insinyur"
+      "type": "two",
+      "on": [
+       "insinyur",
+       "papan_hitung"
+      ]
      },
      "put": {
       "insinyur": {
-       "at": [
-        -1.1,
-        0.6
-       ],
-       "do": "point",
-       "feel": "proud",
-       "toward": "right"
-      },
-      "papan_hitung": {
-       "at": [
-        0.6,
-        1.4
+       "do": [
+        {
+         "act": "write",
+         "feel": "calm",
+         "look": "papan_hitung"
+        },
+        {
+         "word": 2,
+         "act": "point",
+         "toward": "papan_hitung",
+         "feel": "proud"
+        }
        ]
       },
       "ibu": {
-       "at": [
-        1.7,
-        0.2
-       ],
-       "do": "shrug",
-       "feel": "deadpan"
+       "do": "sleep",
+       "feel": "calm",
+       "turn": 150
+      },
+      "kakek": {
+       "do": "sit",
+       "feel": "calm",
+       "turn": 185
+      },
+      "bocah": {
+       "do": "sit",
+       "turn": 200
       }
      }
+    },
+    {
+     "place": "balai",
+     "cam": {
+      "type": "track",
+      "on": [
+       "ibu",
+       "kakek",
+       "bocah"
+      ],
+      "move": "whip"
+     },
+     "put": {
+      "ibu": {
+       "do": "sleep",
+       "feel": "calm"
+      },
+      "kakek": {
+       "do": "sleep",
+       "feel": "calm"
+      },
+      "bocah": {
+       "do": [
+        {
+         "act": "shrug",
+         "feel": "deadpan"
+        },
+        {
+         "word": 8,
+         "act": "facepalm",
+         "feel": "deadpan"
+        }
+       ]
+      }
+     },
+     "from_word": 4,
+     "sfx": [
+      {
+       "name": "boing",
+       "word": 9
+      }
+     ]
     }
    ]
   },
@@ -523,57 +1330,96 @@
    "text": "Hari pembukaan makin dekat, dan warga tetap memilih naik feri.",
    "shots": [
     {
-     "place": "dermaga",
+     "place": "gerbang",
      "cam": {
-      "type": "wide",
-      "on": "ibu"
+      "type": "crash",
+      "on": "pengumuman"
      },
      "put": {
-      "ibu": {
-       "at": [
-        -0.9,
-        0
-       ],
-       "do": "walk",
-       "feel": "calm",
-       "to": [
-        0.4,
-        2.4
-       ]
-      },
-      "bocah": {
-       "at": [
-        0.6,
-        -0.2
-       ],
-       "do": "walk",
+      "kakek": {
+       "do": "look",
        "feel": "curious",
-       "to": [
-        1.6,
-        2.2
-       ]
+       "look": "pengumuman"
       },
-      "juragan": {
-       "at": [
-        -1.9,
-        2.6
-       ],
-       "do": "wave",
-       "feel": "proud"
-      },
-      "feri": {
-       "at": [
-        1.2,
-        14
-       ],
-       "turn": 75,
-       "do": "swim"
+      "ibu": {
+       "do": "think",
+       "feel": "curious",
+       "look": "pengumuman"
       }
      },
      "sfx": [
       {
+       "name": "wood",
+       "word": 1
+      }
+     ]
+    },
+    {
+     "place": "dermaga_ramai",
+     "cam": {
+      "type": "follow",
+      "on": [
+       "ibu",
+       "bocah"
+      ]
+     },
+     "put": {
+      "ibu": {
+       "do": "walk",
+       "to": [
+        0.6,
+        5.2
+       ],
+       "feel": "calm"
+      },
+      "bocah": {
+       "do": "run",
+       "to": [
+        2.0,
+        5.0
+       ],
+       "feel": "excited"
+      },
+      "kakek": {
+       "do": "walk",
+       "to": [
+        2.9,
+        5.8
+       ],
+       "feel": "calm"
+      },
+      "juragan": {
+       "do": "beckon",
+       "feel": "proud",
+       "look": "ibu"
+      },
+      "feri": {
+       "do": "swim"
+      }
+     },
+     "from_word": 4
+    },
+    {
+     "place": "dermaga_ramai",
+     "cam": {
+      "type": "close",
+      "on": "juragan"
+     },
+     "put": {
+      "juragan": {
+       "do": "thumbs",
+       "feel": "smug",
+       "look": "camera"
+      },
+      "feri": {
+       "do": "swim"
+      }
+     },
+     "from_word": 8,
+     "sfx": [
+      {
        "name": "horn",
-       "word": 7
+       "word": 9
       }
      ]
     }
@@ -585,25 +1431,54 @@
    "text": "Lalu dia ingat satu kepercayaan kuno.",
    "shots": [
     {
-     "place": "kantor",
+     "place": "kamar",
      "cam": {
-      "type": "close",
+      "type": "medium",
       "on": "insinyur"
      },
      "put": {
       "insinyur": {
-       "at": [
-        0,
-        0.5
-       ],
-       "do": "think",
-       "feel": "surprised"
+       "do": "read",
+       "feel": "tense",
+       "hold": "book"
+      }
+     }
+    },
+    {
+     "place": "kamar",
+     "cam": {
+      "type": "crash",
+      "on": "insinyur"
+     },
+     "put": {
+      "insinyur": {
+       "do": [
+        {
+         "act": "panic",
+         "feel": "surprised"
+        },
+        {
+         "word": 4,
+         "act": "point",
+         "toward": "up",
+         "feel": "excited"
+        }
+       ]
       }
      },
+     "from_word": 3,
+     "marks": [
+      {
+       "kind": "icon",
+       "text": "💡",
+       "on": "insinyur",
+       "word": 3
+      }
+     ],
      "sfx": [
       {
        "name": "pop",
-       "word": 1
+       "word": 3
       }
      ]
     }
@@ -615,21 +1490,71 @@
    "text": "Katanya, gajah tidak akan pernah menginjak bangunan yang rapuh.",
    "shots": [
     {
-     "place": "jembatan",
+     "place": "hutan",
      "cam": {
-      "type": "low",
+      "type": "wide",
+      "on": [
+       "gajah",
+       "papan_rapuh"
+      ]
+     },
+     "put": {
+      "gajah": {
+       "do": "walk",
+       "to": [
+        -1.0,
+        1.1
+       ],
+       "feel": "calm"
+      }
+     },
+     "frame": "film"
+    },
+    {
+     "place": "hutan",
+     "cam": {
+      "type": "insert",
+      "on": "papan_rapuh"
+     },
+     "put": {
+      "gajah": {
+       "do": "feel_ground",
+       "feel": "tense"
+      }
+     },
+     "from_word": 3,
+     "frame": "film",
+     "sfx": [
+      {
+       "name": "creak",
+       "word": 6
+      }
+     ]
+    },
+    {
+     "place": "hutan",
+     "cam": {
+      "type": "close",
       "on": "gajah"
      },
      "put": {
       "gajah": {
-       "at": [
-        0,
-        1.5
-       ],
-       "do": "look",
-       "feel": "curious"
+       "do": "no",
+       "feel": "deadpan",
+       "look": "papan_rapuh"
       }
-     }
+     },
+     "from_word": 6,
+     "frame": "film",
+     "marks": [
+      {
+       "kind": "cross",
+       "on": "gajah",
+       "part": "head",
+       "word": 8,
+       "size": 0.8
+      }
+     ]
     }
    ]
   },
@@ -639,57 +1564,106 @@
    "text": "Jadi dia undang seluruh kota, lalu menaruh gajah itu di ujung jembatan.",
    "shots": [
     {
-     "place": "jembatan",
+     "place": "jembatan_ramai",
      "cam": {
-      "type": "top",
-      "on": "gajah"
+      "type": "crane",
+      "on": [
+       "insinyur",
+       "ibu",
+       "bocah",
+       "kakek"
+      ]
      },
      "put": {
-      "gajah": {
-       "at": [
-        0,
-        3.5
-       ],
-       "do": "stand",
-       "feel": "calm"
+      "insinyur": {
+       "do": "beckon",
+       "feel": "excited"
       },
       "ibu": {
-       "at": [
-        -2.6,
-        0.2
-       ],
        "do": "cheer",
        "feel": "excited"
       },
       "bocah": {
-       "at": [
-        -1.5,
-        -0.3
-       ],
        "do": "jump",
        "feel": "excited"
       },
+      "kakek": {
+       "do": "clap",
+       "feel": "curious"
+      },
       "juragan": {
-       "at": [
-        2.5,
-        0
-       ],
        "do": "laugh",
        "feel": "mocking"
       },
-      "insinyur": {
-       "at": [
-        1.3,
-        0.4
-       ],
-       "do": "stand",
-       "feel": "tense"
+      "gajah": {
+       "do": "look",
+       "feel": "calm"
+      },
+      "crowd_kiri": {
+       "do": "cheer",
+       "feel": "excited"
+      },
+      "crowd_kanan": {
+       "do": "clap",
+       "feel": "excited"
       }
      },
      "sfx": [
       {
        "name": "crowd",
        "word": 2
+      }
+     ]
+    },
+    {
+     "place": "jembatan_ramai",
+     "cam": {
+      "type": "medium",
+      "on": "gajah",
+      "from": -44
+     },
+     "put": {
+      "gajah": {
+       "do": "trunk_up",
+       "feel": "proud"
+      },
+      "insinyur": {
+       "do": "show",
+       "feel": "tense",
+       "look": "gajah"
+      },
+      "ibu": {
+       "do": "look",
+       "feel": "surprised",
+       "look": "gajah"
+      },
+      "bocah": {
+       "do": "point",
+       "toward": "gajah",
+       "feel": "excited"
+      },
+      "kakek": {
+       "do": "look",
+       "look": "gajah"
+      },
+      "juragan": {
+       "do": "crossarms",
+       "feel": "smug",
+       "look": "gajah"
+      }
+     },
+     "from_word": 5,
+     "marks": [
+      {
+       "kind": "arrow",
+       "on": "gajah",
+       "word": 7
+      }
+     ],
+     "sfx": [
+      {
+       "name": "elephant",
+       "word": 7
       }
      ]
     }
@@ -701,60 +1675,103 @@
    "text": "Gajah itu berhenti, mengendus papannya, dan semua orang menahan napas.",
    "shots": [
     {
-     "place": "jembatan",
+     "place": "jembatan_ramai",
      "cam": {
       "type": "medium",
       "on": "gajah"
      },
      "put": {
       "gajah": {
-       "at": [
-        0,
-        1.5
-       ],
-       "do": "push",
+       "do": "stand",
+       "feel": "tense",
+       "look": "down"
+      },
+      "insinyur": {
+       "do": "hide",
+       "feel": "fear",
+       "look": "gajah"
+      }
+     }
+    },
+    {
+     "place": "jembatan_ramai",
+     "cam": {
+      "type": "insert",
+      "on": "gajah",
+      "part": "trunk",
+      "from": 22
+     },
+     "put": {
+      "gajah": {
+       "do": "feel_ground",
        "feel": "curious"
       }
      },
+     "from_word": 3,
      "sfx": [
       {
        "name": "creak",
-       "word": 2
+       "word": 4
       }
      ]
     },
     {
-     "from_word": 5,
-     "place": "jembatan",
+     "place": "jembatan_ramai",
      "cam": {
-      "type": "two",
+      "type": "track",
       "on": [
+       "ibu",
        "bocah",
-       "ibu"
+       "kakek"
       ]
      },
      "put": {
+      "ibu": {
+       "do": "pray",
+       "feel": "fear"
+      },
       "bocah": {
-       "at": [
-        -0.5,
-        0
-       ],
        "do": "hide",
        "feel": "fear"
       },
-      "ibu": {
-       "at": [
-        0.6,
-        0.2
-       ],
-       "do": "stand",
+      "kakek": {
+       "do": "shiver",
+       "feel": "fear"
+      },
+      "juragan": {
+       "do": "peek",
+       "feel": "curious",
+       "look": "gajah"
+      },
+      "crowd_kiri": {
+       "do": "pray",
+       "feel": "fear"
+      },
+      "crowd_kanan": {
+       "do": "hide",
        "feel": "fear"
       }
      },
+     "from_word": 5
+    },
+    {
+     "place": "jembatan_ramai",
+     "cam": {
+      "type": "close",
+      "on": "insinyur"
+     },
+     "put": {
+      "insinyur": {
+       "do": "pray",
+       "feel": "tense",
+       "look": "gajah"
+      }
+     },
+     "from_word": 8,
      "sfx": [
       {
        "name": "heartbeat",
-       "word": 6
+       "word": 8
       }
      ]
     }
@@ -766,49 +1783,95 @@
    "text": "Lalu dia melangkah, santai, sampai ke seberang.",
    "shots": [
     {
-     "place": "jembatan",
+     "place": "jembatan_ramai",
+     "cam": {
+      "type": "insert",
+      "on": "gajah",
+      "part": "feet",
+      "from": -52
+     },
+     "put": {
+      "gajah": {
+       "do": "walk",
+       "to": [
+        0.4,
+        5.0
+       ],
+       "feel": "proud"
+      },
+      "insinyur": {
+       "do": "stand",
+       "feel": "surprised",
+       "look": "gajah"
+      }
+     },
+     "fx": [
+      {
+       "name": "poof",
+       "on": "gajah",
+       "word": 2,
+       "up": 0.02,
+       "size": 1.2,
+       "color": "#d8c8a8"
+      }
+     ],
+     "shake": 2,
+     "sfx": [
+      {
+       "name": "thud",
+       "word": 2
+      }
+     ]
+    },
+    {
+     "place": "jembatan_ramai",
      "cam": {
       "type": "follow",
       "on": "gajah"
      },
      "put": {
       "gajah": {
-       "at": [
-        -3.0,
-        1.5
-       ],
-       "to": [
-        2.8,
-        1.5
-       ],
        "do": "walk",
-       "feel": "proud"
+       "to": [
+        0.1,
+        1.6
+       ],
+       "feel": "smug"
       },
       "insinyur": {
-       "at": [
-        0.6,
-        4.2
-       ],
        "do": "cheer",
        "feel": "triumphant"
       },
       "ibu": {
-       "at": [
-        -1.6,
-        4.4
-       ],
+       "do": "clap",
+       "feel": "excited"
+      },
+      "bocah": {
+       "do": "jump",
+       "feel": "excited"
+      },
+      "kakek": {
+       "do": "cheer",
+       "feel": "excited"
+      },
+      "juragan": {
+       "do": "facepalm",
+       "feel": "sad"
+      },
+      "crowd_kiri": {
+       "do": "cheer",
+       "feel": "excited"
+      },
+      "crowd_kanan": {
        "do": "cheer",
        "feel": "excited"
       }
      },
+     "from_word": 3,
      "sfx": [
       {
        "name": "footsteps",
-       "word": 2
-      },
-      {
-       "name": "applause",
-       "word": 4
+       "word": 3
       }
      ]
     }
@@ -820,29 +1883,111 @@
    "text": "Warga bersorak, padahal gajah jauh lebih ringan dari satu lokomotif.",
    "shots": [
     {
-     "place": "jembatan",
+     "place": "jembatan_ramai",
      "cam": {
-      "type": "orbit",
+      "type": "crane",
+      "on": [
+       "ibu",
+       "bocah",
+       "kakek",
+       "gajah"
+      ]
+     },
+     "put": {
+      "ibu": {
+       "do": "cheer",
+       "feel": "excited"
+      },
+      "bocah": {
+       "do": "jump",
+       "feel": "excited"
+      },
+      "kakek": {
+       "do": "dance",
+       "feel": "excited"
+      },
+      "insinyur": {
+       "do": "cheer",
+       "feel": "triumphant"
+      },
+      "juragan": {
+       "do": "cry",
+       "feel": "sad"
+      },
+      "gajah": {
+       "do": "cheer",
+       "feel": "proud"
+      },
+      "crowd_kiri": {
+       "do": "jump",
+       "feel": "excited"
+      },
+      "crowd_kanan": {
+       "do": "dance",
+       "feel": "excited"
+      }
+     },
+     "fx": [
+      {
+       "name": "confetti",
+       "at": [
+        0,
+        1.0,
+        3.4
+       ],
+       "word": 1,
+       "size": 1.5
+      }
+     ],
+     "sfx": [
+      {
+       "name": "applause",
+       "word": 1
+      }
+     ]
+    },
+    {
+     "place": "kantor",
+     "cam": {
+      "type": "medium",
       "on": "insinyur"
      },
      "put": {
       "insinyur": {
-       "at": [
-        0,
-        0
+       "do": [
+        {
+         "act": "shrug",
+         "feel": "sarcastic"
+        },
+        {
+         "word": 8,
+         "act": "point",
+         "toward": "up",
+         "feel": "deadpan"
+        }
        ],
-       "do": "shrug",
-       "feel": "sarcastic"
-      },
-      "gajah": {
-       "at": [
-        2.4,
-        4.5
-       ],
-       "do": "cheer",
-       "feel": "proud"
+       "look": "camera"
       }
-     }
+     },
+     "from_word": 3,
+     "marks": [
+      {
+       "kind": "bars",
+       "on": "insinyur",
+       "word": 4,
+       "bars": [
+        [
+         "GAJAH",
+         0.14
+        ],
+        [
+         "LOKO",
+         1
+        ]
+       ],
+       "size": 1.15
+      }
+     ]
     }
    ]
   },
@@ -854,44 +1999,103 @@
     {
      "place": "jembatan_senja",
      "cam": {
-      "type": "low",
-      "on": "lok_satu"
+      "type": "ground",
+      "on": "lok_kiri",
+      "from": 14
      },
      "put": {
-      "lok_satu": {
-       "at": [
-        -1.9,
-        13
-       ],
+      "lok_kiri": {
+       "do": "drive",
        "to": [
-        -1.9,
-        5.0
-       ],
-       "do": "drive"
+        -1.75,
+        10.5
+       ]
       },
-      "lok_dua": {
-       "at": [
-        1.9,
-        16
-       ],
+      "lok_kanan": {
+       "do": "drive",
        "to": [
-        1.9,
-        7.5
-       ],
-       "do": "drive"
+        1.75,
+        15
+       ]
       }
      },
-     "fx": [
-      "steam@lok_satu"
-     ],
      "sfx": [
       {
        "name": "train",
        "word": 0
+      }
+     ]
+    },
+    {
+     "place": "jembatan_senja",
+     "cam": {
+      "type": "low",
+      "on": "lok_kanan"
+     },
+     "put": {
+      "lok_kiri": {
+       "do": "drive",
+       "to": [
+        -1.75,
+        7.5
+       ]
       },
+      "lok_kanan": {
+       "do": "drive",
+       "to": [
+        1.75,
+        9.5
+       ]
+      }
+     },
+     "from_word": 3,
+     "sfx": [
       {
        "name": "whistle",
-       "word": 6
+       "word": 4
+      }
+     ]
+    },
+    {
+     "place": "jembatan_senja",
+     "cam": {
+      "type": "top",
+      "on": [
+       "lok_kiri",
+       "lok_kanan"
+      ],
+      "from": 10
+     },
+     "put": {
+      "lok_kiri": {
+       "do": "drive",
+       "to": [
+        -1.75,
+        5.5
+       ]
+      },
+      "lok_kanan": {
+       "do": "drive",
+       "to": [
+        1.75,
+        6.5
+       ]
+      }
+     },
+     "from_word": 6,
+     "marks": [
+      {
+       "kind": "number",
+       "text": "14",
+       "on": "lok_kiri",
+       "word": 6,
+       "size": 1.5
+      }
+     ],
+     "sfx": [
+      {
+       "name": "steam",
+       "word": 8
       }
      ]
     }
@@ -899,51 +2103,137 @@
   },
   {
    "who": "Narrator",
-   "feel": "calm",
+   "feel": "curious",
    "text": "Pernah tekan telur dari kedua ujungnya? Susah pecah, karena lengkungnya membagi beban.",
    "shots": [
     {
-     "place": "kantor",
+     "place": "dapur",
      "cam": {
       "type": "insert",
-      "on": "papan_hitung"
+      "on": "telur"
      },
      "put": {
-      "papan_hitung": {
-       "at": [
-        0,
-        1.0
+      "telur": {
+       "do": [
+        {
+         "act": "still"
+        },
+        {
+         "word": 3,
+         "act": "shake"
+        }
        ]
+      },
+      "insinyur": {
+       "do": "point",
+       "toward": "telur",
+       "feel": "curious"
       }
-     }
+     },
+     "marks": [
+      {
+       "kind": "arrow",
+       "on": "telur",
+       "dir": "down",
+       "word": 4,
+       "size": 0.9
+      }
+     ],
+     "sfx": [
+      {
+       "name": "creak",
+       "word": 3
+      }
+     ]
     },
     {
-     "from_word": 6,
-     "place": "jembatan_senja",
+     "place": "dapur",
      "cam": {
-      "type": "wide",
-      "on": "insinyur"
+      "type": "two",
+      "on": [
+       "insinyur",
+       "telur"
+      ]
      },
      "put": {
       "insinyur": {
-       "at": [
-        0,
-        0
-       ],
-       "do": "point",
-       "feel": "proud",
-       "toward": "left"
-      },
-      "lok_dua": {
-       "at": [
-        1.9,
-        9.0
-       ],
-       "turn": 0
+       "do": [
+        {
+         "act": "push",
+         "feel": "tense",
+         "toward": "telur"
+        },
+        {
+         "word": 7,
+         "act": "thumbs",
+         "feel": "proud"
+        }
+       ]
       }
      },
-     "fx": [
-      "steam@lok_dua"
+     "from_word": 6,
+     "marks": [
+      {
+       "kind": "check",
+       "on": "telur",
+       "word": 7,
+       "size": 0.9,
+       "at": "top"
+      }
+     ],
+     "sfx": [
+      {
+       "name": "pop",
+       "word": 7
+      }
+     ]
+    },
+    {
+     "place": "jembatan_senja",
+     "cam": {
+      "type": "crane",
+      "on": [
+       "lok_kiri",
+       "lok_kanan"
+      ],
+      "from": -20
+     },
+     "put": {
+      "lok_kiri": {
+       "do": "still"
+      },
+      "lok_kanan": {
+       "do": "still"
+      }
+     },
+     "from_word": 9,
+     "marks": [
+      {
+       "kind": "arrow",
+       "on": [
+        -1.75,
+        2,
+        4.6
+       ],
+       "word": 10,
+       "dir": "down"
+      },
+      {
+       "kind": "arrow",
+       "on": [
+        1.75,
+        3,
+        4.6
+       ],
+       "word": 11,
+       "dir": "down"
+      }
+     ],
+     "sfx": [
+      {
+       "name": "steam",
+       "word": 10
+      }
      ]
     }
    ]
@@ -954,33 +2244,78 @@
    "text": "Jembatannya tidak bergeser, dan feri itu mendadak sepi.",
    "shots": [
     {
-     "place": "dermaga",
+     "place": "jembatan_senja",
      "cam": {
-      "type": "over",
+      "type": "top",
+      "on": [
+       "lok_kiri",
+       "lok_kanan"
+      ]
+     },
+     "put": {
+      "lok_kiri": {
+       "do": "still"
+      },
+      "lok_kanan": {
+       "do": "still"
+      }
+     },
+     "marks": [
+      {
+       "kind": "label",
+       "text": "GESER: 0 CM",
+       "on": [
+        0,
+        3,
+        3.2
+       ],
+       "word": 1,
+       "size": 1.3
+      }
+     ]
+    },
+    {
+     "place": "dermaga_sepi",
+     "cam": {
+      "type": "medium",
       "on": "juragan"
      },
      "put": {
       "juragan": {
-       "at": [
-        0,
-        0
-       ],
-       "do": "sit",
-       "feel": "sad"
+       "do": [
+        {
+         "act": "look",
+         "feel": "sad",
+         "look": "feri"
+        },
+        {
+         "word": 6,
+         "act": "facepalm",
+         "feel": "sad"
+        }
+       ]
       },
       "feri": {
-       "at": [
-        -1.0,
-        14
-       ],
-       "turn": 80,
        "do": "swim"
       }
      },
+     "from_word": 3,
      "sfx": [
       {
        "name": "bird",
-       "word": 5
+       "word": 6
+      }
+     ],
+     "fx": [
+      {
+       "name": "leaves",
+       "at": [
+        0,
+        1,
+        1.5
+       ],
+       "word": 4,
+       "size": 0.8
       }
      ]
     }
@@ -992,7 +2327,7 @@
    "text": "Gajahmu itu, bisa narik feri, nggak?",
    "shots": [
     {
-     "place": "jembatan_senja",
+     "place": "akhir",
      "cam": {
       "type": "two",
       "on": [
@@ -1002,30 +2337,63 @@
      },
      "put": {
       "juragan": {
-       "at": [
-        -0.9,
-        0
-       ],
-       "do": "shrug",
-       "feel": "relieved"
+       "do": "talk",
+       "feel": "relieved",
+       "look": "insinyur"
       },
       "insinyur": {
-       "at": [
-        0.9,
-        0.1
-       ],
        "do": "sip",
-       "feel": "deadpan"
+       "feel": "deadpan",
+       "look": "juragan"
       },
       "gajah": {
-       "at": [
-        0.4,
-        4.5
-       ],
        "do": "look",
-       "feel": "proud"
+       "feel": "curious",
+       "look": "juragan"
+      }
+     }
+    },
+    {
+     "place": "akhir",
+     "cam": {
+      "type": "close",
+      "on": "gajah"
+     },
+     "put": {
+      "gajah": {
+       "do": [
+        {
+         "act": "look",
+         "feel": "surprised",
+         "look": "juragan"
+        },
+        {
+         "word": 4,
+         "act": "no",
+         "feel": "deadpan"
+        }
+       ]
+      },
+      "juragan": {
+       "do": "pray",
+       "feel": "sad",
+       "look": "gajah"
+      },
+      "insinyur": {
+       "do": "facepalm",
+       "feel": "deadpan"
       }
      },
+     "from_word": 2,
+     "marks": [
+      {
+       "kind": "question",
+       "text": "?!",
+       "on": "gajah",
+       "part": "head",
+       "word": 3
+      }
+     ],
      "sfx": [
       {
        "name": "elephant",

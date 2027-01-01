@@ -29,25 +29,40 @@
      "insinyur": "slick|222||-|waistcoat|021|round|full",
      "juragan": "curly|310|bowler|201|jacket|211||",
      "ibu": "bun|100||-|dress|321||",
-     "bocah": "pigtails|431||-|overalls|123||"
+     "bocah": "pigtails|431||-|overalls|123||",
+     "kakek": "bald_side|444|flatcap|121|sweater|211|half|"
     },
     "animal": {
      "gajah": "elephant|#8d8798|"
     },
     "vehicle": {
-     "feri": "fishing_boat",
-     "lok_satu": "steam_train",
-     "lok_dua": "steam_train"
+     "feri": "ferry",
+     "lok_kiri": "steam_train",
+     "lok_kanan": "steam_train"
     },
     "object": {
-     "papan_hitung": "build:66470bd57b17",
-     "uang": "money_bag"
+     "papan_hitung": "chalkboard",
+     "model": "bridge_model",
+     "uang": "money_bag",
+     "pengumuman": "poster",
+     "papan_rapuh": "build:aa342dac7466",
+     "telur": "build:1f6f2027b350",
+     "tong": "barrel"
     },
     "place": {
-     "jembatan": "river_bridge|day",
-     "dermaga": "harbor|day",
+     "jembatan": "river_bridge|morning",
      "kantor": "workshop|day",
-     "jembatan_senja": "river_bridge|dusk"
+     "dermaga": "harbor|day",
+     "balai": "classroom|day",
+     "gerbang": "old_town|golden",
+     "dermaga_ramai": "harbor|golden",
+     "kamar": "bedroom|night",
+     "hutan": "kampung|morning",
+     "jembatan_ramai": "river_bridge|day",
+     "jembatan_senja": "river_bridge|dusk",
+     "dapur": "kitchen|day",
+     "dermaga_sepi": "harbor|overcast",
+     "akhir": "river_bridge|golden"
     }
    }
   }

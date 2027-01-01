@@ -1,16 +1,32 @@
 # RicksClips 1:1 Studio Autopilot (`Studio v16.1`)
 
-## Studio v18: one command for every AI (this section overrides everything below it)
+## Studio v19: one command for every AI (this section overrides everything below it)
 
 For every `ricksclips ...`, `bikin short`, `viral short id`, `ricks clips`, `segmentzero` or `backwards brilliance` request, in any AI tool (Claude, Gemini, Antigravity, GPT, Codex, Cursor, Muse or another) and with any model:
 
-1. Run `python studio.py doctor`, then `python studio.py guide`, and follow the guide step by step.
+1. Run `python studio.py doctor`, then `python studio.py guide`, and follow the guide step by step. It needs Python, FFmpeg and Chrome or Edge. No Blender, no Node.
 2. Write only `episodes/<slug>/story.json`. Do not write Blender, Three.js or animation code for an episode.
-3. Run `check`, `voice`, `look`, `render` and `pack` in that order. Fix everything marked `FIX`. Never skip, fake or edit a check to get past it.
-4. If your tool stops long commands, use `python studio.py render <slug> --minutes 1.5` and repeat it until it prints `Film:`.
-5. Report what you really looked at and heard. Views cannot be promised. Never upload or publish without a clear yes from the user.
+3. Tie the picture to the voice: actions, marks, effects and new shots carry the number of the word they belong to. Keep two or three shots in one place, so that the camera flies from person to person.
+4. Run `check`, `voice`, `look`, `render` and `pack` in that order. Fix everything marked `FIX`. Never skip, fake or edit a check to get past it.
+5. If your tool stops long commands, use `python studio.py render <slug> --minutes 1.5` and repeat it until it prints `Film:`.
+6. Report what you really looked at and heard. Views cannot be promised. Never upload or publish without a clear yes from the user.
 
 `what-if style`, `paper cutout` and `analisis channel` are unchanged. The v17 and v13-v16 steps below are kept only for older episodes.
+
+### What it makes
+
+![Eighteen moments of the elephant film](docs/showcase/v19_film.jpg)
+
+![The same seconds before and after](docs/showcase/v19_before_after.jpg)
+
+- **One file in, one film out.** `story.json` holds the cast, the places and what happens on which word. 42 places, 53 vehicles, 33 animals, 60 objects, 32 outfits and 35 hats are built by the program, each in any colour, plus anything described with `build`.
+- **Characters are 2.5D:** real bodies with painted shading, lit by the scene, with an ink line, moving faces, lip movement from the recorded words and 73 actions.
+- **The camera flies** from person to person inside a place and whips to the next one. It is solved before rendering, so nobody stands in front of the lens.
+- **Call-outs on the word:** arrows, circles, numbers, stamps, thoughts, gauges, comparison bars, and picture frames for "earlier".
+- **Fast:** every frame is the average of 16 or more complete pictures (motion blur, soft focus, soft shadows). A 51-second Short took 2 min 39 s on a laptop RTX 4050. `preview` plays a film at once with sound.
+- **It checks itself:** facts and freshness, hidden or cut-off faces, captions over faces, camera jerks, light and colour against the reference channels.
+
+Code and materials: `tools/studio_v19/` (sources in `CREDITS.md`).
 
 ## Studio v17, for episodes that have a `v17/` folder
 

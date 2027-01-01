@@ -1,14 +1,15 @@
 # RicksClips3000 × SegmentZero × BackwardsBrillianceTV 1:1 Studio Autopilot — Mandatory Global Trigger Rule (Studio v16.0 MOCK-GENIUS VIRAL STORY ENGINE + 73.4% EMPIRICAL 3-SECOND WALL + ZERO-REPEAT FRESHNESS + OPTICAL-FLOW/STATUE/FLAW QUANTITATIVE GATE — Gemini Helium & Neon + Claude + Muse + GPT Parity)
 
-## Studio v18: one command for every AI (this section overrides everything below it)
+## Studio v19: one command for every AI (this section overrides everything below it)
 
 For every `ricksclips ...`, `bikin short`, `viral short id`, `ricks clips`, `segmentzero` or `backwards brilliance` request, in any AI tool (Claude, Gemini, Antigravity, GPT, Codex, Cursor, Muse or another) and with any model:
 
-1. Run `python studio.py doctor`, then `python studio.py guide`, and follow the guide step by step.
+1. Run `python studio.py doctor`, then `python studio.py guide`, and follow the guide step by step. It needs Python, FFmpeg and Chrome or Edge. No Blender, no Node.
 2. Write only `episodes/<slug>/story.json`. Do not write Blender, Three.js or animation code for an episode.
-3. Run `check`, `voice`, `look`, `render` and `pack` in that order. Fix everything marked `FIX`. Never skip, fake or edit a check to get past it.
-4. If your tool stops long commands, use `python studio.py render <slug> --minutes 1.5` and repeat it until it prints `Film:`.
-5. Report what you really looked at and heard. Views cannot be promised. Never upload or publish without a clear yes from the user.
+3. Tie the picture to the voice: actions, marks, effects and new shots carry the number of the word they belong to. Keep two or three shots in one place, so that the camera flies from person to person.
+4. Run `check`, `voice`, `look`, `render` and `pack` in that order. Fix everything marked `FIX`. Never skip, fake or edit a check to get past it.
+5. If your tool stops long commands, use `python studio.py render <slug> --minutes 1.5` and repeat it until it prints `Film:`.
+6. Report what you really looked at and heard. Views cannot be promised. Never upload or publish without a clear yes from the user.
 
 `what-if style`, `paper cutout` and `analisis channel` are unchanged. The v17 and v13-v16 steps below are kept only for older episodes.
 
