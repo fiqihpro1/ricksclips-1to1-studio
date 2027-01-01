@@ -166,6 +166,13 @@ class Draw(unittest.TestCase):
         got, _ = s.draw(s.many(J), mode="shots", at=[.3, .5, .8], w=270, h=160); s.assertEqual(len(got), 3 * len(J)); [s.assertGreater(a.std(), 4) for a in s.light(got)]
     def test_the_film_checks_itself(s):
         _, r = s.draw(s.made(2), mode="qa", w=90, h=160); s.assertEqual(len(r["shots"]), 8); s.assertIn("list", r["issues"]); s.assertEqual([x for x in r["issues"]["list"] if "jerks" in x["what"]], [])
+    def test_nobody_and_no_writing_is_hidden(s):
+        """A wide hat once covered the face behind it in an over-the-shoulder shot, and a helper stood before a sign."""
+        P = lambda hat, **k: {"person": dict(hair="short", hat=hat, top="shirt", **k)}; L = []
+        for i, hat in enumerate(("cowboy", "straw", "caping", "tophat")):
+            a, b = f"a{i}", f"b{i}"; x = s.scene({}, {a: dict(at=[-.4, 0], do="talk", look=b), b: dict(at=[.9, 1.5], do="crossarms", look=a)}, {a: P(hat), b: P("cap")}); x["lines"][0]["shots"][0]["cam"] = {"type": "over", "on": [a, b]}; L.append(x)
+        x = s.scene({"papan": dict(kind="sign", text="MAKS 22 KG")}, {"papan": dict(at=[1.6, 1.4]), "c": dict(at=[1.1, .3], do="look", look="papan"), "d": dict(at=[-1.2, 0], do="point", toward="papan")}, {"c": P("cap"), "d": P("tophat")}); x["lines"][0]["shots"][0]["cam"] = {"type": "close", "on": "papan"}; L.append(x)
+        _, r = s.draw(s.many(L), mode="qa", w=270, h=480); s.assertEqual([(x["shot"], x["what"]) for x in r["issues"]["list"] if "hidden" in x["what"]], [])
     def test_same_story_same_pictures(s): a, b = (s.light(s.draw(s.made(5), mode="shots", at=[.5], w=90, h=160)[0]) for _ in range(2)); s.assertLess(max(np.abs(x - y).mean() for x, y in zip(a, b)), .6)
 
 
