@@ -60,3 +60,7 @@ desktop.ini
 episodes/*/look.png
 episodes/*/youtube/*.png
 plans/research.json
+
+# Studio v19: the material library is part of the program; previews are made again by it
+!tools/studio_v19/pack/models/*.glb
+episodes/*/look.jpg

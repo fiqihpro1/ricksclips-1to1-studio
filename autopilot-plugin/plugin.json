@@ -1,8 +1,8 @@
 {
   "name": "ricksclips-1to1-autopilot",
   "displayName": "RicksClips3000 1:1 Studio Autopilot",
-  "version": "15.0.0",
-  "description": "Always-on Studio v15.0 Course-Grade Pre-Prod + Stylized Animated 3D + True 2-Pass Film Hybrid (12-point >=9/12 story scorer, drawable/breath script linter, black-silhouette & 4-face sheet, 3-layer world scale check, 1-page storyboard & 10s silent critique loop, 3D-ball face shading, distance-adaptive outlines, lower-sun long shadows, anti-haze mist, non-pastel sunset, Yutapon-cube debris + 2D comic impact VFX, diegetic-only SFX with 0 camera whooshes, and 20-frame quantitative parity gate) for @RicksClips3000 x @SegmentZero x @BackwardsBrillianceTV.",
+  "version": "19.0.0",
+  "description": "Routes ricksclips id/en, ricksclips long id/en, bikin short, viral short id, ricks clips, segmentzero and backwards brilliance to RicksClips Studio v19: one story file, 2.5D characters in a detailed 3D world, a camera that flies with the narration, acted voice, and checks before and after rendering. Needs Python, FFmpeg and Chrome or Edge.",
   "author": {
     "name": "user"
   }
