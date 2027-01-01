@@ -1,0 +1,13 @@
+{
+ "engine": "gemini",
+ "timing": [
+  "whisper"
+ ],
+ "measured": {
+  "f0med": 129,
+  "range80": 15.6,
+  "loud_range": 17.7,
+  "pause": 0.115
+ },
+ "words_per_s": 2.86
+}

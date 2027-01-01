@@ -1,0 +1,10 @@
+numpy
+opencv-python
+pillow
+scipy
+soundfile
+numba
+google-genai
+faster-whisper
+edge-tts
+yt-dlp

@@ -55,3 +55,8 @@ assets/bgm/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Studio v18: previews and pictures are made again by the program
+episodes/*/look.png
+episodes/*/youtube/*.png
+plans/research.json
