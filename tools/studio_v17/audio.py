@@ -42,7 +42,10 @@ def master(x, out, lufs=-14., tp=-1.5):
     """Measured two-step loudness: static gain to target, then a look-ahead limiter at 4x oversampling."""
     import re
     t = str(out) + ".tmp.wav"; sf.write(t, x.astype(np.float32), SR, subtype="FLOAT")
-    def I(p): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", p, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr)[-1])
+    def I(p):
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", p, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, errors="replace"); m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+        if r.returncode or not m: raise RuntimeError(f"ffmpeg could not measure the loudness of {p}: {r.stderr.strip()[-400:]}")
+        return float(m[-1])
     try:
         g = lufs - I(t)
         for _ in range(3):

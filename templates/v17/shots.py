@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parents[3]; EP = Path(__file__).resolve().parent
 from shotkit import *
 W, H = __SIZE__
 WORDS = EP / "audio/words.json"; FPS = 30
-N = max(90, round(json.load(open(WORDS, encoding="utf8"))[-1]["b"] * FPS) + 2) if WORDS.exists() else 150
+_w = json.load(open(WORDS, encoding="utf8")) if WORDS.exists() else []
+N = max(90, round(_w[-1]["b"] * FPS) + 2) if _w else 150                         # no narration yet: 5 seconds
 CUT = {"A": 0, "B": round(N * .36), "C": round(N * .70)}; ORDER = list(CUT)     # PLACEHOLDER: replace with word starts
 
 

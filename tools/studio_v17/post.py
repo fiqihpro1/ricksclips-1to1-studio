@@ -5,6 +5,7 @@ from __future__ import annotations
 import json, os, re, struct, subprocess, sys, time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+os.environ.setdefault("NUMBA_NUM_THREADS", str(min(3, os.cpu_count() or 1)))     # numba reads this once, when it is imported
 import cv2, numpy as np
 from numba import njit, prange
 
@@ -113,7 +114,7 @@ def _one(a):
 
 if __name__ == "__main__":                      # post.py <workdir> [--keep] [--watch N]
     W = Path(sys.argv[1]); meta = json.load(open(W / "meta.json")); keep = "--keep" in sys.argv; nwatch = int(sys.argv[sys.argv.index("--watch") + 1]) if "--watch" in sys.argv else 0
-    os.environ["NUMBA_NUM_THREADS"] = "3"; (W / "png").mkdir(exist_ok=True); cs = cards(json.load(open(meta["words"], encoding="utf8"))) if meta.get("words") else []
+    (W / "png").mkdir(exist_ok=True); cs = cards(json.load(open(meta["words"], encoding="utf8"))) if meta.get("words") else []
     def job(p): f = int(p.stem); c = next(((t, f - a, meta.get("caption_cy", .705)) for t, a, b in cs if a <= f < b), None); return (str(p), meta["grade"][str(f)], str(W / "png" / f"{f:05d}.png"), c, not keep)
     done = {p.stem for p in (W / "png").glob("*.png")} if nwatch else set(); t0 = time.time()
     with ProcessPoolExecutor(3) as ex:

@@ -54,6 +54,7 @@ def camera(f):                                   # -> pos, target, vertical fov 
     if k == "R": return lp((-4.7, 5.2, 1.62), (-5.15, 5.9, 1.60), eo(t)), (-6.5, 8.6, 1.58), lp(40., 36., eo(t)), .03
     if k == "H" and f < 336:                     # high three-quarter: honeycomb in front, car and driver behind it (fills a 9:16 frame)
         u = ss((f - 297) / 38); return lp((4.3, 5.3, 3.5), (3.7, 5.7, 2.7), u), lp((.15, 10.55, .75), (.15, 10.35, .85), u), lp(57., 53., u), lp(.05, .01, u)
+    # hard cut on the word "seperti" (f 336): a second angle inside H, on purpose
     if k == "H": u = ss((f - 336) / 38); return lp((3.9, 8.3, 1.35), (3.9, 8.9, 1.25), u), lp((.7, 8.35, .86), (.6, 8.50, .90), u), lp(36., 47., u), lp(-.04, .03, u)
     p = pop(f, 377, .05); return keys(f, [(375, (.66, -2.0, 2.10)), (394, (.66, -1.75, 2.12))]), (.40, 2.2, 1.92 + p), 34., -.045
 

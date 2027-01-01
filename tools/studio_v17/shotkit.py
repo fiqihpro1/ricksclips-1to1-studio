@@ -1,5 +1,5 @@
 """Studio v17 - easing helpers, day/dusk/night grades, and the step that paints sprites and writes meta.json."""
-import hashlib, json, math, sys
+import hashlib, json, math, sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -15,6 +15,20 @@ def keys(f, ks):
         if f <= b: return lp(x, y, ss((f - a) / (b - a)))
     return ks[-1][1]
 def pop(f, f0, amp=.10, d=9.): t = f - f0; return 0. if t < 0 else amp * math.exp(-t / d * 2.2) * math.cos(t * .95)
+
+
+class Throttle:
+    """Keeps the renderer from outrunning the finisher (82 MB per frame). Looks only at frames still waiting."""
+    def __init__(s, done, limit=12, patience=600., sleep=time.sleep, clock=time.time): s.done, s.limit, s.patience, s.sleep, s.clock, s.pending = done, limit, patience, sleep, clock, set()
+    def add(s, f): s.pending.add(f)
+    def wait(s):
+        t, n = s.clock(), len(s.pending)
+        while len(s.pending) > s.limit:
+            s.pending = {g for g in s.pending if not s.done(g)}
+            if len(s.pending) < n: t, n = s.clock(), len(s.pending)
+            if len(s.pending) > s.limit:
+                if s.clock() - t > s.patience: raise RuntimeError(f"the finisher (post.py) has not finished a frame for {s.patience:.0f} s")
+                s.sleep(.3)
 
 
 DAY = dict(haze=(.60, .78, .98), haze_d=150., ex=1.04, sat=1.17, con=.34, bloom=.25, warm=(1.03, 1.0, .96))
