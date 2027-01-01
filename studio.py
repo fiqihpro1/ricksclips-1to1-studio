@@ -44,7 +44,7 @@ def doctor(a=None):
         try:
             with engine.Session(dict(dev="card"), quiet=True) as s: g = s.wait(60)
             print("Graphics", g["card"]); print("Speed   ", f"about {g['ms']} ms for a test picture"); g["float"] or bad.append("a graphics card or driver with float textures (update the driver)")
-            if g["soft"]: opt.append("no graphics card was found, so the processor draws the pictures. It works, but a film takes hours. Use a computer with a graphics card if you can")
+            if g["soft"]: opt.append("no graphics card was found, so the processor draws the pictures. 'check', 'voice' and 'look' work, but a whole film takes many hours even with --small --quality 8. Render it on a computer with a graphics card")
         except Exception as e: bad.append(f"the browser could not draw: {str(e)[:200]}")
     print("Sounds  ", "library" if (ROOT / "assets/sfx").exists() and (ROOT / "assets/bgm").exists() else "built-in (the program makes its own sounds and music)"); sys.path.insert(0, str(ROOT / "tools"))
     try: import make_voice; key = bool(make_voice.load_gemini_api_key())
@@ -146,7 +146,7 @@ def preview(a):
 
 
 def render(a):
-    import film as FM; s = check(a); ep = ROOT / "episodes" / a.slug; (ep / "audio/words.json").exists() or die(f"no narration yet. Run: python studio.py voice {a.slug}"); w = work(a.slug); t0 = time.time(); print("Drawing the film. This continues where it stopped if it is interrupted."); pic, f = FM.render(a.slug, w / "picture.mp4", minutes=a.minutes, samples=a.quality)
+    import film as FM; s = check(a); ep = ROOT / "episodes" / a.slug; (ep / "audio/words.json").exists() or die(f"no narration yet. Run: python studio.py voice {a.slug}"); w = work(a.slug); t0 = time.time(); print("Drawing the film. This continues where it stopped if it is interrupted."); pic, f = FM.render(a.slug, w / "picture.mp4", minutes=a.minutes, samples=a.quality, **(dict(zip(("w", "h"), (720, 1280) if s["format"] == "short" else (1280, 720))) if a.small else {}))
     if not pic: print(f"PAUSED: run the same command again to continue ({f['left']} of {f['of']} pieces left)"); sys.exit(3)
     (w / "cues.json").write_text(json.dumps({k: f[k] for k in ("frames", "seconds_film", "spans", "shots", "sfx")})); run(PY, S19 / "mix.py", a.slug, w, w / "mix.wav", check=True); d = ep / "out"; d.mkdir(exist_ok=True); o = d / f"{a.slug}_final.mp4"; run("ffmpeg", "-v", "error", "-y", "-i", pic, "-i", w / "mix.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "apad", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", o, check=True)
     import cv2; from PIL import Image; c = cv2.VideoCapture(str(o)); D = w / "sheet"; shutil.rmtree(D, ignore_errors=True); D.mkdir(); L = []
@@ -181,5 +181,5 @@ def make(a): voice(a); look(a); render(a); pack(a)
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sb = ap.add_subparsers(dest="c", required=True)
     for n in ("doctor", "guide", "research", "new", "check", "voice", "look", "preview", "render", "pack", "make"):
-        p = sb.add_parser(n); n in ("doctor", "guide", "research") or p.add_argument("slug"); n in ("research", "new") and (p.add_argument("--lang", default="id", choices=("id", "en")), p.add_argument("--format", default="short", choices=("short", "long"))); n == "research" and p.add_argument("--channel", action="append"); n in ("voice", "make") and p.add_argument("--engine", choices=("auto", "gemini", "edge")); n in ("render", "make") and (p.add_argument("--minutes", type=float, default=0, help="pause after this long; run again to continue"), p.add_argument("--quality", type=int, default=16, help="pictures averaged per frame: 8 draft, 16 normal, 32 very smooth"))
+        p = sb.add_parser(n); n in ("doctor", "guide", "research") or p.add_argument("slug"); n in ("research", "new") and (p.add_argument("--lang", default="id", choices=("id", "en")), p.add_argument("--format", default="short", choices=("short", "long"))); n == "research" and p.add_argument("--channel", action="append"); n in ("voice", "make") and p.add_argument("--engine", choices=("auto", "gemini", "edge")); n in ("render", "make") and (p.add_argument("--minutes", type=float, default=0, help="pause after this long; run again to continue"), p.add_argument("--quality", type=int, default=16, help="pictures averaged per frame: 8 draft, 16 normal, 32 very smooth"), p.add_argument("--small", action="store_true", help="720 x 1280 instead of 1080 x 1920, for a slow computer"))
     a = ap.parse_args(); ok = globals()[a.c](a); sys.exit(1 if a.c == "doctor" and not ok else 0)

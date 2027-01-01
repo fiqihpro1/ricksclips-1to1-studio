@@ -9,7 +9,7 @@ You write one file: `episodes/<slug>/story.json`. The program builds the people,
 5. `python studio.py check <slug>` until it prints `OK`.
 6. `python studio.py voice <slug>`
 7. `python studio.py look <slug>`, open `look.jpg`, and fix every shot that is cut off, hidden, empty or confusing. `python studio.py preview <slug>` plays the film at once with sound, for a person who wants to watch before rendering.
-8. `python studio.py render <slug>`. If your tool stops long commands, add `--minutes 1.5` and repeat the command until it says `Film:`.
+8. `python studio.py render <slug>`. If your tool stops long commands, add `--minutes 1.5` and repeat the command until it says `Film:`. On a slow computer add `--small` and `--quality 8`.
 9. `python studio.py pack <slug>`. Look at the contact sheet and the thumbnails, and report honestly what you checked. Never upload without a clear yes from the user.
 
 ## The story engine shared by the reference videos

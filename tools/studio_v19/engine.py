@@ -22,7 +22,7 @@ def browser():
 
 class Session:
     """with Session(job, on_frame=f, on_file=g) as s: s.wait(seconds)"""
-    def __init__(s, job, on_frame=None, on_file=None, on_json=None, quiet=False, show=False): s.job, s.on_frame, s.on_file, s.on_json, s.quiet, s.show = job, on_frame, on_file, on_json, quiet, show; s.done = threading.Event(); s.result = None; s.error = ""; s.beat = time.time(); s.lines = []
+    def __init__(s, job, on_frame=None, on_file=None, on_json=None, quiet=False, show=False): s.job, s.on_frame, s.on_file, s.on_json, s.quiet, s.show = job, on_frame, on_file, on_json, quiet, show; s.done = threading.Event(); s.result = None; s.error = ""; s.beat = time.time(); s.lines = []; s.closing = False
 
     def serve(s):
         """Only the web server: the preview opens in the person's own browser."""
@@ -46,7 +46,9 @@ class Session:
                     if u.path == "/frame": me.on_frame(int(q["i"]), b)
                     elif u.path == "/file": me.on_file(q["name"], b)
                     elif u.path == "/log":
-                        t = b.decode("utf8", "replace"); me.lines.append(t)
+                        t = b.decode("utf8", "replace")
+                        if me.closing: return self._send(200)          # a closing browser always reports a lost picture
+                        me.lines.append(t)
                         if not me.quiet: print("  |", t[:1500], flush=True)
                         if t.startswith("FATAL"): me.error = t; me.done.set()
                     elif u.path == "/json": out = json.dumps(me.on_json(q.get("name", ""), json.loads(b)) if me.on_json else None).encode()
@@ -77,7 +79,7 @@ class Session:
         return s.result
 
     def __exit__(s, *a):
-        s.p.terminate()
+        s.closing = True; s.p.terminate()
         try: s.p.wait(8)
         except subprocess.TimeoutExpired: s.p.kill()
         s.sv.shutdown(); s.sv.server_close(); shutil.rmtree(s.prof, ignore_errors=True)
