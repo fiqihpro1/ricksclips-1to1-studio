@@ -83,6 +83,18 @@ class Sound(unittest.TestCase):
             a, b = (mix.tune("funny", 4, i) for i in (1, 2)); s.assertEqual(len(a), 5 * 48000); s.assertGreater(np.abs(a - b).max(), .05)
 
 
+class Voice(unittest.TestCase):
+    def say(s, f0, f1, d):
+        """A humming voice whose pitch moves from f0 to f1."""
+        import voice as V; t = np.arange(int(d * V.SR)) / V.SR; ph = 2 * np.pi * np.cumsum(np.geomspace(f0, f1, len(t))) / V.SR; return (.2 * sum(np.sin(ph * k) / k for k in (1, 2, 3, 4))).astype(np.float32)
+    def test_silence_and_scraps_do_not_stop_the_measurement(s):
+        import voice_gate as G
+        for n in (0, 300, 900, 16000): s.assertEqual(G.measure(np.zeros(n, np.float32))["range80"], 0)
+    def test_a_flat_take_is_asked_again_however_short(s):
+        import voice as V
+        for d in (.6, 1.5): s.assertLess(V.alive(s.say(200, 204, d)), 11.5, d); s.assertGreater(V.alive(s.say(120, 330, d)), 11.5, d)
+
+
 @unittest.skipUnless(DRAW, "add --draw")
 class Draw(unittest.TestCase):
     """Needs Chrome or Edge. Stories are made from the whole vocabulary, so a name that no longer works is found here."""

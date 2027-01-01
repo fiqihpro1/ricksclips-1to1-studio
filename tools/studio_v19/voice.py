@@ -80,7 +80,9 @@ def tighten(x, keep=.13, long_=.20):
     return np.concatenate(out) if out else x
 
 
-def alive(x): y = np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), x).astype(np.float32); m = VG.measure(y) if len(y) > 12000 else dict(range80=99); return m["range80"]
+def alive(x):
+    """Pitch range in semitones. One or two words (under .75 s) have no room for a full melody: 5 semitones are lively there."""
+    y = np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), x).astype(np.float32); g = VG.measure(y)["range80"]; return g if len(y) > 12000 else g * 2.3
 
 
 _EAR = {}
