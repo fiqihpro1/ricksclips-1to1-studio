@@ -22,7 +22,7 @@ const SPEED = { walk: 1.7, run: 4.2, tiptoe: .8, sneak: .8, step: 1.0, push: .9,
 const GROUNDFX = { desert: 'sand', beach: 'sand', snowfield: 'snow', snow_town: 'snow', canyon: 'sand', battlefield: 'dust', farm: 'dust', village: 'dust', kampung: 'dust', rice_field: 'dust', moon: 'dust', construction_site: 'dust', railway: 'dust', factory_yard: 'dust' };
 
 export class Film {
-  constructor(o) { Object.assign(this, { aperture: 1, log: () => { } }, o); this.asp = this.W / this.H; this.scene = new T.Scene(); this.signs = new Signs(); this.sky = new Sky(this.scene, this.R.R); this.sky.quality(this.shadow || 4096, (this.shadow || 4096) / 2); this.sky.sky.shadow.camera.userData.soft = 1; this.R.R.shadowMap.autoUpdate = false; this.tmp = new T.PerspectiveCamera(40, this.asp, .1, 900); this.box3 = new T.Box3(); this.camCache = new Map(); this.impacts = []; this.timing() }
+  constructor(o) { Object.assign(this, { aperture: 1, log: () => { } }, o); this.asp = this.W / this.H; this.scene = new T.Scene(); const many = ['places', 'vehicles', 'objects'].reduce((n, k) => n + Object.keys(this.story[k] || {}).length, 0); this.signs = new Signs(Math.min(many > 24 ? 8192 : 4096, this.R.R.capabilities.maxTextureSize)); this.sky = new Sky(this.scene, this.R.R); this.sky.quality(this.shadow || 4096, (this.shadow || 4096) / 2); this.sky.sky.shadow.camera.userData.soft = 1; this.R.R.shadowMap.autoUpdate = false; this.tmp = new T.PerspectiveCamera(40, this.asp, .1, 900); this.box3 = new T.Box3(); this.camCache = new Map(); this.impacts = []; this.timing() }
 
   // ---------------------------------------------------------------- time
   timing() {
