@@ -74,7 +74,10 @@ class Brush:
     def fill(self, pts, col, a=255):
         q = [tuple(v) for v in self.P(pts)]
         if a >= 255: self.d.polygon(q, fill=(*col, 255)); return
-        lay = self.im.convert("RGB"); ImageDraw.Draw(lay, "RGBA").polygon(q, fill=(*col, a)); lay.putalpha(self.im.getchannel("A")); self.im = lay; self.d = ImageDraw.Draw(self.im)
+        p = np.array(q); x0, y0 = np.maximum(np.floor(p.min(0)).astype(int) - 2, 0); x1, y1 = np.minimum(np.ceil(p.max(0)).astype(int) + 2, (self.w, self.h))
+        if x1 <= x0 or y1 <= y0: return
+        bx = (int(x0), int(y0), int(x1), int(y1)); lay = Image.new("RGBA", (bx[2] - bx[0], bx[3] - bx[1]), (*col, 0)); ImageDraw.Draw(lay).polygon([tuple(v) for v in p - (x0, y0)], fill=(*col, a))
+        self.im.paste(Image.alpha_composite(self.im.crop(bx), lay), bx[:2]); self.d = ImageDraw.Draw(self.im)
 
     def clip_fill(self, shape, draws):
         """draws = [(pts, col, alpha) | ('s', pts, width, col, alpha)] painted only inside `shape` (works on its bounding box)."""

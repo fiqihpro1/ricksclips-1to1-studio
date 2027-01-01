@@ -90,10 +90,10 @@ WH = [wheel(f"w{i}", .50, .30, (x, y, .50), M, TR) for i, (x, y) in enumerate([(
 # arrow board, faces +Y
 for x in (-.75, .75): B("abp", (.09, .09, 1.9), (x, 6.75, 1.95), "steel"); tube("abb", [(x, 6.75, 2.5), (x, 5.9, 1.1)], .035, M["steel"], TR)
 B("ab", (2.5, .14, 1.28), (0, 6.80, 3.28), "blk", .04); B("abf", (2.6, .10, 1.38), (0, 6.77, 3.28), "dark", .03)
-AR = []; on = [(-4, 0), (-3, 1), (-3, -1), (-2, 2), (-2, -2), (-3, 0), (-2, 0), (-1, 0), (0, 0), (1, 0), (2, 0), (3, 0), (4, 0)]
+on = [(-4, 0), (-3, 1), (-3, -1), (-2, 2), (-2, -2), (-3, 0), (-2, 0), (-1, 0), (0, 0), (1, 0), (2, 0), (3, 0), (4, 0)]
 for gx in range(-4, 5):
     for gz in range(-2, 3):
-        if (gx, gz) in on: b = cyl("bulb", .078, .05, (gx * .26, 6.89, 3.28 + gz * .23), lamp["amber"], "y", TR, 14); AR.append((gx, b)); cyl("br", .105, .04, (gx * .26, 6.875, 3.28 + gz * .23), M["steel"], "y", TR, 14)
+        if (gx, gz) in on: cyl("bulb", .078, .05, (gx * .26, 6.89, 3.28 + gz * .23), lamp["amber"], "y", TR, 14); cyl("br", .105, .04, (gx * .26, 6.875, 3.28 + gz * .23), M["steel"], "y", TR, 14)
         elif (gx + gz) % 2 == 0: cyl("bo", .05, .04, (gx * .26, 6.88, 3.28 + gz * .23), M["dark"], "y", TR, 10)
 B("hitch", (1.9, .30, .9), (0, 7.42, .85), "dark", .03); CHW = mat("chev", tex="chev", var=.05); CRW = mat("chevrw", tex="chev_rw", var=.05)
 # folding attenuator: 6 bays x 2 folds, panel length preserved while it collapses
@@ -220,7 +220,6 @@ def sky(f):
     for l in LW: l.data.energy = 1500 * n
     LC.data.energy = 15 * n; LH.data.energy = 500 * n; LK.data.energy = 150 * n * (k == "I"); LK.location = (1.6, -3.4, 3.2); LK.rotation_euler = fac((-.3, .9, -.35)); ey = S.car_y(f); LR.location = (3.6, ey - 5.5, 3.6) if k in "EF" else ((2.5, 20, 5) if k == "C" else (6, 13.5, 4.5)); LR.rotation_euler = fac((-.6, .85, -.55) if k in "EF" else ((-.2, -.9, -.35) if k == "C" else (-.8, -.35, -.5))); LR.data.energy = (260 if k in "EF" else 330) * n * (k in "CEFGH") * (1 + 5 * math.exp(-max(0, f - 241) / 2.5) * (241 <= f < 260))
     for l in CH: l.data.energy = 700 * n * (k in "EF")
-    for gx, b in AR: b.hide_render = k in "CF" and (f // 3) % 5 < (4 - max(gx, -2)) / 2 - 1.4 and False
 
 CAM = W.link(bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))); sc.camera = CAM; CAM.data.sensor_fit = "VERTICAL"; CAM.data.clip_start = .05; CAM.data.clip_end = 1200
 C = {"hero": W.Card("hero", .70), "boss": W.Card("boss", .70), "driver": W.Card("driver", .56)}

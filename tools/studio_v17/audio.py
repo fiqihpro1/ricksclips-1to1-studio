@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Studio v17 - sound mix helpers: everything that is heard is tied to something seen on screen."""
-import subprocess
+import subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 SR = 48000; ROOT = Path(__file__).resolve().parents[2]; SFX = ROOT / "assets/sfx"
@@ -9,7 +9,9 @@ SR = 48000; ROOT = Path(__file__).resolve().parents[2]; SFX = ROOT / "assets/sfx
 def load(p, a=0., d=None, rate=1.0):
     cmd = ["ffmpeg", "-v", "error", "-ss", str(a)] + (["-t", str(d)] if d else []) + ["-i", str(p), "-af", f"asetrate={int(SR * rate)},aresample={SR}" if rate != 1 else "anull", "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"]
     if rate != 1: cmd[cmd.index("-af") + 1] = f"aresample={SR},asetrate={int(SR * rate)},aresample={SR}"
-    return np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
+    r = subprocess.run(cmd, capture_output=True)
+    if r.returncode: raise RuntimeError(f"ffmpeg could not read {p}: {r.stderr.decode(errors='replace').strip()}")
+    return np.frombuffer(r.stdout, np.float32).reshape(-1, 2).copy()
 
 
 def fade(x, i=.005, o=.05):
@@ -41,9 +43,12 @@ def master(x, out, lufs=-14., tp=-1.5):
     import re
     t = str(out) + ".tmp.wav"; sf.write(t, x.astype(np.float32), SR, subtype="FLOAT")
     def I(p): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", p, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr)[-1])
-    g = lufs - I(t)
-    for _ in range(3):
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", t, "-af", f"volume={g}dB,aresample=192000,alimiter=limit={10 ** ((tp - .5) / 20)}:attack=3:release=60:level=0,aresample={SR}", str(out)], check=True); e = lufs - I(str(out))
-        if abs(e) < .15: break
-        g += e
-    Path(t).unlink(); return I(str(out))
+    try:
+        g = lufs - I(t)
+        for _ in range(3):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", t, "-af", f"volume={g}dB,aresample=192000,alimiter=limit={10 ** ((tp - .5) / 20)}:attack=3:release=60:level=0,aresample={SR}", str(out)], check=True); got = I(str(out)); e = lufs - got
+            if abs(e) < .15: break
+            g += e
+        else: print(f"WARNING: {out} is {got:.1f} LUFS, target {lufs:.1f}: the limiter holds it back", file=sys.stderr)
+        return got
+    finally: Path(t).unlink(missing_ok=True)

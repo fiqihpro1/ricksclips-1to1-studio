@@ -99,7 +99,7 @@ def merged(name, parts, m, normals=None, cols=None):
 
 
 def leafmat(name, rough=.7):
-    m = mat(name, ink=0, var=0, rough=rough); nt = m.node_tree; a = nt.nodes.new("ShaderNodeVertexColor"); a.layer_name = "tone"; nt.links.new(a.outputs[0], bsdf(m).inputs["Base Color"]); return m
+    m = mat(name, ink=0, var=0, rough=rough); nt = m.node_tree; a = nt.nodes.new("ShaderNodeVertexColor"); a.layer_name = "tone"; c = bsdf(m).inputs["Base Color"]; nt.nodes.remove(c.links[0].from_node); nt.links.new(a.outputs[0], c); return m
 
 
 def quads(c, n_dir, size, rng, flat=.0):           # leaf quads around centres c, roughly facing n_dir
@@ -129,7 +129,8 @@ def place_tree(me, tr, bark, loc, s, rz):
 
 
 def tufts(name, pts, rng, m, pal, h=.34, blades=13, flowers=.0):
-    P, N, C = [], [], []; pts = np.asarray(pts, float)
+    P, N, C = [], [], []; pts = np.asarray(pts, float).reshape(-1, 3)
+    if not len(pts): return empty(name)
     for (x, y, z), s in zip(pts, rng.uniform(.6, 1.5, len(pts))):
         k = blades; a = rng.uniform(0, 6.28, k); l = h * s * rng.uniform(.55, 1.2, k); b = np.stack([x + rng.normal(0, .07, k), y + rng.normal(0, .07, k), np.full(k, z)], 1); d = np.stack([np.cos(a), np.sin(a), np.zeros(k)], 1); w = np.stack([-np.sin(a), np.cos(a), np.zeros(k)], 1) * .018 * (1 + s)
         mid = b + d * l[:, None] * .22 + np.array([0, 0, 1]) * l[:, None] * .6; tip = b + d * l[:, None] * .62 + np.array([0, 0, 1]) * l[:, None]; q = np.stack([b - w, b + w, tip + w * .1, mid - w], 1).reshape(-1, 3); P.append(q); N.append(np.tile([0, -.25, 1.], (4 * k, 1))); t = rng.uniform(0, 1, (k, 1)); c = np.array(pal[0]) + (np.array(pal[1]) - np.array(pal[0])) * t; cc = np.repeat(c, 4, 0); cc[0::4] *= .55; cc[1::4] *= .55; C.append(cc)

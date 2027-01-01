@@ -26,6 +26,7 @@ def pop(f, f0, amp=.10, d=9.): t = f - f0; return 0. if t < 0 else amp * math.ex
 def tod(f): return keys(f, [(94, 0.), (105, 1.), (117, 2.)])                       # 0 day, 1 dusk, 2 night
 def crush(f):
     if f >= CUT["I"]: return 1.
+    # H is a slow-motion replay from the inside, so the box starts whole again on that cut (on purpose)
     if f >= CUT["H"]: return .04 + .96 * keys(f, [(302, 0.), (366, 1.)])
     return 0. if f < IMPACT else .97 * eo((f - IMPACT) / 20) + .03 * math.exp(-(f - IMPACT) / 7) * math.sin((f - IMPACT) * .8)
 def squeeze(s, c, k=.36): return s if s < 1 - c else (1 - c) + (s - (1 - c)) * k    # progressive collapse from the nose

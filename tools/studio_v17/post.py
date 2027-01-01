@@ -92,9 +92,19 @@ def caption(img, t, age, cy=.705):
     d.text((x + 3 * s, y + 7 * s), t, font=f, fill=(12, 8, 14), anchor="mm", stroke_width=sw, stroke_fill=(12, 8, 14)); d.text((x, y), t, font=f, fill=(255, 255, 255), anchor="mm", stroke_width=sw, stroke_fill=(12, 8, 14)); return np.array(im)
 
 
+def ready(mtime, now, start, watch):
+    """Batch mode takes every frame. Watch mode takes only frames written in this run, once they have settled."""
+    return not watch or (mtime > start and now - mtime > 1.2)
+
+
+def workers_gone(W):
+    """True when render.sh has workers and all of them have exited, so nothing more will arrive."""
+    L = list(W.glob("worker_*")); return bool(L) and all(p.read_text().startswith("exit") for p in L)
+
+
 def _one(a):
     exr, m, out, cap, rm = a
-    cv2.setNumThreads(2); im = finish(exr, m); nc = im
+    cv2.setNumThreads(2); im = finish(exr, m)
     if cap: im = caption(im, *cap)
     cv2.imwrite(out, im[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 1])
     if rm: os.remove(exr)
@@ -107,11 +117,11 @@ if __name__ == "__main__":                      # post.py <workdir> [--keep] [--
     def job(p): f = int(p.stem); c = next(((t, f - a, meta.get("caption_cy", .705)) for t, a, b in cs if a <= f < b), None); return (str(p), meta["grade"][str(f)], str(W / "png" / f"{f:05d}.png"), c, not keep)
     done = {p.stem for p in (W / "png").glob("*.png")} if nwatch else set(); t0 = time.time()
     with ProcessPoolExecutor(3) as ex:
-        fs = []
+        fs = []; quiet = 0
         while True:
-            new = [p for p in sorted((W / "exr").glob("*.exr")) if p.stem not in done and str(int(p.stem)) in meta["sprites"] and (not nwatch or (p.stat().st_mtime > t0 and time.time() - p.stat().st_mtime > 1.2))]   # watch mode: only frames written since this run began
+            new = [p for p in sorted((W / "exr").glob("*.exr")) if p.stem not in done and str(int(p.stem)) in meta["sprites"] and ready(p.stat().st_mtime, time.time(), t0, nwatch)]; quiet = 0 if new else quiet + 1
             for p in new: done.add(p.stem); fs.append(ex.submit(_one, job(p)))
-            if len(done) >= nwatch or (time.time() - t0 > 1500): break
+            if len(done) >= nwatch or (nwatch and quiet > 6 and workers_gone(W)): break
             time.sleep(.5)
         for f in fs: f.result()
     print("post", len(done), "frames", round(time.time() - t0, 1), "s")
