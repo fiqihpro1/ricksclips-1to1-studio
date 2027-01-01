@@ -41,13 +41,13 @@ def duck(voice, depth=.42, a=.02, r=.22):
 def master(x, out, lufs=-14., tp=-1.5):
     """Measured two-step loudness: static gain to target, then a look-ahead limiter at 4x oversampling."""
     import re
-    t = str(out) + ".tmp.wav"; sf.write(t, x.astype(np.float32), SR, subtype="FLOAT")
+    t = str(out) + ".tmp.wav"
     def I(p):
         r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", p, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, errors="replace"); m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
         if r.returncode or not m: raise RuntimeError(f"ffmpeg could not measure the loudness of {p}: {r.stderr.strip()[-400:]}")
         return float(m[-1])
     try:
-        g = lufs - I(t)
+        sf.write(t, x.astype(np.float32), SR, subtype="FLOAT"); g = lufs - I(t)
         for _ in range(3):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", t, "-af", f"volume={g}dB,aresample=192000,alimiter=limit={10 ** ((tp - .5) / 20)}:attack=3:release=60:level=0,aresample={SR}", str(out)], check=True); got = I(str(out)); e = lufs - got
             if abs(e) < .15: break

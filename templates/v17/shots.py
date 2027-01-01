@@ -9,7 +9,8 @@ W, H = __SIZE__
 WORDS = EP / "audio/words.json"; FPS = 30
 _w = json.load(open(WORDS, encoding="utf8")) if WORDS.exists() else []
 N = max(90, round(_w[-1]["b"] * FPS) + 2) if _w else 150                         # no narration yet: 5 seconds
-CUT = {"A": 0, "B": round(N * .36), "C": round(N * .70)}; ORDER = list(CUT)     # PLACEHOLDER: replace with word starts
+def near(p): return min((round(w["a"] * FPS) for w in _w), key=lambda f: abs(f - N * p)) if len(_w) > 6 else round(N * p)      # the word start closest to this part of the film
+CUT = {"A": 0, "B": near(.36), "C": near(.70)}; ORDER = list(CUT)               # PLACEHOLDER: choose the words yourself
 
 
 def shot(f): return [k for k in ORDER if CUT[k] <= f][-1]

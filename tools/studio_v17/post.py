@@ -107,7 +107,7 @@ def _one(a):
     exr, m, out, cap, rm = a
     cv2.setNumThreads(2); im = finish(exr, m)
     if cap: im = caption(im, *cap)
-    cv2.imwrite(out, im[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    part = out + ".part"; Path(part).write_bytes(cv2.imencode(".png", im[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 1])[1].tobytes()); os.replace(part, out)     # a frame exists only once it is whole
     if rm: os.remove(exr)
     return out
 

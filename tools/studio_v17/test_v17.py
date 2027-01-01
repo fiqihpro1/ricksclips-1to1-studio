@@ -52,11 +52,12 @@ class T(unittest.TestCase):
     def test_throttle_checks_only_waiting_frames_and_notices_a_stall(s):
         calls = []; t = shotkit.Throttle(lambda f: calls.append(f) or True, limit=2)
         for f in range(300): t.wait(); t.add(f)
-        s.assertLessEqual(len(calls), 300); now = [0.]; t = shotkit.Throttle(lambda f: False, limit=1, patience=5, sleep=lambda x: now.__setitem__(0, now[0] + x), clock=lambda: now[0]); [t.add(f) for f in range(3)]
+        s.assertLessEqual(len(calls), 300)          # one look per frame; rescanning every earlier frame would need 44,850
+        now = [0.]; t = shotkit.Throttle(lambda f: False, limit=1, patience=5, sleep=lambda x: now.__setitem__(0, now[0] + x), clock=lambda: now[0]); [t.add(f) for f in range(3)]
         with s.assertRaisesRegex(RuntimeError, "finisher"): t.wait()
 
     def test_numba_threads_are_limited(s):
-        r = subprocess.run([sys.executable, "-c", f"import sys; sys.path.insert(0, {str(HERE)!r}); import post, numba; print(numba.config.NUMBA_NUM_THREADS)"], capture_output=True, text=True, env={k: v for k, v in __import__("os").environ.items() if k != "NUMBA_NUM_THREADS"}); s.assertLessEqual(int(r.stdout), 3)
+        r = subprocess.run([sys.executable, "-c", f"import sys; sys.path.insert(0, {str(HERE)!r}); import post, numba; print(numba.config.NUMBA_NUM_THREADS)"], capture_output=True, text=True, env={k: v for k, v in __import__("os").environ.items() if k != "NUMBA_NUM_THREADS"}); s.assertEqual(r.returncode, 0, r.stderr); s.assertLessEqual(int(r.stdout), 3)
 
     def test_template_survives_empty_words(s):
         e = s.d / "a/b/v17"; e.mkdir(parents=True); (s.d / "a/b/audio").mkdir(); (s.d / "a/b/audio/words.json").write_text("[]"); c = (ROOT / "templates/v17/shots.py").read_text(encoding="utf-8").replace("__SIZE__", "1080, 1920").replace("ROOT = Path(__file__).resolve().parents[3]", f"ROOT = Path({str(ROOT)!r})"); (e / "shots.py").write_text(c, encoding="utf-8"); r = subprocess.run([sys.executable, str(e / "shots.py"), "--count"], capture_output=True, text=True); s.assertEqual(r.stdout.strip(), "150", r.stderr)
@@ -64,6 +65,23 @@ class T(unittest.TestCase):
     def test_sheet_without_frames_is_a_clear_message(s):
         (s.d / "meta.json").write_text(json.dumps(dict(sprites={"0": {}})))
         for f in (ROOT / "templates/v17/sheet.py", ROOT / "episodes/pekerjaan_paling_ngeri_di_jalan_tol/v17/sheet.py"): r = subprocess.run([sys.executable, str(f), str(s.d / "o.png"), str(s.d)], capture_output=True, text=True); s.assertEqual(r.returncode, 1); s.assertIn("none of these frames", r.stderr)
+
+    def test_master_cleans_up_when_the_file_cannot_be_written(s):
+        def half(p, *a, **k): Path(p).write_bytes(b"half"); raise OSError("disk full")
+        with mock.patch.object(audio.sf, "write", half), s.assertRaisesRegex(OSError, "disk full"): audio.master(np.zeros((4800, 2)), s.d / "m.wav")
+        s.assertEqual(list(s.d.iterdir()), [])
+
+    def test_sheet_has_at_most_40_pictures_and_skips_damaged_ones(s):
+        (s.d / "png").mkdir(); [cv2.imwrite(str(s.d / "png" / f"{i:05d}.png"), np.full((64, 36, 3), 200, np.uint8)) for i in range(79)]; (s.d / "png/00000.png").write_bytes(b"half"); (s.d / "meta.json").write_text(json.dumps(dict(sprites={str(i): {} for i in range(79)})))
+        for f in (ROOT / "templates/v17/sheet.py", ROOT / "episodes/pekerjaan_paling_ngeri_di_jalan_tol/v17/sheet.py"): subprocess.run([sys.executable, str(f), str(s.d / "o.png"), str(s.d)], check=True); h, w = cv2.imread(str(s.d / "o.png")).shape[:2]; s.assertEqual((w, h), (5 * 360, 8 * 640))
+
+    def test_finished_frame_appears_whole(s):
+        seen = []; real = post.os.replace
+        with mock.patch.object(post, "finish", lambda e, m: np.zeros((32, 18, 3), np.uint8)), mock.patch.object(post.os, "replace", lambda a, b: (seen.append((Path(a).exists(), Path(b).exists())), real(a, b))): post._one(("x.exr", {}, str(s.d / "00001.png"), None, False))
+        s.assertEqual(seen, [(True, False)]); s.assertIsNotNone(cv2.imread(str(s.d / "00001.png"))); s.assertEqual([p.name for p in s.d.iterdir()], ["00001.png"])
+
+    def test_template_cuts_sit_on_words(s):
+        e = s.d / "a/b/v17"; e.mkdir(parents=True); (s.d / "a/b/audio").mkdir(); W = [dict(w="x", a=i * .37, b=i * .37 + .3) for i in range(30)]; (s.d / "a/b/audio/words.json").write_text(json.dumps(W)); c = (ROOT / "templates/v17/shots.py").read_text(encoding="utf-8").replace("__SIZE__", "1080, 1920").replace("ROOT = Path(__file__).resolve().parents[3]", f"ROOT = Path({str(ROOT)!r})"); (e / "shots.py").write_text(c + "\n", encoding="utf-8"); r = subprocess.run([sys.executable, "-c", f"import sys; sys.path.insert(0, {str(e)!r}); import shots; print(shots.CUT['B'], shots.CUT['C'])"], capture_output=True, text=True); s.assertEqual(r.returncode, 0, r.stderr); [s.assertIn(int(x), [round(w["a"] * 30) for w in W]) for x in r.stdout.split()]
 
 
 if __name__ == "__main__": unittest.main()
