@@ -3,13 +3,6 @@ import { Composition } from "remotion";
 import { PirateShip } from "../examples/pirate_ship/PirateShip";
 import { FRAMES as PS_FRAMES, FPS as PS_FPS, WIDTH as PS_W, HEIGHT as PS_H } from "../examples/pirate_ship/layout";
 import {
-  HybridBridgeActors,
-  HYBRID_ATLAS_HEIGHT,
-  HYBRID_ATLAS_WIDTH,
-  HYBRID_FPS,
-  HYBRID_FRAMES,
-} from "./hybrid/HybridBridgeActors";
-import {
   HybridBridgeActorsV13,
   HybridBridgePeopleSheetV15,
   HybridBridgeThumbV13,
@@ -79,7 +72,6 @@ import { Episode as WorldShowcaseV6Episode, EPISODE_META as WorldShowcaseV6Meta 
 export const Root: React.FC = () => (
   <>
       <Composition id="PirateShip" component={PirateShip} durationInFrames={PS_FRAMES} fps={PS_FPS} width={PS_W} height={PS_H} defaultProps={{ hour: "afternoon" as const, skeleton: false }} />
-      <Composition id="HybridBridgeActors" component={HybridBridgeActors} durationInFrames={HYBRID_FRAMES} fps={HYBRID_FPS} width={HYBRID_ATLAS_WIDTH} height={HYBRID_ATLAS_HEIGHT} />
       <Composition id="HybridBridgeActorsV13" component={HybridBridgeActorsV13} durationInFrames={V13_FRAMES} fps={V13_FPS} width={V13_WIDTH} height={V13_HEIGHT} />
       <Composition id="HybridBridgeThumbV13" component={HybridBridgeThumbV13} durationInFrames={1} fps={V13_FPS} width={V13_WIDTH} height={V13_HEIGHT} />
       <Composition id="HybridBridgePeopleSheetV15" component={HybridBridgePeopleSheetV15} durationInFrames={1} fps={V13_FPS} width={1280} height={720} />

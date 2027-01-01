@@ -51,7 +51,9 @@ def camera(f):                                   # -> pos, target, vertical fov 
         sh = .085 * math.exp(-(f - IMPACT) / 5.5); j = (math.sin(f * 2.7) * sh, math.cos(f * 3.3) * sh)
         return (7.3 - .9 * ss(t), 11.3 - 1.5 * eo(t) + j[0], .62 + j[1]), (0, 10.5 - 1.2 * eo(t) + j[0], 1.30 + j[1]), 54. + 2 * ss(t), .03
     if k == "R": return lp((-4.7, 5.2, 1.62), (-5.15, 5.9, 1.60), eo(t)), (-6.5, 8.6, 1.58), lp(40., 36., eo(t)), .03
-    if k == "H": return lp((7.2, 12.2, 1.9), (6.4, 9.9, .62), ss(t)), lp((0, 9.75, 1.05), (0, 9.55, 1.22), ss(t)), lp(51., 56., ss(t)), lp(.03, -.02, ss(t))
+    if k == "H" and f < 336:                     # high three-quarter: honeycomb in front, car and driver behind it (fills a 9:16 frame)
+        u = ss((f - 297) / 38); return lp((4.3, 5.3, 3.5), (3.7, 5.7, 2.7), u), lp((.15, 10.55, .75), (.15, 10.35, .85), u), lp(57., 53., u), lp(.05, .01, u)
+    if k == "H": u = ss((f - 336) / 38); return lp((3.9, 8.3, 1.35), (3.9, 8.9, 1.25), u), lp((.7, 8.35, .86), (.6, 8.50, .90), u), lp(36., 47., u), lp(-.04, .03, u)
     p = pop(f, 377, .05); return keys(f, [(375, (.66, -2.0, 2.10)), (394, (.66, -1.75, 2.12))]), (.40, 2.2, 1.92 + p), 34., -.045
 
 
@@ -101,6 +103,7 @@ def _paint(a):
 
 if __name__ == "__main__":
     from concurrent.futures import ProcessPoolExecutor
+    if sys.argv[1] == "--count": print(N); sys.exit()
     W = Path(sys.argv[1]).resolve(); (W / "spr").mkdir(parents=True, exist_ok=True); fr = [int(x) for x in sys.argv[2:]] or range(N); ver = hashlib.md5((ROOT / "tools/studio_v17/charpaint.py").read_bytes()).hexdigest()[:6]
     spr, jobs = {}, {}
     for f in fr:

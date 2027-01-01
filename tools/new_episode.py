@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Create a new @RicksClips3000 × @SegmentZero × @BackwardsBrillianceTV 1:1 Studio v12.0 TRUE HYBRID (Three.js 30 FPS Fluid Character & Facial Acting Atlas × Blender 5.3.1 Cycles OptiX Photoreal World + Poly Haven CC0 Surfaces/HDRI + Sketchfab Downloadable `.glb`/`.glTF` Hero Assets) episode folder in episodes/<slug>/ and rebuild src/Root.tsx.
-Primary Flagship Hybrid Engine: `src/hybrid/` (Three.js 30 FPS transparent 5x2 RGBA Actor Atlas) + `tools/blender_v11/` (`cycles_engine.py`, `composite_captions_hud.py`, modeled after `bridge_photoreal_v11.py`).
+Default engine: Studio v17 (`tools/studio_v17/`, one EEVEE pass, painted characters inside the 3D world; files from `templates/v17/`).
+Pass `--engine v16` for the older Three.js + Cycles hybrid described below.
 Enforces Studio v12.0 Hybrid (Gemini Helium, Gemini Neon & Claude Free Desktop Deterministic Parity):
 - Real-World Civil Spatial Zoning (`RealWorldSpatialZones.ts`: `createRealWorldStreetZones`/`createRealWorldBridgeZones`, `buildRealWorldRoadMarkings`, `auditSpatialZoning` = `0 violations` in `checks.ts`)
 - 34-Wardrobe Diverse Living Cast (`buildLivingSidewalkCrowd` + >=4 distinct archetypes per episode) & Visible Seated 2.5D Vehicle Drivers (`driver:` in `buildAnimatedVehicle`)
@@ -51,8 +52,35 @@ def to_pascal(slug: str) -> str:
     return "".join(w.capitalize() for w in re.split(r"[^a-zA-Z0-9]+", slug) if w)
 
 
+def _hybrid_parts(root_text: str) -> tuple[list[str], list[str]]:
+    """Hybrid imports and compositions are added to Root.tsx by hand; a refresh must keep them."""
+    imports = re.findall(r'^import \{[^}]*\} from "\./hybrid/[^"]+";', root_text, flags=re.M)
+    comps = re.findall(r'^ *<Composition id="Hybrid[^\n]*/>', root_text, flags=re.M)
+    return imports, comps
+
+
+def scaffold_v17(slug: str, title: str, lang: str, fmt: str) -> Path:
+    """Studio v17 episode: script + audio folder + a starter scene that renders as it is. Never overwrites existing files."""
+    ep = EPISODES_DIR / slug
+    for d in ("audio", "out", "v17"):
+        (ep / d).mkdir(parents=True, exist_ok=True)
+    if not (ep / "script.txt").exists():
+        draft = "Replace this draft with the real script." if lang == "en" else "Ganti draf ini dengan naskah yang sebenarnya."
+        (ep / "script.txt").write_text(f"Narrator: {draft}\n", encoding="utf-8")
+    if not (ep / "NOTES.md").exists():
+        (ep / "NOTES.md").write_text(f"# {title}\n", encoding="utf-8")
+    size = "1920, 1080" if fmt == "long" else "1080, 1920"
+    for src in sorted((STUDIO / "templates" / "v17").glob("*.*")):
+        dst = ep / "v17" / src.name
+        if not dst.exists():
+            dst.write_bytes(src.read_bytes().replace(b"__SIZE__", size.encode()))
+    return ep
+
+
 def regenerate_root() -> None:
     SRC_DIR.mkdir(parents=True, exist_ok=True)
+    old_root = (SRC_DIR / "Root.tsx").read_text(encoding="utf-8") if (SRC_DIR / "Root.tsx").exists() else ""
+    hybrid_imports, hybrid_comps = _hybrid_parts(old_root)
     ep_dirs = sorted(
         [d for d in EPISODES_DIR.iterdir() if d.is_dir() and (d / "Episode.tsx").exists()],
         key=lambda p: p.name,
@@ -67,6 +95,8 @@ def regenerate_root() -> None:
     comps = [
         '      <Composition id="PirateShip" component={PirateShip} durationInFrames={PS_FRAMES} fps={PS_FPS} width={PS_W} height={PS_H} defaultProps={{ hour: "afternoon" as const, skeleton: false }} />',
     ]
+    imports += hybrid_imports
+    comps += hybrid_comps
 
     for d in ep_dirs:
         p = to_pascal(d.name)
@@ -444,8 +474,8 @@ def scaffold_episode(slug: str, title: str, lang: str, preset_id: str, fmt: str,
             f'      return () => {{ scene.remove(xray); }};\n'
             f'    }}\n'
             f'    const stageRig = new THREE.Group();\n'
-            f'    stageRig.name = "synced_stage_rig_v10";
-    void buildLivingSidewalkCrowd; void buildRealWorldRoadMarkings;\n'
+            f'    stageRig.name = "synced_stage_rig_v10";\n'
+            f'    void buildLivingSidewalkCrowd; void buildRealWorldRoadMarkings;\n'
             f'    stageRig.position.set(0, phys.heaveY, 0);\n'
             f'    stageRig.rotation.set(phys.pitchX, 0, phys.rollZ);\n'
             f'    const obstacles = obstaclesRef.current ?? buildStaticObstacles();\n'
@@ -636,6 +666,7 @@ def main() -> None:
     ap.add_argument("--from-automation", action="store_true", help="Run tools/run_topic_automation.py FIRST to pick the #1 viral topic & world automatically!")
     ap.add_argument("--skip-fetch", action="store_true", help="Pass --skip-fetch when using --from-automation")
     ap.add_argument("--refresh-only", action="store_true")
+    ap.add_argument("--engine", default="v17", choices=["v17", "v16"], help="v17 = paint & ink in one pass (default); v16 = older Three.js + Cycles hybrid")
     args = ap.parse_args()
 
     EPISODES_DIR.mkdir(parents=True, exist_ok=True)
@@ -652,6 +683,17 @@ def main() -> None:
         args.preset = pick_data["preset"]
         args.world = pick_data["world_theme"]
 
+    if args.slug and not args.refresh_only and args.engine == "v17":
+        ep = scaffold_v17(args.slug, args.title, args.lang, args.fmt)
+        v, o = f"episodes/{args.slug}/v17", f"out/{args.slug}"
+        print(f"Scaffolded Studio v17 episode at {ep}")
+        print(f"  [1] Write episodes/{args.slug}/script.txt, then grade it: tools/grade_opening_3s.py --slug {args.slug} --record ; tools/check_script_glist.py {args.slug} --v15 --v16")
+        print("  [2] Voice: tools/make_voice.py (writes audio/voice.wav + audio/words.json)")
+        print(f"  [3] Replace the placeholder shots in {v}/shots.py and the props in {v}/scene.py")
+        print(f"  [4] Look first: sh {v}/still.sh {o}_test 60 0 40 90")
+        print(f"  [5] sh {v}/render.sh {o} ; python {v}/mix.py {o}.wav ; sh {v}/encode.sh {o} {o}.wav episodes/{args.slug}/out/{args.slug}_final.mp4")
+        print(f"  [6] python checkers/reference_gate.py episodes/{args.slug}/out/{args.slug}_final.mp4, then look at the frames")
+        return
     if args.slug and not args.refresh_only:
         ep = scaffold_episode(args.slug, args.title, args.lang, args.preset, args.fmt, world_theme=args.world)
         print(f"Scaffolded Studio v10.0 Real-World Spatial Zoning + 34-Wardrobe Diverse Cast + 1.8M Viral Retention ({args.fmt}, lang={args.lang}, world={args.world}, preset={args.preset}) episode at {ep}")

@@ -1,7 +1,7 @@
 # Studio v17: paint & ink, one pass
 
 An alternative to the two-pass pipeline (Cycles world at 55 % scale + Three.js characters pasted on top).
-Status: built and tried on one episode. The `ricksclips ...` triggers still run v16.1.
+Status: the default engine for new episodes since v17. One finished example so far.
 
 | File | Job |
 |---|---|
@@ -9,8 +9,12 @@ Status: built and tried on one episode. The `ricksclips ...` triggers still run 
 | `textures.py` | Painted road, grass, day/dusk/night skies, signs, dust (cached in `out/v17_cache/tex`) |
 | `world.py` | Blender blocks: inked materials, trees, grass, wheels, character cards. EEVEE at native 1080x1920 |
 | `post.py` | Haze, brush filter, ink lines from depth + normals, bloom, grade, captions |
+| `shotkit.py` | Easing, day/dusk/night grades, sprite and meta step |
+| `stage.py` | Ready outdoor stage (sky, sun, grass, trees), actors, lamps, render loop |
 | `audio.py` | Mix helpers: ducking, placement, loudness to -14 LUFS |
 | `../../checkers/reference_gate.py` | Compares a render with numbers measured on the three reference channels |
+
+`python tools/new_episode.py <slug>` copies `templates/v17/` into the episode; it renders as it is, with placeholder shots and props.
 
 An episode owns `episodes/<slug>/v17/`: `shots.py` (cuts, camera, time of day, acting - the only source of timing),
 `scene.py` (its world), `mix.py` (its sound), plus `still.sh`, `sheet.py`, `render.sh`, `encode.sh`.

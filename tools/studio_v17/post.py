@@ -56,7 +56,7 @@ def tone(x, ex):
 def finish(exr, m):
     """m: {haze:[r,g,b], haze_d, ex, sat, con, bloom, warm}"""
     c = read_exr(exr); rgb = np.stack([pick(c, "Combined.R"), pick(c, "Combined.G"), pick(c, "Combined.B")], -1); z = pick(c, "Depth.Z", "Depth.V", "Depth.X"); N = np.stack([pick(c, "Normal.X"), pick(c, "Normal.Y"), pick(c, "Normal.Z")], -1)
-    ink = pick(c, "ink.X", "ink.V", "ink.Z", "ink"); H, W = z.shape; s = W / 1080; z = np.nan_to_num(z, posinf=1e4); z = np.minimum(z, 1e4); sky = z > 300; char = np.clip((ink - 1.5) * 2, 0, 1) ; rgb = np.nan_to_num(rgb)
+    ink = pick(c, "ink.X", "ink.V", "ink.Z", "ink"); H, W = z.shape; s = min(W, H) / 1080; z = np.nan_to_num(z, posinf=1e4); z = np.minimum(z, 1e4); sky = z > 300; char = np.clip((ink - 1.5) * 2, 0, 1) ; rgb = np.nan_to_num(rgb)
     hz = (1 - np.exp(-np.maximum(z - 14, 0) / m["haze_d"])) * .80 * (~sky); rgb = rgb * (1 - hz[..., None]) + np.array(m["haze"], np.float32) * hz[..., None]
     if m.get("bloom", 0):
         br = np.maximum(rgb - 1.0, 0) * (1 - .9 * char[..., None]); br = np.minimum(br, 6); sm = cv2.resize(br, (W // 4, H // 4), interpolation=cv2.INTER_AREA); g = sum(cv2.GaussianBlur(sm, (0, 0), r * s) * k for r, k in ((3, .5), (10, .35), (30, .30))); glow = cv2.resize(g, (W, H)) * m["bloom"]
@@ -88,7 +88,7 @@ def cards(words, fps=30):
 
 def caption(img, t, age, cy=.705):
     from PIL import Image, ImageDraw, ImageFont
-    H, W = img.shape[:2]; s = W / 1080; k = {0: .90, 1: 1.05}.get(age, 1.0); f = ImageFont.truetype(str(FONT), int(70 * s * k)); im = Image.fromarray(img); d = ImageDraw.Draw(im); x, y = W / 2, H * cy; sw = max(2, int(8 * s))
+    H, W = img.shape[:2]; s = min(W, H) / 1080; k = {0: .90, 1: 1.05}.get(age, 1.0); f = ImageFont.truetype(str(FONT), int(70 * s * k)); im = Image.fromarray(img); d = ImageDraw.Draw(im); x, y = W / 2, H * cy; sw = max(2, int(8 * s))
     d.text((x + 3 * s, y + 7 * s), t, font=f, fill=(12, 8, 14), anchor="mm", stroke_width=sw, stroke_fill=(12, 8, 14)); d.text((x, y), t, font=f, fill=(255, 255, 255), anchor="mm", stroke_width=sw, stroke_fill=(12, 8, 14)); return np.array(im)
 
 
@@ -104,12 +104,12 @@ def _one(a):
 if __name__ == "__main__":                      # post.py <workdir> [--keep] [--watch N]
     W = Path(sys.argv[1]); meta = json.load(open(W / "meta.json")); keep = "--keep" in sys.argv; nwatch = int(sys.argv[sys.argv.index("--watch") + 1]) if "--watch" in sys.argv else 0
     os.environ["NUMBA_NUM_THREADS"] = "3"; (W / "png").mkdir(exist_ok=True); cs = cards(json.load(open(meta["words"], encoding="utf8"))) if meta.get("words") else []
-    def job(p): f = int(p.stem); c = next(((t, f - a) for t, a, b in cs if a <= f < b), None); return (str(p), meta["grade"][str(f)], str(W / "png" / f"{f:05d}.png"), c, not keep)
+    def job(p): f = int(p.stem); c = next(((t, f - a, meta.get("caption_cy", .705)) for t, a, b in cs if a <= f < b), None); return (str(p), meta["grade"][str(f)], str(W / "png" / f"{f:05d}.png"), c, not keep)
     done = {p.stem for p in (W / "png").glob("*.png")} if nwatch else set(); t0 = time.time()
     with ProcessPoolExecutor(3) as ex:
         fs = []
         while True:
-            new = [p for p in sorted((W / "exr").glob("*.exr")) if p.stem not in done and (time.time() - p.stat().st_mtime > 1.2)]
+            new = [p for p in sorted((W / "exr").glob("*.exr")) if p.stem not in done and str(int(p.stem)) in meta["sprites"] and (not nwatch or (p.stat().st_mtime > t0 and time.time() - p.stat().st_mtime > 1.2))]   # watch mode: only frames written since this run began
             for p in new: done.add(p.stem); fs.append(ex.submit(_one, job(p)))
             if len(done) >= nwatch or (time.time() - t0 > 1500): break
             time.sleep(.5)

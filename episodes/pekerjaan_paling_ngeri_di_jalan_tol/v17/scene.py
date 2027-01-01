@@ -18,7 +18,7 @@ for i in range(-4, 10): mesh("road", [(-7.5, i * 30, 0), (7.5, i * 30, 0), (7.5,
 GR = mat("gravel", (.40, .34, .27), .95, ink=0, var=.35, scale=9)
 for x0, x1 in ((-9.2, -7.5), (7.5, 9.2)): mesh("gr", [(x0, -120, -.01), (x1, -120, -.01), (x1, 300, -.01), (x0, 300, -.01)], [(0, 1, 2, 3)], GR, uv=[(0, 0), (1, 0), (1, 1), (0, 1)])
 def hill(x0, sgn):
-    nx, ny = 46, 110; xs = np.linspace(0, 190, nx) ** 1.0; ys = np.linspace(-150, 330, ny); X, Y = np.meshgrid(xs, ys); Z = -.04 + 11 * (1 - np.cos(np.clip((X - 24) / 90, 0, 1) * np.pi)) / 2 * (1 + .45 * np.sin(Y * .031 + sgn) + .25 * np.sin(Y * .083 + 2)) + .22 * np.sin(X * .5) * np.sin(Y * .41) * np.clip(X / 6, 0, 1)
+    nx, ny = 46, 110; xs = np.linspace(0, 125, nx) ** 1.0; ys = np.linspace(-150, 268, ny); X, Y = np.meshgrid(xs, ys); Z = -.04 + 11 * (1 - np.cos(np.clip((X - 24) / 90, 0, 1) * np.pi)) / 2 * (1 + .45 * np.sin(Y * .031 + sgn) + .25 * np.sin(Y * .083 + 2)) + .22 * np.sin(X * .5) * np.sin(Y * .41) * np.clip(X / 6, 0, 1)
     V = np.stack([x0 + sgn * X, Y, Z], -1).reshape(-1, 3); F = [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]; F = F if sgn > 0 else [f[::-1] for f in F]; uv = [(V[k][0] / 400, V[k][1] / 400) for f in F for k in f]; mesh("hill", V, F, G, uv=uv, smooth=True)
     def h(x, y): X_ = abs(x - x0); return float(-.04 + 11 * (1 - math.cos(S.cl((X_ - 24) / 90) * math.pi)) / 2 * (1 + .45 * math.sin(y * .031 + sgn) + .25 * math.sin(y * .083 + 2)))
     return h
@@ -238,8 +238,9 @@ fr = []
 for s in A[2].split(","):
     if "-" in s: r, _, st_ = s.partition(":"); a_, b_ = r.split("-"); fr += list(range(int(a_), int(b_) + 1, int(st_ or 1)))
     else: fr.append(int(s))
-fr = [f for f in fr if not (WD / "png" / f"{f:05d}.png").exists()]; (WD / "exr").mkdir(exist_ok=True); (WD / "tmp").mkdir(exist_ok=True); print("built", round(time.time() - t00, 1)); t0 = time.time()
-for f in fr:
-    while len(list((WD / "exr").glob("*.exr"))) > 24: time.sleep(.3)          # never outrun the finisher (82 MB per frame)
+for d_ in ("png", "exr", "tmp"): (WD / d_).mkdir(exist_ok=True)
+done = lambda f: (WD / "png" / f"{f:05d}.png").exists(); fr = fr if "--redo" in A else [f for f in fr if not done(f)]; print("built", round(time.time() - t00, 1)); t0 = time.time()
+for n_, f in enumerate(fr):
+    while sum(not done(g) for g in fr[:n_]) > 12: time.sleep(.3)          # never outrun the finisher (82 MB per frame)
     frame(f); q = WD / "tmp" / f"{f:05d}.exr"; sc.render.filepath = str(q); bpy.ops.render.render(write_still=True); os.replace(q, WD / "exr" / q.name)
 print("rendered", len(fr), "s/frame", round((time.time() - t0) / max(1, len(fr)), 2))
