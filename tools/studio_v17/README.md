@@ -11,6 +11,7 @@ Status: the default engine for new episodes since v17. One finished example so f
 | `post.py` | Haze, brush filter, ink lines from depth + normals, bloom, grade, captions |
 | `shotkit.py` | Easing, day/dusk/night grades, sprite and meta step |
 | `stage.py` | Ready outdoor stage (sky, sun, grass, trees), actors, lamps, render loop |
+| `cars.py` | Takes the maker badges off the bundled sports car and puts our own emblem on |
 | `audio.py` | Mix helpers: ducking, placement, loudness to -14 LUFS |
 | `../../checkers/reference_gate.py` | Compares a render with numbers measured on the three reference channels |
 

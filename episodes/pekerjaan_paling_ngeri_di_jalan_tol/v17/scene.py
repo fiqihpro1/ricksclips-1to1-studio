@@ -3,7 +3,7 @@ import bpy, json, math, os, sys, time
 import numpy as np
 from pathlib import Path
 H_ = Path(__file__).resolve().parent; ROOT = H_.parents[2]; sys.path[:0] = [str(H_), str(ROOT / "tools/studio_v17")]
-import world as W, shots as S
+import world as W, shots as S, cars
 from world import box, cyl, tube, mat, mesh, empty, wheel
 A = sys.argv[sys.argv.index("--") + 1:]; WD = Path(A[0]).resolve(); meta = json.load(open(WD / "meta.json")); W.TEX = meta["tex"]; t00 = time.time()
 sc = W.reset(1080, 1920, 16); sc.render.resolution_percentage = int(A[1]); rng = np.random.default_rng(2)
@@ -141,10 +141,11 @@ for y in (4.0, 17.5):                            # light towers on the verge
 # ------------------------------------------------------------ red sports car (model), traffic (built)
 CAR = empty("car"); CARR = empty("carr", parent=CAR); before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=str(ROOT / "public/game_assets/models/ferrari/ferrari.glb")); new = [o for o in bpy.data.objects if o not in before]
 pal = {"Body_Color": mat("cb", (.62, .016, .018), .28, var=.07, coat=.5), "Glass_Gray": mat("cg", (.5, .7, .9), .05, ink=0, var=0, alpha=.12), "Tires": M["tire"], "metal_gray": M["steel"], "metal_chrome": M["silver"], "Carbon_Fiber": M["blk"], "Interior_dark": M["dark"], "Interior_light": M["dark"], "Leather": mat("cl", (.42, .25, .13), .5), "Leather_red": M["red"], "Taillight_Glass": lamp["tail"], "Projector_Glass": lamp["head"], "Turn_Signal_LED": lamp["head"], "plastic_gray": M["dark"], "Ferrari_Yellow": M["yel"], "Carpet": M["dark"]}; CWH = []
+bpy.context.view_layer.update(); print("badges removed", cars.debrand(new, M["steel"])); cars.badge(CARR, mat("bdg", (.02, .16, .20), .35, var=.05), mat("bolt", (.95, .74, .20), .3, var=.05))
 for o in new:
     if o.parent is None: o.parent = CARR
     if o.type == "MESH":
-        for i, m in enumerate(o.data.materials): o.data.materials[i] = pal.get(m.name.split(".")[0], M["dark"]) if m else M["dark"]
+        for i, m in enumerate(o.data.materials): o.data.materials[i] = m if m == M["steel"] else (pal.get(m.name.split(".")[0], M["dark"]) if m else M["dark"])
         o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons))
     if o.name.startswith("wheel_") and o.type == "EMPTY": o.rotation_mode = "XYZ"; CWH.append(o)
 CARR.rotation_euler = (0, 0, math.pi); CREST = [o.rotation_euler.copy() for o in CWH]
