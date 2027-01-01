@@ -1,6 +1,18 @@
 # RicksClips3000 × SegmentZero × BackwardsBrillianceTV 1:1 Studio Autopilot — Claude / Codex / Cursor / Gemini / Muse Edition (Studio v16.0)
 
-## Studio v17 is the default picture engine (overrides the v13-v16 render steps below)
+## Studio v18: one command for every AI (this section overrides everything below it)
+
+For every `ricksclips ...`, `bikin short`, `viral short id`, `ricks clips`, `segmentzero` or `backwards brilliance` request, in any AI tool (Claude, Gemini, Antigravity, GPT, Codex, Cursor, Muse or another) and with any model:
+
+1. Run `python studio.py doctor`, then `python studio.py guide`, and follow the guide step by step.
+2. Write only `episodes/<slug>/story.json`. Do not write Blender, Three.js or animation code for an episode.
+3. Run `check`, `voice`, `look`, `render` and `pack` in that order. Fix everything marked `FIX`. Never skip, fake or edit a check to get past it.
+4. If your tool stops long commands, use `python studio.py render <slug> --minutes 1.5` and repeat it until it prints `Film:`.
+5. Report what you really looked at and heard. Views cannot be promised. Never upload or publish without a clear yes from the user.
+
+`what-if style`, `paper cutout` and `analisis channel` are unchanged. The v17 and v13-v16 steps below are kept only for older episodes.
+
+## Studio v17, for episodes that have a `v17/` folder
 
 For every `ricksclips ...`, `bikin short`, `viral short id`, `ricks clips`, `segmentzero` and `backwards brilliance` request, make the picture and the mix with **Studio v17** (`tools/studio_v17/README.md`). `what-if style`, `paper cutout` and `analisis channel` are unchanged.
 

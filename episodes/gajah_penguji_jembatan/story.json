@@ -1,0 +1,1093 @@
+{
+ "title": "Jembatan Ini Lulus Ujian Seekor Gajah",
+ "lang": "id",
+ "format": "short",
+ "setup_word": "gajah",
+ "research": {
+  "references": [
+   {
+    "url": "https://www.youtube.com/watch?v=7xS87iActkU",
+    "title": "Why Perfect Railroads Don't Work",
+    "views": 38000000,
+    "why_it_works": "Satu orang diremehkan karena melakukan hal yang tampak salah; penonton menunggu saat ia terbukti benar."
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=t62JpTmUGNs",
+    "title": "Why Every Train Carries Sand",
+    "views": 5200000,
+    "why_it_works": "Ejekan di awal kembali sebagai kalimat penutup yang membalik keadaan."
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=9vMHhMBe5Vc",
+    "title": "Why Did This Jet Land With Its Wheels Sideways",
+    "views": 315000,
+    "why_it_works": "Kejadian nyata, keadaan memburuk selangkah demi selangkah, satu perumpamaan sehari-hari menjelaskan kuncinya."
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://www.pbs.org/wgbh/americanexperience/features/eads-james-eads-timeline/",
+    "title": "James Eads Timeline, PBS American Experience",
+    "confirms": "Gajah disuruh menyeberang pada 14 Juni 1874 karena orang percaya nalurinya; 14 lokomotif dipakai menguji jembatan pada 2 Juli."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Eads_Bridge",
+    "title": "Eads Bridge",
+    "confirms": "James Eads belum pernah membangun jembatan; baja dipakai untuk jembatan besar; 14 lokomotif di atas jembatan sekaligus."
+   },
+   {
+    "url": "https://www.press.uillinois.edu/wordpress/200-years-of-illinois-eads-and-elephants/",
+    "title": "Eads and elephants, Illinois Press",
+    "confirms": "Kepercayaan bahwa gajah menolak bangunan yang tidak aman adalah cerita rakyat zaman itu."
+   }
+  ],
+  "angle": "Bukan soal teknik jembatannya, tapi soal orang yang tidak percaya hitungan dan baru percaya saat seekor gajah melangkah. Topik ini tidak ada di ketiga channel rujukan.",
+  "invented": "Dialog juragan feri dan insinyur, serta juragan feri sebagai tokoh. Siapa yang menuntun gajah berbeda antar sumber, jadi tidak disebut."
+ },
+ "cast": {
+  "insinyur": {
+   "person": {
+    "hair": "slick",
+    "hair_color": "#8c8a92",
+    "beard": "full",
+    "glasses": "round",
+    "top": "waistcoat",
+    "top_color": "#2f6f62",
+    "accent": "#d9a441",
+    "girth": 0.95,
+    "boots": "#3a2a26"
+   }
+  },
+  "juragan": {
+   "person": {
+    "hair": "curly",
+    "hair_color": "#a8501f",
+    "hat": "bowler",
+    "hat_color": "#6a2c3a",
+    "mustache": true,
+    "top": "jacket",
+    "top_color": "#7d3550",
+    "under_color": "#e8d9b0",
+    "accent": "#e6c14c",
+    "girth": 1.28,
+    "boots": "#2c2024"
+   }
+  },
+  "ibu": {
+   "person": {
+    "hair": "bun",
+    "hair_color": "#3c2822",
+    "top": "dress",
+    "top_color": "#c98a3a",
+    "accent": "#5b3a78"
+   }
+  },
+  "bocah": {
+   "person": {
+    "hair": "pigtails",
+    "hair_color": "#d9b04a",
+    "top": "overalls",
+    "top_color": "#4a78b8",
+    "under_color": "#d9604c",
+    "accent": "#d9604c",
+    "size": 0.66
+   }
+  },
+  "gajah": {
+   "animal": {
+    "kind": "elephant",
+    "color": "#8d8798",
+    "color2": "#c9b9b4",
+    "accent": "#b23a4a",
+    "gear": "saddle"
+   }
+  }
+ },
+ "vehicles": {
+  "feri": {
+   "kind": "fishing_boat",
+   "body": "#8c3b2e",
+   "trim": "#e9dcc0",
+   "scale": 1.0
+  },
+  "lok_satu": {
+   "kind": "steam_train",
+   "body": "#2f5d48",
+   "trim": "#b5432e"
+  },
+  "lok_dua": {
+   "kind": "steam_train",
+   "body": "#3b4a7a",
+   "trim": "#d6a23c"
+  }
+ },
+ "objects": {
+  "papan_hitung": {
+   "build": [
+    {
+     "s": "box",
+     "size": [
+      1.9,
+      0.08,
+      1.3
+     ],
+     "at": [
+      0,
+      0,
+      1.55
+     ],
+     "m": "#2c4a3e",
+     "bev": 0.03
+    },
+    {
+     "s": "box",
+     "size": [
+      2.05,
+      0.1,
+      0.12
+     ],
+     "at": [
+      0,
+      0,
+      2.24
+     ],
+     "m": "wood"
+    },
+    {
+     "s": "box",
+     "size": [
+      2.05,
+      0.1,
+      0.12
+     ],
+     "at": [
+      0,
+      0,
+      0.88
+     ],
+     "m": "wood"
+    },
+    {
+     "s": "box",
+     "size": [
+      0.1,
+      0.1,
+      2.2
+     ],
+     "at": [
+      -0.98,
+      0,
+      1.1
+     ],
+     "m": "wood"
+    },
+    {
+     "s": "box",
+     "size": [
+      0.1,
+      0.1,
+      2.2
+     ],
+     "at": [
+      0.98,
+      0,
+      1.1
+     ],
+     "m": "wood"
+    },
+    {
+     "s": "tube",
+     "pts": [
+      [
+       -0.75,
+       -0.06,
+       1.25
+      ],
+      [
+       -0.4,
+       -0.06,
+       1.7
+      ],
+      [
+       0,
+       -0.06,
+       1.85
+      ],
+      [
+       0.4,
+       -0.06,
+       1.7
+      ],
+      [
+       0.75,
+       -0.06,
+       1.25
+      ]
+     ],
+     "r": 0.025,
+     "m": "white"
+    },
+    {
+     "s": "tube",
+     "pts": [
+      [
+       -0.8,
+       -0.06,
+       1.22
+      ],
+      [
+       0.8,
+       -0.06,
+       1.22
+      ]
+     ],
+     "r": 0.022,
+     "m": "white"
+    },
+    {
+     "s": "tube",
+     "pts": [
+      [
+       -0.4,
+       -0.06,
+       1.22
+      ],
+      [
+       -0.4,
+       -0.06,
+       1.7
+      ]
+     ],
+     "r": 0.015,
+     "m": "yellow"
+    },
+    {
+     "s": "tube",
+     "pts": [
+      [
+       0,
+       -0.06,
+       1.22
+      ],
+      [
+       0,
+       -0.06,
+       1.85
+      ]
+     ],
+     "r": 0.015,
+     "m": "yellow"
+    },
+    {
+     "s": "tube",
+     "pts": [
+      [
+       0.4,
+       -0.06,
+       1.22
+      ],
+      [
+       0.4,
+       -0.06,
+       1.7
+      ]
+     ],
+     "r": 0.015,
+     "m": "yellow"
+    }
+   ]
+  },
+  "uang": {
+   "kind": "money_bag"
+  }
+ },
+ "places": {
+  "jembatan": {
+   "kind": "river_bridge",
+   "time": "day"
+  },
+  "dermaga": {
+   "kind": "harbor",
+   "time": "day"
+  },
+  "kantor": {
+   "kind": "workshop",
+   "time": "day"
+  },
+  "jembatan_senja": {
+   "kind": "river_bridge",
+   "time": "dusk"
+  }
+ },
+ "lines": [
+  {
+   "who": "Narrator",
+   "feel": "excited",
+   "text": "Insinyur ini menyerahkan nasib jembatannya ke kaki seekor gajah.",
+   "shots": [
+    {
+     "place": "jembatan",
+     "cam": {
+      "type": "reveal",
+      "on": "insinyur"
+     },
+     "put": {
+      "insinyur": {
+       "at": [
+        -1.5,
+        0
+       ],
+       "do": "think",
+       "feel": "tense"
+      },
+      "gajah": {
+       "at": [
+        1.7,
+        2.2
+       ],
+       "do": "look",
+       "feel": "calm",
+       "face": "left"
+      }
+     },
+     "sfx": [
+      {
+       "name": "elephant",
+       "word": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "feel": "curious",
+   "text": "Soalnya, seumur hidup dia belum pernah membangun jembatan satu pun.",
+   "shots": [
+    {
+     "place": "kantor",
+     "cam": {
+      "type": "medium",
+      "on": "insinyur"
+     },
+     "put": {
+      "insinyur": {
+       "at": [
+        -0.6,
+        0.4
+       ],
+       "do": "write",
+       "feel": "calm"
+      },
+      "papan_hitung": {
+       "at": [
+        1.0,
+        1.6
+       ]
+      }
+     },
+     "sfx": [
+      {
+       "name": "swish",
+       "word": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "feel": "sarcastic",
+   "text": "Juragan feri tertawa paling keras, karena tiap penumpang adalah uangnya.",
+   "shots": [
+    {
+     "place": "dermaga",
+     "cam": {
+      "type": "two",
+      "on": [
+       "juragan",
+       "uang"
+      ]
+     },
+     "put": {
+      "juragan": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "laugh",
+       "feel": "mocking"
+      },
+      "uang": {
+       "at": [
+        1.0,
+        -0.3
+       ]
+      },
+      "feri": {
+       "at": [
+        -2.6,
+        15
+       ],
+       "turn": 80
+      }
+     },
+     "sfx": [
+      {
+       "name": "laugh",
+       "word": 2
+      },
+      {
+       "name": "coins",
+       "word": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "juragan",
+   "feel": "mocking",
+   "text": "Jembatanmu itu bahkan tidak kuat menahan seekor gajah!",
+   "shots": [
+    {
+     "place": "dermaga",
+     "cam": {
+      "type": "close",
+      "on": "juragan"
+     },
+     "put": {
+      "juragan": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "point",
+       "feel": "mocking",
+       "toward": "left"
+      },
+      "insinyur": {
+       "at": [
+        -2.0,
+        0.6
+       ],
+       "do": "stand",
+       "feel": "deadpan"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "feel": "calm",
+   "text": "Dia tunjukkan semua hitungannya, tapi tidak ada yang mau membaca.",
+   "shots": [
+    {
+     "place": "kantor",
+     "cam": {
+      "type": "push",
+      "on": "insinyur"
+     },
+     "put": {
+      "insinyur": {
+       "at": [
+        -1.1,
+        0.6
+       ],
+       "do": "point",
+       "feel": "proud",
+       "toward": "right"
+      },
+      "papan_hitung": {
+       "at": [
+        0.6,
+        1.4
+       ]
+      },
+      "ibu": {
+       "at": [
+        1.7,
+        0.2
+       ],
+       "do": "shrug",
+       "feel": "deadpan"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "feel": "tense",
+   "text": "Hari pembukaan makin dekat, dan warga tetap memilih naik feri.",
+   "shots": [
+    {
+     "place": "dermaga",
+     "cam": {
+      "type": "wide",
+      "on": "ibu"
+     },
+     "put": {
+      "ibu": {
+       "at": [
+        -0.9,
+        0
+       ],
+       "do": "walk",
+       "feel": "calm",
+       "to": [
+        0.4,
+        2.4
+       ]
+      },
+      "bocah": {
+       "at": [
+        0.6,
+        -0.2
+       ],
+       "do": "walk",
+       "feel": "curious",
+       "to": [
+        1.6,
+        2.2
+       ]
+      },
+      "juragan": {
+       "at": [
+        -1.9,
+        2.6
+       ],
+       "do": "wave",
+       "feel": "proud"
+      },
+      "feri": {
+       "at": [
+        1.2,
+        14
+       ],
+       "turn": 75,
+       "do": "swim"
+      }
+     },
+     "sfx": [
+      {
+       "name": "horn",
+       "word": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "feel": "surprised",
+   "text": "Lalu dia ingat satu kepercayaan kuno.",
+   "shots": [
+    {
+     "place": "kantor",
+     "cam": {
+      "type": "close",
+      "on": "insinyur"
+     },
+     "put": {
+      "insinyur": {
+       "at": [
+        0,
+        0.5
+       ],
+       "do": "think",
+       "feel": "surprised"
+      }
+     },
+     "sfx": [
+      {
+       "name": "pop",
+       "word": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "feel": "whisper",
+   "text": "Katanya, gajah tidak akan pernah menginjak bangunan yang rapuh.",
+   "shots": [
+    {
+     "place": "jembatan",
+     "cam": {
+      "type": "low",
+      "on": "gajah"
+     },
+     "put": {
+      "gajah": {
+       "at": [
+        0,
+        1.5
+       ],
+       "do": "look",
+       "feel": "curious"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "feel": "excited",
+   "text": "Jadi dia undang seluruh kota, lalu menaruh gajah itu di ujung jembatan.",
+   "shots": [
+    {
+     "place": "jembatan",
+     "cam": {
+      "type": "top",
+      "on": "gajah"
+     },
+     "put": {
+      "gajah": {
+       "at": [
+        0,
+        3.5
+       ],
+       "do": "stand",
+       "feel": "calm"
+      },
+      "ibu": {
+       "at": [
+        -2.6,
+        0.2
+       ],
+       "do": "cheer",
+       "feel": "excited"
+      },
+      "bocah": {
+       "at": [
+        -1.5,
+        -0.3
+       ],
+       "do": "jump",
+       "feel": "excited"
+      },
+      "juragan": {
+       "at": [
+        2.5,
+        0
+       ],
+       "do": "laugh",
+       "feel": "mocking"
+      },
+      "insinyur": {
+       "at": [
+        1.3,
+        0.4
+       ],
+       "do": "stand",
+       "feel": "tense"
+      }
+     },
+     "sfx": [
+      {
+       "name": "crowd",
+       "word": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "feel": "tense",
+   "text": "Gajah itu berhenti, mengendus papannya, dan semua orang menahan napas.",
+   "shots": [
+    {
+     "place": "jembatan",
+     "cam": {
+      "type": "medium",
+      "on": "gajah"
+     },
+     "put": {
+      "gajah": {
+       "at": [
+        0,
+        1.5
+       ],
+       "do": "push",
+       "feel": "curious"
+      }
+     },
+     "sfx": [
+      {
+       "name": "creak",
+       "word": 2
+      }
+     ]
+    },
+    {
+     "from_word": 5,
+     "place": "jembatan",
+     "cam": {
+      "type": "two",
+      "on": [
+       "bocah",
+       "ibu"
+      ]
+     },
+     "put": {
+      "bocah": {
+       "at": [
+        -0.5,
+        0
+       ],
+       "do": "hide",
+       "feel": "fear"
+      },
+      "ibu": {
+       "at": [
+        0.6,
+        0.2
+       ],
+       "do": "stand",
+       "feel": "fear"
+      }
+     },
+     "sfx": [
+      {
+       "name": "heartbeat",
+       "word": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "feel": "triumphant",
+   "text": "Lalu dia melangkah, santai, sampai ke seberang.",
+   "shots": [
+    {
+     "place": "jembatan",
+     "cam": {
+      "type": "follow",
+      "on": "gajah"
+     },
+     "put": {
+      "gajah": {
+       "at": [
+        -3.0,
+        1.5
+       ],
+       "to": [
+        2.8,
+        1.5
+       ],
+       "do": "walk",
+       "feel": "proud"
+      },
+      "insinyur": {
+       "at": [
+        0.6,
+        4.2
+       ],
+       "do": "cheer",
+       "feel": "triumphant"
+      },
+      "ibu": {
+       "at": [
+        -1.6,
+        4.4
+       ],
+       "do": "cheer",
+       "feel": "excited"
+      }
+     },
+     "sfx": [
+      {
+       "name": "footsteps",
+       "word": 2
+      },
+      {
+       "name": "applause",
+       "word": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "feel": "deadpan",
+   "text": "Warga bersorak, padahal gajah jauh lebih ringan dari satu lokomotif.",
+   "shots": [
+    {
+     "place": "jembatan",
+     "cam": {
+      "type": "orbit",
+      "on": "insinyur"
+     },
+     "put": {
+      "insinyur": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "shrug",
+       "feel": "sarcastic"
+      },
+      "gajah": {
+       "at": [
+        2.4,
+        4.5
+       ],
+       "do": "cheer",
+       "feel": "proud"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "feel": "proud",
+   "text": "Ujian aslinya datang dua minggu kemudian: empat belas lokomotif, sekaligus.",
+   "shots": [
+    {
+     "place": "jembatan_senja",
+     "cam": {
+      "type": "low",
+      "on": "lok_satu"
+     },
+     "put": {
+      "lok_satu": {
+       "at": [
+        -1.9,
+        13
+       ],
+       "to": [
+        -1.9,
+        5.0
+       ],
+       "do": "drive"
+      },
+      "lok_dua": {
+       "at": [
+        1.9,
+        16
+       ],
+       "to": [
+        1.9,
+        7.5
+       ],
+       "do": "drive"
+      }
+     },
+     "fx": [
+      "steam@lok_satu"
+     ],
+     "sfx": [
+      {
+       "name": "train",
+       "word": 0
+      },
+      {
+       "name": "whistle",
+       "word": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "feel": "calm",
+   "text": "Pernah tekan telur dari kedua ujungnya? Susah pecah, karena lengkungnya membagi beban.",
+   "shots": [
+    {
+     "place": "kantor",
+     "cam": {
+      "type": "insert",
+      "on": "papan_hitung"
+     },
+     "put": {
+      "papan_hitung": {
+       "at": [
+        0,
+        1.0
+       ]
+      }
+     }
+    },
+    {
+     "from_word": 6,
+     "place": "jembatan_senja",
+     "cam": {
+      "type": "wide",
+      "on": "insinyur"
+     },
+     "put": {
+      "insinyur": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "point",
+       "feel": "proud",
+       "toward": "left"
+      },
+      "lok_dua": {
+       "at": [
+        1.9,
+        9.0
+       ],
+       "turn": 0
+      }
+     },
+     "fx": [
+      "steam@lok_dua"
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "feel": "sarcastic",
+   "text": "Jembatannya tidak bergeser, dan feri itu mendadak sepi.",
+   "shots": [
+    {
+     "place": "dermaga",
+     "cam": {
+      "type": "over",
+      "on": "juragan"
+     },
+     "put": {
+      "juragan": {
+       "at": [
+        0,
+        0
+       ],
+       "do": "sit",
+       "feel": "sad"
+      },
+      "feri": {
+       "at": [
+        -1.0,
+        14
+       ],
+       "turn": 80,
+       "do": "swim"
+      }
+     },
+     "sfx": [
+      {
+       "name": "bird",
+       "word": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "juragan",
+   "feel": "relieved",
+   "text": "Gajahmu itu, bisa narik feri, nggak?",
+   "shots": [
+    {
+     "place": "jembatan_senja",
+     "cam": {
+      "type": "two",
+      "on": [
+       "juragan",
+       "insinyur"
+      ]
+     },
+     "put": {
+      "juragan": {
+       "at": [
+        -0.9,
+        0
+       ],
+       "do": "shrug",
+       "feel": "relieved"
+      },
+      "insinyur": {
+       "at": [
+        0.9,
+        0.1
+       ],
+       "do": "sip",
+       "feel": "deadpan"
+      },
+      "gajah": {
+       "at": [
+        0.4,
+        4.5
+       ],
+       "do": "look",
+       "feel": "proud"
+      }
+     },
+     "sfx": [
+      {
+       "name": "elephant",
+       "word": 4
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "titles": [
+   "Jembatan Ini Lulus Ujian Seekor Gajah",
+   "Kenapa Insinyur Ini Percaya Gajah?",
+   "Tak Ada yang Percaya, Kecuali Gajah Ini"
+  ],
+  "description": "Tahun 1874, warga St. Louis takut menyeberangi jembatan baja baru buatan James Eads. Hitungannya tidak meyakinkan siapa pun, tapi seekor gajah berhasil. Dua minggu kemudian, 14 lokomotif naik ke jembatan itu sekaligus. Dialog dalam video ini rekaan; kejadiannya nyata.",
+  "tags": [
+   "jembatan eads",
+   "sejarah unik",
+   "gajah",
+   "james eads",
+   "teknik sipil",
+   "kisah nyata",
+   "animasi sejarah"
+  ],
+  "hashtags": [
+   "#Sejarah",
+   "#FaktaUnik",
+   "#Shorts"
+  ],
+  "pinned_comment": "Kamu lebih percaya hitungan insinyur atau langkah gajah?",
+  "thumbnail": {
+   "line": 8,
+   "text": "GAJAH PENGUJI",
+   "highlight": "GAJAH",
+   "shot": {
+    "place": "jembatan",
+    "cam": {
+     "type": "medium",
+     "on": "insinyur"
+    },
+    "put": {
+     "insinyur": {
+      "at": [
+       -0.55,
+       0
+      ],
+      "do": "panic",
+      "feel": "fear"
+     },
+     "gajah": {
+      "at": [
+       -0.75,
+       2.6
+      ],
+      "do": "look",
+      "feel": "sarcastic",
+      "face": "right"
+     }
+    }
+   }
+  }
+ }
+}

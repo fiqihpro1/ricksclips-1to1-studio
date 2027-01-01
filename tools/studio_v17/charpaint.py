@@ -32,6 +32,12 @@ class Look:
     mustache: bool = False
     beard: bool = False
     brow_w: float = 0.05
+    skin: tuple = (255, 251, 244)
+    glasses: str = ""              # round | square | sun | goggles | patch
+    beard_kind: str = ""           # full | goatee
+    accent: tuple = (236, 196, 70) # trims, bands, buttons
+    girth: float = 1.0
+    long: bool = False             # robe or dress that hides the legs
     seed: int = 1
 
 
@@ -147,7 +153,9 @@ def rot(deg_or_rad, cx, cy, tx=0, ty=0, sx=1, sy=1):
 # ------------------------------------------------------------------ parts
 def hair(b: Brush, L: Look, back: bool, sway: float):
     rng = np.random.default_rng(L.seed); c = L.hair_col
-    if L.hair == "none" or L.hat: 
+    if L.hair not in ("messy", "spiky", "bald_side", "none") or L.hat not in ("", "hardhat"):
+        import wardrobe; return wardrobe.hair(b, L, back, sway)
+    if L.hair == "none" or L.hat:
         if L.hat and not back:            # sideburns under the hat
             for sx in (-1, 1):
                 b.fill(spline([(sx * .47, .12), (sx * .535, .02), (sx * .50, -.13), (sx * .43, .02)], closed=True), c)
@@ -253,6 +261,8 @@ def face(b: Brush, L: Look, p: Pose):
 
 
 def torso(b: Brush, L: Look):
+    if L.top not in ("vest", "suit", "hoodie"):
+        import wardrobe; return wardrobe.torso(b, L)
     c = L.top_col; u = L.under_col; rng = np.random.default_rng(L.seed + 9)
     sh = spline([(-.20, 1.66), (-.31, 1.45), (-.375, 1.10), (-.37, .82), (-.24, .66), (0, .62), (.25, .66), (.385, .83), (.385, 1.12), (.31, 1.46), (.20, 1.66), (0, 1.70)], 8, True)
     base = u if L.top == "vest" else c; b.fill(sh, base); dr = []
@@ -309,7 +319,7 @@ def paint(L: Look, p: Pose, ppu=300.0, ss=2) -> Image.Image:
         x, y = f; bt = spline([(x - .07, y + .13), (x + .065, y + .13), (x + .075, y + .03), (x + .075 + .09 * max(sx, .25), y + .01), (x + .07 + .09 * max(sx, .25), y - .07), (x - .09 + .09 * min(sx, -.05), y - .07), (x - .085 + .05 * min(sx, 0), y + .01)], 5, True)
         b.fill(bt, L.boots); b.clip_fill(bt, [([(x - .3, y - .045), (x + .3, y - .045), (x + .3, y - .1), (x - .3, y - .1)], (244, 234, 214), 255), ("s", [(x - .02, y + .09), (x + .05, y + .07)], .014, light(L.boots, .6), 255), ("s", [(x - .02, y + .05), (x + .05, y + .03)], .014, light(L.boots, .6), 255)]); outline(b, bt, .032)
     b.M = T
-    slv = L.under_col if L.top == "vest" else L.top_col; glove = {"vest": (250, 196, 72), "suit": (252, 246, 238), "hoodie": (252, 246, 238)}[L.top]
+    slv = L.under_col if L.top == "vest" else L.top_col; glove = {"vest": (250, 196, 72)}.get(L.top, mix(L.skin, (252, 246, 238), .5) if L.skin != (255, 251, 244) else (252, 246, 238))
     sh = {-1: (-.27, 1.44), 1: (.27, 1.44)}; H = {-1: p.lh, 1: p.rh}
     front = {s: abs(H[s][0]) < .30 or H[s][1] > 1.60 or p.prop for s in (-1, 1)}
     def arm(s):
@@ -322,12 +332,18 @@ def paint(L: Look, p: Pose, ppu=300.0, ss=2) -> Image.Image:
         s = spline([(-.33, 1.60), (-.2, 1.73), (.2, 1.73), (.33, 1.60), (.2, 1.49), (0, 1.45), (-.2, 1.49)], 6, True); b.fill(s, light(L.top_col, .15)); b.clip_fill(s, [(ell(.25, 1.55, .2, .1), dark(L.top_col, .4), 130)]); outline(b, s, .036)
     b.M = T @ rot(p.tilt, 0, 1.68, p.hx, p.hy) @ np.array([[1, 0, 0], [0, 1, 2.13], [0, 0, 1.]])   # head space: centre (0,0)
     hd = ell(0, 0, .50, .485, 72, .012, L.seed)
+    if L.hair not in ("messy", "spiky", "bald_side", "none"): hair(b, L, True, p.hair_sway)
     for sx in (-1, 1):
         e = ell(sx * .505, -.03, .062, .085); b.fill(e, (255, 240, 226)); outline(b, e, .034)
-    b.fill(hd, (255, 251, 244))
+    b.fill(hd, L.skin)
     b.clip_fill(hd, [(np.concatenate([ell(0, 0, .6, .6, 40, a0=-2.1, a1=.9), ell(-.10, .10, .52, .50, 40, a0=.9, a1=-2.1)]), (206, 196, 226), 150), (np.concatenate([ell(0, 0, .6, .6, 40, a0=-1.7, a1=.5), ell(-.055, .055, .485, .475, 40, a0=.5, a1=-1.7)]), (172, 158, 204), 110)])
-    outline(b, hd, .052, L.seed); face(b, L, p); hair(b, L, False, p.hair_sway)
-    if L.hat: hardhat(b, L, p.hat_dy, p.hat_rot)
+    outline(b, hd, .052, L.seed); face(b, L, p)
+    if L.glasses or L.beard_kind:
+        import wardrobe; wardrobe.extras(b, L, p)
+    hair(b, L, False, p.hair_sway)
+    if L.hat == "hardhat": hardhat(b, L, p.hat_dy, p.hat_rot)
+    elif L.hat:
+        import wardrobe; wardrobe.hat(b, L, p.hat_dy, p.hat_rot)
     b.M = T
     if p.prop == "mug": mug(b, p.rh[0] - .07, p.rh[1] + .05, .9 if p.mouth == "sip" else .0)
     for s in (-1, 1):

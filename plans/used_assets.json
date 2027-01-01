@@ -1,0 +1,55 @@
+{
+ "episodes": [
+  {
+   "slug": "pekerjaan_paling_ngeri_di_jalan_tol",
+   "title": "Pekerjaan Paling Ngeri di Jalan Tol",
+   "sig": {
+    "person": {
+     "operator": "messy|321||-|vest|420||",
+     "mandor": "bald_side|111|hardhat|444|suit|112||",
+     "sopir": "spiky|100||-|hoodie|022||"
+    },
+    "animal": {},
+    "vehicle": {
+     "mobil": "racer",
+     "truk": "truck"
+    },
+    "object": {},
+    "place": {
+     "a": "highway|day",
+     "b": "highway|night"
+    }
+   }
+  },
+  {
+   "slug": "gajah_penguji_jembatan",
+   "title": "Jembatan Ini Lulus Ujian Seekor Gajah",
+   "sig": {
+    "person": {
+     "insinyur": "slick|222||-|waistcoat|021|round|full",
+     "juragan": "curly|310|bowler|201|jacket|211||",
+     "ibu": "bun|100||-|dress|321||",
+     "bocah": "pigtails|431||-|overalls|123||"
+    },
+    "animal": {
+     "gajah": "elephant|#8d8798|"
+    },
+    "vehicle": {
+     "feri": "fishing_boat",
+     "lok_satu": "steam_train",
+     "lok_dua": "steam_train"
+    },
+    "object": {
+     "papan_hitung": "build:66470bd57b17",
+     "uang": "money_bag"
+    },
+    "place": {
+     "jembatan": "river_bridge|day",
+     "dermaga": "harbor|day",
+     "kantor": "workshop|day",
+     "jembatan_senja": "river_bridge|dusk"
+    }
+   }
+  }
+ ]
+}
