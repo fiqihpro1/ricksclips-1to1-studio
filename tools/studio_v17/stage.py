@@ -4,7 +4,7 @@ import bpy, json, math, os, sys, time
 import numpy as np
 from pathlib import Path
 import world as W
-from shotkit import cl, lp
+from shotkit import Throttle, cl, lp
 
 def aim(d): return W.Vector(d).to_track_quat("-Z", "Y").to_euler()
 
@@ -33,7 +33,7 @@ class Stage:
         for i in range(90):
             a = rng.uniform(0, 2 * math.pi); r = clear + 9 + abs(rng.normal(0, 1)) * 38; x, y = r * math.cos(a), r * math.sin(a)
             if abs(x) > clear + 2: me, tr = T[i % 3]; W.place_tree(me, tr, bark, (x, y, s.h(x, y) - .1), rng.uniform(.75, 1.5), rng.uniform(0, 6))
-        P = [(x, y, 0) for x, y in rng.uniform(-26, 26, (2600, 2)) if abs(x) > clear]; W.tufts("tufts", P, rng, blade, ((.07, .19, .03), (.42, .52, .10))); W.tufts("flowers", P[::14], rng, blade, ((.9, .62, .05), (.95, .90, .55)), .22, 4)
+        P = [(x, y, s.h(x, y)) for x, y in rng.uniform(-26, 26, (2600, 2)) if abs(x) > clear]; W.tufts("tufts", P, rng, blade, ((.07, .19, .03), (.42, .52, .10))); W.tufts("flowers", P[::14], rng, blade, ((.9, .62, .05), (.95, .90, .55)), .22, 4)
 
     def light(s, T, sun=(-.62, .60, -.66)):
         """T: 0 day, 1 dusk, 2 night. sun = direction the light travels; light the side the camera sees."""
@@ -59,8 +59,8 @@ class Stage:
             elif p: fr.append(int(p))
         P, E, T = (s.work / k for k in ("png", "exr", "tmp")); t0 = time.time()
         for d in (P, E, T): d.mkdir(exist_ok=True)
-        done = lambda f: (P / f"{f:05d}.png").exists(); fr = fr if "--redo" in sys.argv else [f for f in fr if not done(f)]
-        for k, f in enumerate(fr):
-            while sum(not done(g) for g in fr[:k]) > 12: time.sleep(.3)       # never outrun the finisher (82 MB per frame)
-            frame(f); q = T / f"{f:05d}.exr"; s.sc.render.filepath = str(q); bpy.ops.render.render(write_still=True); os.replace(q, E / q.name)
+        done = lambda f: (P / f"{f:05d}.png").exists(); fr = fr if "--redo" in sys.argv else [f for f in fr if not done(f)]; gate = Throttle(done)
+        for f in fr:
+            if "--redo" not in sys.argv: gate.wait()
+            frame(f); q = T / f"{f:05d}.exr"; s.sc.render.filepath = str(q); bpy.ops.render.render(write_still=True); os.replace(q, E / q.name); gate.add(f)
         print("rendered", len(fr), "s/frame", round((time.time() - t0) / max(1, len(fr)), 2))

@@ -4,6 +4,7 @@ import numpy as np
 from pathlib import Path
 H_ = Path(__file__).resolve().parent; ROOT = H_.parents[2]; sys.path[:0] = [str(H_), str(ROOT / "tools/studio_v17")]
 import world as W, shots as S, cars
+from shotkit import Throttle
 from world import box, cyl, tube, mat, mesh, empty, wheel
 A = sys.argv[sys.argv.index("--") + 1:]; WD = Path(A[0]).resolve(); meta = json.load(open(WD / "meta.json")); W.TEX = meta["tex"]; t00 = time.time()
 sc = W.reset(1080, 1920, 16); sc.render.resolution_percentage = int(A[1]); rng = np.random.default_rng(2)
@@ -239,8 +240,8 @@ for s in A[2].split(","):
     if "-" in s: r, _, st_ = s.partition(":"); a_, b_ = r.split("-"); fr += list(range(int(a_), int(b_) + 1, int(st_ or 1)))
     else: fr.append(int(s))
 for d_ in ("png", "exr", "tmp"): (WD / d_).mkdir(exist_ok=True)
-done = lambda f: (WD / "png" / f"{f:05d}.png").exists(); fr = fr if "--redo" in A else [f for f in fr if not done(f)]; print("built", round(time.time() - t00, 1)); t0 = time.time()
-for n_, f in enumerate(fr):
-    while sum(not done(g) for g in fr[:n_]) > 12: time.sleep(.3)          # never outrun the finisher (82 MB per frame)
-    frame(f); q = WD / "tmp" / f"{f:05d}.exr"; sc.render.filepath = str(q); bpy.ops.render.render(write_still=True); os.replace(q, WD / "exr" / q.name)
+done = lambda f: (WD / "png" / f"{f:05d}.png").exists(); fr = fr if "--redo" in A else [f for f in fr if not done(f)]; print("built", round(time.time() - t00, 1)); t0 = time.time(); gate = Throttle(done)
+for f in fr:
+    if "--redo" not in A: gate.wait()
+    frame(f); q = WD / "tmp" / f"{f:05d}.exr"; sc.render.filepath = str(q); bpy.ops.render.render(write_still=True); os.replace(q, WD / "exr" / q.name); gate.add(f)
 print("rendered", len(fr), "s/frame", round((time.time() - t0) / max(1, len(fr)), 2))

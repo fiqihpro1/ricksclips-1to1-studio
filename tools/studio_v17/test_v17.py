@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest import mock
 import cv2, numpy as np, soundfile as sf
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]; sys.path.insert(0, str(HERE))
-import audio, charpaint, post
+import audio, charpaint, post, shotkit
 
 
 class T(unittest.TestCase):
@@ -44,6 +44,26 @@ class T(unittest.TestCase):
         s.assertIn("WARNING", e.getvalue()); e = io.StringIO()
         with contextlib.redirect_stderr(e): s.assertAlmostEqual(audio.master(x, s.d / "m.wav"), -14., delta=.2)
         s.assertEqual(e.getvalue(), "")
+
+    def test_master_says_when_loudness_cannot_be_measured(s):
+        run = subprocess.run; gone = lambda cmd, **k: subprocess.CompletedProcess(cmd, 1, "", "broken filter") if "ebur128" in cmd else run(cmd, **k)
+        with mock.patch.object(audio.subprocess, "run", gone), s.assertRaisesRegex(RuntimeError, "broken filter"): audio.master(np.zeros((4800, 2)), s.d / "m.wav")
+
+    def test_throttle_checks_only_waiting_frames_and_notices_a_stall(s):
+        calls = []; t = shotkit.Throttle(lambda f: calls.append(f) or True, limit=2)
+        for f in range(300): t.wait(); t.add(f)
+        s.assertLessEqual(len(calls), 300); now = [0.]; t = shotkit.Throttle(lambda f: False, limit=1, patience=5, sleep=lambda x: now.__setitem__(0, now[0] + x), clock=lambda: now[0]); [t.add(f) for f in range(3)]
+        with s.assertRaisesRegex(RuntimeError, "finisher"): t.wait()
+
+    def test_numba_threads_are_limited(s):
+        r = subprocess.run([sys.executable, "-c", f"import sys; sys.path.insert(0, {str(HERE)!r}); import post, numba; print(numba.config.NUMBA_NUM_THREADS)"], capture_output=True, text=True, env={k: v for k, v in __import__("os").environ.items() if k != "NUMBA_NUM_THREADS"}); s.assertLessEqual(int(r.stdout), 3)
+
+    def test_template_survives_empty_words(s):
+        e = s.d / "a/b/v17"; e.mkdir(parents=True); (s.d / "a/b/audio").mkdir(); (s.d / "a/b/audio/words.json").write_text("[]"); c = (ROOT / "templates/v17/shots.py").read_text(encoding="utf-8").replace("__SIZE__", "1080, 1920").replace("ROOT = Path(__file__).resolve().parents[3]", f"ROOT = Path({str(ROOT)!r})"); (e / "shots.py").write_text(c, encoding="utf-8"); r = subprocess.run([sys.executable, str(e / "shots.py"), "--count"], capture_output=True, text=True); s.assertEqual(r.stdout.strip(), "150", r.stderr)
+
+    def test_sheet_without_frames_is_a_clear_message(s):
+        (s.d / "meta.json").write_text(json.dumps(dict(sprites={"0": {}})))
+        for f in (ROOT / "templates/v17/sheet.py", ROOT / "episodes/pekerjaan_paling_ngeri_di_jalan_tol/v17/sheet.py"): r = subprocess.run([sys.executable, str(f), str(s.d / "o.png"), str(s.d)], capture_output=True, text=True); s.assertEqual(r.returncode, 1); s.assertIn("none of these frames", r.stderr)
 
 
 if __name__ == "__main__": unittest.main()
