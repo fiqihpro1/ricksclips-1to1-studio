@@ -1,5 +1,16 @@
 # RicksClips 1:1 Studio Autopilot (`Studio v16.1`)
 
+## Studio v17 is the default picture engine (overrides the v13-v16 render steps below)
+
+For every `ricksclips ...`, `bikin short`, `viral short id`, `ricks clips`, `segmentzero` and `backwards brilliance` request, make the picture and the mix with **Studio v17** (`tools/studio_v17/README.md`). `what-if style`, `paper cutout` and `analisis channel` are unchanged.
+
+1. Topic, freshness, opening grade and script checks (Step 0) stay as they are. `--scaffold` now creates a v17 episode (`tools/new_episode.py`, files from `templates/v17/`).
+2. Voice stays `tools/make_voice.py`. Put every cut and gag on a word start from `audio/words.json`.
+3. Write the episode's own `v17/shots.py` (camera, acting, time of day) and `v17/scene.py` (the world). The template is a placeholder; never deliver it as the finished scene. Full example: `episodes/pekerjaan_paling_ngeri_di_jalan_tol/v17/`.
+4. Look at stills from every shot (`still.sh`), then `render.sh`, `mix.py`, `encode.sh`.
+5. Gate: `checkers/reference_gate.py <video>`, then look at a contact sheet of the finished video. The gate is orientation from one video per channel; it does not prove equal quality.
+6. Do not use the 55 % Cycles world, the Three.js character overlay or `check_v77_parity.py` for v17 episodes. Older episodes still use them (`new_episode.py --engine v16`).
+
 Cross-agent production pipeline for **Mock-Genius Viral Story Engine + 73.4% 3-Second Retention Wall + Zero-Repeat Freshness + Stylized Animated 3D Hybrid** YouTube Shorts (`9:16`) & Longs (`16:9`) inspired by `@RicksClips3000`, `@SegmentZero`, and `@BackwardsBrillianceTV` — ready to use in **Muse**, **ChatGPT / Custom GPTs**, **Claude (Desktop / Code)**, **Google Antigravity**, **Gemini**, **Cursor**, and **Codex**.
 
 > **Privacy & Assets Note:** This repository contains source code, rig/kit modules, camera/audio/compositor pipelines, pre-production & quantitative parity tools, episode blueprints, docs, and the portable autopilot rule pack. Rendered `.mp4` videos, `.wav`/`.mp3` audio, `node_modules/`, heavy 3D `.glb`/HDRI downloads (`public/`, `assets/`), and `.env` secrets are intentionally excluded via `.gitignore`.

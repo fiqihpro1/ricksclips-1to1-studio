@@ -154,7 +154,7 @@ function buildDepthOccluders(row: MotionFrame, occMat: THREE.MeshBasicMaterial):
   deckMesh.renderOrder = -10;
   g.add(deckMesh);
 
-  // 4. Work Zone Cones (match `bridge_photoreal_v11.py` when `row.inWork` is true)
+  // 4. Work Zone Cones (when `row.inWork` is true)
   if (row.inWork) {
     const coneGeo = new THREE.ConeGeometry(0.20, 0.62, 12);
     for (const [cx, cy] of [[-3.2, -0.45], [-1.7, -0.45], [0.85, -1.15], [2.2, -0.45], [-2.1, -2.55]]) {
