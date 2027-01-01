@@ -33,7 +33,7 @@ export class Sky {
     this.dome = new T.Mesh(new T.SphereGeometry(1, 48, 24), new T.ShaderMaterial({ uniforms: this.u, vertexShader: DOME, fragmentShader: SKYF, side: T.BackSide, depthWrite: false, depthTest: true })); this.dome.frustumCulled = false; this.dome.renderOrder = -10; scene.add(this.dome);
     this.sun = new T.DirectionalLight(0xffffff, 3); this.sun.castShadow = true; this.sky = new T.DirectionalLight(0xffffff, 1); this.sky.castShadow = true; this.bounce = new T.HemisphereLight(0x000000, 0x554433, 1); scene.add(this.sun, this.sun.target, this.sky, this.sky.target, this.bounce); this.pm = new T.PMREMGenerator(renderer); this.envs = new Map(); this.dir = V3(0, 1, 0)
   }
-  quality(sun, sky) { for (const [l, n] of [[this.sun, sun], [this.sky, sky]]) { l.shadow.mapSize.set(n, n); l.shadow.bias = -.00008; l.shadow.normalBias = .020; l.shadow.radius = 1.2 } }
+  quality(sun, sky) { for (const [l, n] of [[this.sun, sun], [this.sky, sky]]) { l.shadow.mapSize.set(n, n); l.shadow.bias = -.00008; l.shadow.normalBias = .020; l.shadow.radius = l === this.sky ? 7 : 1.2 } }
   /** p = preset, o = {clouds, snow, wet, dust, ground, haze, el, az} from the place */
   apply(p, o = {}) {
     const t = this.p = { ...TIMES[p] || TIMES.day, ...o.over || {} }; this.dir = sunDir(o.el ?? t.el, (o.az ?? t.az)); const s = this.u; s.zen.value.setRGB(...t.zen); s.mid.value.setRGB(...t.mid); s.hor.value.setRGB(...t.hor); s.sunC.value.setRGB(...t.sun); s.sunD.value.copy(this.dir); s.stars.value = p === 'night' || p === 'indoornight' ? 1 : p === 'space' ? 1.6 : p === 'dusk' ? .12 : 0; s.sunK.value = { storm: .05, overcast: .15, night: .25, space: 0, indoornight: .2 }[p] ?? 1; s.cir.value = o.cirrus ?? ({ night: .05, storm: .5, overcast: .8, space: 0 }[p] ?? .40);

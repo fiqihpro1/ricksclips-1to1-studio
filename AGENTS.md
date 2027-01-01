@@ -5,14 +5,18 @@
 For every `ricksclips ...`, `bikin short`, `viral short id`, `ricks clips`, `segmentzero` or `backwards brilliance` request, in any AI tool (Claude, Gemini, Antigravity, GPT, Codex, Cursor, Muse or another) and with any model:
 
 1. Run `python studio.py doctor`, then `python studio.py guide`, and follow the guide step by step. It needs Python, FFmpeg and Chrome or Edge. No Blender, no Node.
-2. Write only `episodes/<slug>/story.json`. Do not write Blender, Three.js or animation code for an episode.
-3. Tie the picture to the voice: actions, marks, effects and new shots carry the number of the word they belong to. Keep two or three shots in one place, so that the camera flies from person to person. What the voice names must be visible.
-4. Give every story things of its own (`build` with `label` and `kit` parts: a gauge, a labelled tank, a newspaper with its own headline) and three to six movement jokes (`rage`, `slip`, `spit_take`, `slap` with somebody ...). The guide shows how.
-5. Run `check`, `voice`, `look`, `render` and `pack` in that order. Fix everything marked `FIX`. Never skip, fake or edit a check to get past it.
-6. If your tool stops long commands, use `python studio.py render <slug> --minutes 1.5` and repeat it until it prints `Film:`.
-7. Report what you really looked at and heard. Views cannot be promised. Never upload or publish without a clear yes from the user.
+2. Topic first: `learn` (what the own channel shows), `topics` (what breaks out today, measured), then your own ideas through `ideas`. Take the pattern of what works, never the story, and never translate a title. Open every source (`python studio.py read <address>`).
+3. Title and first picture before the story. The title holds two things that do not fit together; the first picture proves it at once, without sound.
+4. Write only `episodes/<slug>/story.json`. Every line has a `beat`, its one job: seconds 5 to 15 move, nothing goes back in time, he loses and then loses worse, and the answer waits until 60 to 70 %. Do not write Blender, Three.js or animation code for an episode.
+5. Tie the picture to the voice: actions, marks, effects and new shots carry the number of the word they belong to. Keep two or three shots in one place, so that the camera flies from person to person. What the voice names must be visible.
+6. Give every story things of its own (`build` with `label` and `kit` parts: a gauge, a labelled tank, a newspaper with its own headline) and three to six movement jokes (`rage`, `slip`, `spit_take`, `slap` with somebody ...). The guide shows how.
+7. Run `check`, `voice`, `look`, `render` and `pack` in that order. Fix everything marked `FIX`. Never skip, fake or edit a check to get past it.
+8. If your tool stops long commands, use `python studio.py render <slug> --minutes 1.5` and repeat it until it prints `Film:`.
+9. Report what you really looked at and heard. Views cannot be promised. Never upload or publish without a clear yes from the user.
 
-`what-if style`, `paper cutout` and `analisis channel` are unchanged. The v17 and v13-v16 steps below are kept only for older episodes.
+**Every other video** (any style and any tool, Short or long, Indonesian or English): read `docs/PENONTON_BERTAHAN.md` before you write an idea, a title, a script, a thumbnail or a video prompt, and fill in its checklist. Where older instructions disagree (38 to 54 seconds, titles of at most 40 characters, no "Kenapa", no hashtags, likes above 4 %), that document is right: those rules were compared with measured data and have no support.
+
+`python studio.py install` puts these rules, the skills and the scheduled tasks into Antigravity and Claude on this computer and keeps the originals. `what-if style`, `paper cutout` and `analisis channel` are unchanged. The v17 and v13-v16 steps below are kept only for older episodes.
 
 ## Studio v17, for episodes that have a `v17/` folder
 

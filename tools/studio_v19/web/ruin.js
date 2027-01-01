@@ -5,14 +5,14 @@ const WASH = { heat: ['#ff4a14', 2.6, 1.5], freeze: ['#9fdcff', .22, 1.0], burn:
 export const thingStates = ['open', 'close', 'start', 'stop', 'write', 'erase', 'fill', 'empty', 'press', 'light', 'dark', 'move', 'break', 'mend', 'squash', 'inflate', 'deflate', 'melt', 'cool', ...Object.keys(WASH)];
 /** Everything a thing has been told so far, as numbers at time t. Later shots remember it. */
 export function stateOf(beats, t, v = {}) {
-  const S = { open: v.open || 0, run: null, value: v.value ?? null, step: v.step || 0, steps: [], press: 0, since: 9, lit: v.lit ?? 1, tint: null, moves: {}, broke: null, flat: 0, puff: 0, melt: 0 }; for (const b of beats) { if (b.t > t) break; const k = t - b.t + (b.pre || 0), go = (a, z, d) => lerp(a, z, smoother(k / (b.time || d)));
+  const S = { open: v.open || 0, run: null, value: v.value ?? null, step: v.step || 0, steps: [], press: 0, since: 9, lit: v.lit ?? 1, lits: { ...v.lits }, tint: null, moves: {}, broke: null, flat: 0, puff: 0, melt: 0 }; for (const b of beats) { if (b.t > t) break; const k = t - b.t + (b.pre || 0), go = (a, z, d) => lerp(a, z, smoother(k / (b.time || d)));
     switch (b.act) {
       case 'open': S.open = go(S.open, b.value ?? 1, .7); break; case 'close': S.open = go(S.open, 0, .45); break;
       case 'start': case 'fast': case 'launch': S.run = go(S.run || 0, 1, .8); break; case 'stop': S.run = go(S.run ?? 1, 0, .9); break;
       case 'write': S.step++; S.steps.push(k); break; case 'erase': S.step = 0; S.steps = []; break;
       case 'fill': S.value = go(S.value ?? .08, b.value ?? 1, 1.1); break; case 'empty': S.value = go(S.value ?? .8, b.value ?? .02, 1.1); break;
       case 'press': S.press = k < .10 ? k / .10 : k < .45 ? 1 : Math.max(0, 1 - (k - .45) / .2); S.since = k; break;
-      case 'light': S.lit = k < .30 ? (Math.sin(k * 90) > -.2 ? 1 : 0) : 1; break; case 'dark': S.lit = 0; break;
+      case 'light': case 'dark': { const z = b.act === 'dark' ? 0 : k < .30 ? (Math.sin(k * 90) > -.2 ? 1 : 0) : 1; if (b.part) S.lits[b.part] = z; else S.lit = z; break }
       case 'move': (S.moves[b.part || '*'] ??= []).push(b.t); break;
       case 'break': S.broke = k; break; case 'mend': S.broke = null; S.flat = S.melt = S.puff = 0; break;
       case 'squash': S.flat = clamp(k / .09) - .25 * Math.max(0, ring(k - .09, 3.2, 6)); break; case 'inflate': S.puff = lerp(S.puff, b.value ?? 1, spring(k, 1.3, .42)); break; case 'deflate': S.puff = go(S.puff, 0, .8); break; case 'melt': S.melt = go(0, 1, 2.2); break;

@@ -1,0 +1,166 @@
+# Words that mean the same in Indonesian and English titles, one group per line. Used to notice a title that is only a
+# translation of somebody else's. Roots are enough: "henti" also covers "hentikan" and "berhenti".
+henti stop halt
+kotoran tahi poop dung manure
+tumpuk pile heap stack
+kalah lose lost losing defeat beaten
+menang win won winning winner victory
+takut ketakutan fear scared afraid scary
+kaisar emperor
+raja king
+ratu queen
+botak bald
+terjun waterfall falls
+mati matikan dimatikan off dead die died
+nyala menyala on
+pekerjaan kerja job work
+terburuk worst
+paling most
+terbesar besar biggest big largest giant huge raksasa
+kecil small little tiny
+kuno purba ancient old
+tua old
+perang war battle
+tentara prajurit soldier army troops
+penjara prison jail
+tahanan narapidana prisoner inmate
+maling pencuri thief burglar robber steal stole stolen curi
+kapal ship boat vessel
+selam submarine
+layar sailor sail
+pelaut sailor
+pilot pilot
+pesawat plane jet airplane aircraft
+tempur fighter
+mendarat darat land landed landing
+terbang fly flew flying flight
+terbalik miring sideways upside backwards
+roda wheel
+sayap wing
+kereta train railroad railway
+rel track rail railroad railway
+stasiun station
+jembatan bridge
+jalan road street highway
+tol highway
+mobil car
+truk truck lorry
+motor motorcycle motorbike
+bus bus
+sopir supir driver
+rem brake
+pasir sand
+batu stone rock
+minyak oil
+air water
+api fire
+petir lightning thunder
+badai topan storm hurricane
+salju snow
+es ice
+gunung mountain
+bukit hill
+laut ocean sea
+sungai river
+pulau island
+hutan forest jungle
+pohon tree
+bunga flower
+pisang banana
+kentang potato
+telur egg
+ayam chicken
+sapi cow
+kuda horse
+gajah elephant
+kucing cat
+anjing dog
+burung bird
+ikan fish
+paus whale
+lebah bee
+ular snake
+rumah house home
+kota city town
+desa kampung village
+sekolah school
+guru teacher
+murid siswa student pupil
+anak bocah kid child children boy girl
+bayi baby
+istri wife
+suami husband
+dokter doctor
+kasir cashier
+toko store shop
+pasar market
+uang duit money cash
+emas gold
+lotre undian lottery
+judi gambling casino
+bank bank
+kunci key lock
+pintu door
+jendela window
+cermin kaca mirror glass
+lonceng bel bell
+kubur makam grave tomb
+jam clock watch
+hari day
+malam night
+tahun year
+bulan moon month
+matahari sun
+bintang star
+otak brain
+ingatan memori memory
+mata eye
+tangan hand
+kaki foot leg
+kepala head
+pedang sword
+tombak spear
+perisai shield
+panah arrow bow
+bom bomb
+senjata gun weapon
+peluru bullet
+meriam cannon
+benteng fort fortress castle wall
+tembok dinding wall
+parit trench
+rahasia secret
+aneh strange weird odd
+salah kesalahan wrong mistake error
+rusak hancur break broke broken destroy crash
+tenggelam tenggelamkan sink sank sunk drown
+jatuh roboh runtuh fall fell collapse
+selamat selamatkan save saved survive survived
+bunuh membunuh kill killed
+larang dilarang ban banned forbid forbidden
+boleh allow allowed
+hilang lenyap vanish disappear lost missing
+bangun membangun build built
+gali menggali dig dug
+buang dibuang throw threw dump
+tutup menutup close closed shut
+buka membuka open opened
+lari run ran
+tidur sleep slept asleep
+makan eat ate
+minum drink drank
+bohong berbohong lie lied fake palsu
+tipu menipu trick fool fooled cheat
+robot robot
+helikopter helicopter
+roket rocket
+astronot astronaut
+luar space outer
+angkasa space
+jepang japan japanese
+rusia russia russian
+jerman nazi german germany
+inggris british britain england
+prancis france french paris
+belanda dutch netherlands
+cina tiongkok china chinese

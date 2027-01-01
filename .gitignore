@@ -64,3 +64,12 @@ plans/research.json
 # Studio v19: the material library is part of the program; previews are made again by it
 !tools/studio_v19/pack/models/*.glb
 episodes/*/look.jpg
+
+# numbers of the own channel and the daily topic work stay on this computer
+plans/my_channel.json
+plans/lessons.json
+plans/topic_board.json
+plans/ideas_*.json
+plans/idea_picks.json
+plans/harian_*.md
+plans/pekan_*.md
