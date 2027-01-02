@@ -3,6 +3,11 @@
  "lang": "id",
  "format": "short",
  "setup_word": "gajah",
+ "clue": "river_bridge",
+ "spoiler": [
+  "lengkung",
+  "telur"
+ ],
  "research": {
   "references": [
    {
@@ -2607,6 +2612,7 @@
  "lines": [
   {
    "who": "Narrator",
+   "beat": "act",
    "feel": "excited",
    "text": "Insinyur ini menyerahkan nasib jembatannya ke kaki seekor gajah.",
    "shots": [
@@ -2712,6 +2718,7 @@
   },
   {
    "who": "Narrator",
+   "beat": "stake",
    "feel": "curious",
    "text": "Soalnya, seumur hidup dia belum pernah membangun jembatan satu pun.",
    "shots": [
@@ -2796,6 +2803,7 @@
   },
   {
    "who": "Narrator",
+   "beat": "doubt",
    "feel": "sarcastic",
    "text": "Juragan feri tertawa paling keras, karena tiap penumpang adalah uangnya.",
    "shots": [
@@ -2901,6 +2909,7 @@
   },
   {
    "who": "juragan",
+   "beat": "doubt",
    "feel": "mocking",
    "text": "Jembatanmu itu bahkan tidak kuat menahan seekor gajah!",
    "shots": [
@@ -2988,6 +2997,7 @@
   },
   {
    "who": "Narrator",
+   "beat": "lose",
    "feel": "calm",
    "text": "Dia tunjukkan semua hitungannya, tapi tidak ada yang mau membaca.",
    "shots": [
@@ -3103,6 +3113,7 @@
   },
   {
    "who": "Narrator",
+   "beat": "lose",
    "feel": "tense",
    "text": "Hari pembukaan makin dekat, dan warga tetap memilih naik feri.",
    "shots": [
@@ -3221,6 +3232,7 @@
   },
   {
    "who": "Narrator",
+   "beat": "turn",
    "feel": "surprised",
    "text": "Lalu dia ingat satu kepercayaan kuno.",
    "shots": [
@@ -3291,6 +3303,7 @@
   },
   {
    "who": "Narrator",
+   "beat": "turn",
    "feel": "whisper",
    "text": "Katanya, gajah tidak akan pernah menginjak bangunan yang rapuh.",
    "shots": [
@@ -3412,6 +3425,7 @@
   },
   {
    "who": "Narrator",
+   "beat": "act",
    "feel": "excited",
    "text": "Jadi dia undang seluruh kota, lalu menaruh gajah itu di ujung jembatan.",
    "shots": [
@@ -3523,6 +3537,7 @@
   },
   {
    "who": "Narrator",
+   "beat": "test",
    "feel": "tense",
    "text": "Gajah itu berhenti, mengendus papannya, dan semua orang menahan napas.",
    "shots": [
@@ -3621,6 +3636,7 @@
   },
   {
    "who": "Narrator",
+   "beat": "proof",
    "feel": "triumphant",
    "text": "Lalu dia melangkah, santai, sampai ke seberang.",
    "shots": [
@@ -3730,6 +3746,7 @@
   },
   {
    "who": "Narrator",
+   "beat": "lose",
    "feel": "deadpan",
    "text": "Warga bersorak, padahal gajah jauh lebih ringan dari satu lokomotif.",
    "shots": [
@@ -3876,6 +3893,7 @@
   },
   {
    "who": "Narrator",
+   "beat": "test",
    "feel": "proud",
    "text": "Ujian aslinya datang dua minggu kemudian: empat belas lokomotif, sekaligus.",
    "shots": [
@@ -4007,6 +4025,7 @@
   },
   {
    "who": "Narrator",
+   "beat": "answer+like",
    "feel": "curious",
    "text": "Pernah tekan telur dari kedua ujungnya? Susah pecah, karena lengkungnya membagi beban.",
    "shots": [
@@ -4177,6 +4196,7 @@
   },
   {
    "who": "Narrator",
+   "beat": "proof",
    "feel": "sarcastic",
    "text": "Jembatannya tidak bergeser, dan feri itu mendadak sepi.",
    "shots": [
@@ -4295,6 +4315,7 @@
   },
   {
    "who": "juragan",
+   "beat": "end",
    "feel": "relieved",
    "text": "Gajahmu itu, bisa narik feri, nggak?",
    "shots": [
@@ -4415,9 +4436,13 @@
  ],
  "youtube": {
   "titles": [
-   "Jembatan Ini Lulus Ujian Seekor Gajah",
+   "Seekor Gajah Menentukan Nasib Jembatan Ini",
    "Kenapa Insinyur Ini Percaya Gajah?",
    "Tak Ada yang Percaya, Kecuali Gajah Ini"
+  ],
+  "fight": [
+   "gajah",
+   "jembatan"
   ],
   "description": "Tahun 1874, warga St. Louis takut menyeberangi jembatan baja baru buatan James Eads. Hitungannya tidak meyakinkan siapa pun, tapi seekor gajah berhasil. Dua minggu kemudian, 14 lokomotif naik ke jembatan itu sekaligus. Dialog dalam video ini rekaan; kejadiannya nyata.",
   "tags": [

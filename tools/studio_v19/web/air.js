@@ -3,7 +3,7 @@ import { T, V3, PI, hash, clamp, smooth } from './util.js'; import { U } from '.
 const h = (a, b = 0) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x) };
 //            size   fall   sway  glow  colour            how many
 const KIND = { dust: [.0095, .035, .10, .55, [1, .90, .72], 420], fireflies: [.030, -.02, .55, 2.6, [.80, 1, .30], 46], seeds: [.022, .10, .45, .75, [1, 1, .96], 90], ash: [.020, .22, .35, .16, [.55, .52, .52], 170], embers: [.016, -.45, .30, 2.4, [1, .52, .14], 90], sparkle: [.011, .25, .05, .9, [1, 1, 1], 260] };
-const GREEN = new Set(['village', 'kampung', 'rice_field', 'farm', 'forest', 'jungle', 'japan_garden', 'railway', 'castle_yard']), ASH = new Set(['battlefield', 'factory_yard']);
+const GREEN = new Set(['village', 'kampung', 'rice_field', 'farm', 'forest', 'jungle', 'japan_garden', 'railway', 'level_crossing', 'castle_yard']), ASH = new Set(['battlefield', 'factory_yard']);
 /** Which of them a place has at which hour. */
 export const airOf = (kind, time, weather, room, snow) => weather ? null : room ? 'dust' : snow ? 'sparkle' : ASH.has(kind) ? 'ash' : GREEN.has(kind) ? (time === 'night' || time === 'dusk' ? 'fireflies' : 'seeds') : ['desert', 'canyon'].includes(kind) ? 'dust' : null;
 export class Motes {

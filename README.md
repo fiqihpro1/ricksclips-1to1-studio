@@ -5,26 +5,35 @@
 For every `ricksclips ...`, `bikin short`, `viral short id`, `ricks clips`, `segmentzero` or `backwards brilliance` request, in any AI tool (Claude, Gemini, Antigravity, GPT, Codex, Cursor, Muse or another) and with any model:
 
 1. Run `python studio.py doctor`, then `python studio.py guide`, and follow the guide step by step. It needs Python, FFmpeg and Chrome or Edge. No Blender, no Node.
-2. Write only `episodes/<slug>/story.json`. Do not write Blender, Three.js or animation code for an episode.
-3. Tie the picture to the voice: actions, marks, effects and new shots carry the number of the word they belong to. Keep two or three shots in one place, so that the camera flies from person to person. What the voice names must be visible.
-4. Give every story things of its own (`build` with `label` and `kit` parts: a gauge, a labelled tank, a newspaper with its own headline) and three to six movement jokes (`rage`, `slip`, `spit_take`, `slap` with somebody ...). The guide shows how.
-5. Run `check`, `voice`, `look`, `render` and `pack` in that order. Fix everything marked `FIX`. Never skip, fake or edit a check to get past it.
-6. If your tool stops long commands, use `python studio.py render <slug> --minutes 1.5` and repeat it until it prints `Film:`.
-7. Report what you really looked at and heard. Views cannot be promised. Never upload or publish without a clear yes from the user.
+2. Topic first: `learn` (what the own channel shows), `topics` (what breaks out today, measured), then your own ideas through `ideas`. Take the pattern of what works, never the story, and never translate a title. Open every source (`python studio.py read <address>`).
+3. Title and first picture before the story. The title holds two things that do not fit together; the first picture proves it at once, without sound.
+4. Write only `episodes/<slug>/story.json`. Every line has a `beat`, its one job: seconds 5 to 15 move, nothing goes back in time, he loses and then loses worse, and the answer waits until 60 to 70 %. Do not write Blender, Three.js or animation code for an episode.
+5. Tie the picture to the voice: actions, marks, effects and new shots carry the number of the word they belong to. Keep two or three shots in one place, so that the camera flies from person to person. What the voice names must be visible.
+6. Give every story things of its own (`build` with `label` and `kit` parts: a gauge, a labelled tank, a newspaper with its own headline) and three to six movement jokes (`rage`, `slip`, `spit_take`, `slap` with somebody ...). The guide shows how.
+7. Run `check`, `voice`, `look`, `render` and `pack` in that order. Fix everything marked `FIX`. Never skip, fake or edit a check to get past it.
+8. If your tool stops long commands, use `python studio.py render <slug> --minutes 1.5` and repeat it until it prints `Film:`.
+9. Report what you really looked at and heard. Views cannot be promised. Never upload or publish without a clear yes from the user.
 
-`what-if style`, `paper cutout` and `analisis channel` are unchanged. The v17 and v13-v16 steps below are kept only for older episodes.
+**Every other video** (any style and any tool, Short or long, Indonesian or English): read `docs/PENONTON_BERTAHAN.md` before you write an idea, a title, a script, a thumbnail or a video prompt, and fill in its checklist. Where older instructions disagree (38 to 54 seconds, titles of at most 40 characters, no "Kenapa", no hashtags, likes above 4 %), that document is right: those rules were compared with measured data and have no support.
+
+`python studio.py install` puts these rules, the skills and the scheduled tasks into Antigravity and Claude on this computer and keeps the originals. `what-if style`, `paper cutout` and `analisis channel` are unchanged. The v17 and v13-v16 steps below are kept only for older episodes.
 
 ### What it makes
+
+![Sixteen moments of the film about the railway barrier](docs/showcase/v19_dialogue.jpg)
 
 ![Eighteen moments of the elephant film](docs/showcase/v19_film.jpg)
 
 ![The same seconds before and after](docs/showcase/v19_before_after.jpg)
 
-- **One file in, one film out.** `story.json` holds the cast, the places and what happens on which word. 42 places, 53 vehicles, 33 animals, 60 objects, 32 outfits and 35 hats are built by the program, each in any colour.
+- **Topics with evidence.** `topics` measures which title patterns break out today, `ideas` ranks your own ideas and refuses copies (also translated ones), weak titles and sources that do not exist, and `learn` names the one thing to change next on your channel. Numbers and limits: [docs/PENONTON_BERTAHAN.md](docs/PENONTON_BERTAHAN.md).
+- **Stories that are watched to the end.** Every line has a job. `check` refuses a slow second 5 to 15, a story that goes back in time, an answer that comes too early or leaks into the title, and a film from the same mould as the last four.
+- **Shorts become a long video.** `join` draws three or more finished Shorts again in 16:9 with their recorded voices and makes every story a chapter.
+- **One file in, one film out.** `story.json` holds the cast, the places and what happens on which word. 43 places, 53 vehicles, 33 animals, 61 objects, 32 outfits and 35 hats are built by the program, each in any colour.
 - **Every story gets things of its own.** 77 working pieces (gauges, tanks, drawers, lamps, springs) and 24 kinds of print (plates, posters, tickets, newspapers, chalk) are put together with `build`. They open, fill, heat, break and fill up with writing on the word that says so. `check` refuses a story without them, and lists every thing that the voice names and nobody can see.
 - **Characters are 2.5D:** real bodies with painted shading, lit by the scene, with an ink line, moving faces and lip movement from the recorded words. 142 actions, 46 of them movement jokes and 15 for two people: the one who slaps walks up and arrives on the word, and the other one answers.
 - **Light and detail:** light bounces from floors and walls in their colour, haze and lamp glow, surfaces with fine grain and wear, and small things that people leave on a floor. Dust floats, feet and wheels leave tracks.
-- **The camera flies** from person to person inside a place and dissolves or whips to the next one. It is solved before rendering, so nobody stands in front of the lens.
+- **The camera flies** from person to person inside a place while people hurry to their new spots, and dissolves or whips to the next one. It is solved before rendering, so nobody stands in front of the lens.
 - **Call-outs on the word:** arrows, circles, numbers, stamps, thoughts, gauges, comparison bars, and picture frames for "earlier".
 - **Fast:** every frame is the average of 16 or more complete pictures (motion blur, smooth edges, soft shadows). A 51-second Short took 2 min 46 s on a laptop RTX 4050. `preview` plays a film at once with sound.
 - **It checks itself:** facts and freshness, hidden or cut-off faces, captions over faces, camera jerks, light and colour against the reference channels.

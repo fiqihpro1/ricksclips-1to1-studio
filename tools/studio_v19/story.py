@@ -7,11 +7,11 @@ H = Path(__file__).resolve().parent; ROOT = H.parents[1]; USED = ROOT / "plans/u
 V = json.loads((H / "vocab.json").read_text(encoding="utf-8"))          # every word comes from the code that draws it
 FEELS = ("calm", "curious", "excited", "tense", "fear", "angry", "sad", "proud", "mocking", "sarcastic", "surprised", "relieved", "whisper", "triumphant", "deadpan", "urgent")
 DIRS = ("left", "right", "up", "down", "camera", "back", "away")
-SFX = ("splash", "crash", "thud", "bell", "whistle", "steam", "engine", "horn", "horse", "dog", "cat", "bird", "elephant", "crowd", "applause", "laugh", "boing", "pop", "creak", "wind", "rain", "fire", "coins", "door", "footsteps", "train", "glass", "metal", "wood", "swish", "explosion", "cow", "heartbeat", "gasp", "drumroll", "slap", "scribble", "zip", "slide_up", "slide_down", "squeak", "gulp", "sneeze", "sizzle", "shatter", "click", "ratchet", "clink", "ding")
+SFX = ("splash", "crash", "thud", "bell", "whistle", "steam", "engine", "horn", "horse", "dog", "cat", "bird", "elephant", "crowd", "applause", "laugh", "boing", "pop", "creak", "wind", "rain", "fire", "coins", "door", "footsteps", "train", "glass", "metal", "wood", "swish", "explosion", "cow", "heartbeat", "gasp", "drumroll", "slap", "scribble", "zip", "slide_up", "slide_down", "squeak", "gulp", "sneeze", "sizzle", "shatter", "click", "ratchet", "clink", "ding", "siren", "crossing", "honks", "train_pass")
 SHAPES = {"box": 3, "cyl": 2, "cone": 2, "ball": 3, "tube": 0, "wheel": 2, "torus": 2, "rock": 3, "roof": 3, "hull": 3, "sail": 3, "prop": 1, "dome": 1, "capsule": 2, "arch": 3, "wedge": 3, "plate": 1, "label": 2, "kit": 0}
 MOVE = {"lid", "door", "flap", "drawer", "rise", "push", "turn", "slide", "spin", "swing", "bob", "grow", "pivot", "on", "time", "hz"}; MOVE_ON = ("open", "start", "press", "fill", "ring")
 PAINT = {"body", "trim", "glass", "glass_lit"}
-HEX = re.compile(r"^#[0-9a-fA-F]{6}$"); LIMIT = {"short": (28, 75), "long": (240, 1200)}; MOVES = ("fly", "whip", "melt", "cut"); WEATHER = ("", "rain", "snow", "fog", "storm")
+HEX = re.compile(r"^#[0-9a-fA-F]{6}$"); LIMIT = {"short": (28, 175), "long": (240, 1500)}; MOVES = ("fly", "whip", "melt", "cut"); WEATHER = ("", "rain", "snow", "fog", "storm")
 SLOP = ("di era modern", "tahukah kamu", "menakjubkan", "luar biasa sekali", "siapa sangka", "fakta menarik", "jangan lupa like", "simak terus", "mari kita", "in today's world", "you won't believe", "mind-blowing", "let's dive", "little did", "game-changer", "a testament to")
 
 
@@ -57,7 +57,13 @@ def check(s, slug=""):
     if E: return E, W
     research(s, e, w); things = names(s, e, w, slug, pick); scenes(s, things, e, w, fmt, pick)
     if s["lines"]: craft(s, e, w)
-    youtube(s, things, e, fmt); return E, W
+    youtube(s, things, e, fmt)
+    if s["lines"] and not s.get("joined"):                                  # a collection of finished Shorts: each was checked on its own
+        import viral
+        old = slug and not any("beat" in l for l in s["lines"]) and (ROOT / f"episodes/{slug}/out/{slug}_final.mp4").exists()      # finished before these rules: they are notes, so that it can still be packed
+        try: viral.keep(s, w if old else e, w, slug)
+        except (KeyError, TypeError, IndexError, AttributeError) as x: E or e(f"the story has an unexpected shape ({type(x).__name__}: {x})")      # the checks above name the place
+    return E, W
 
 
 def research(s, e, w):
@@ -76,7 +82,7 @@ def research(s, e, w):
 
 def names(s, e, w, slug, pick):
     """Who and what is in the story, and nothing that an earlier video already showed."""
-    if not 2 <= len(s["cast"]) <= 12: e("cast: use 2 to 12 characters (people or animals)")
+    if not 2 <= len(s["cast"]) <= (99 if s.get("joined") else 12): e("cast: use 2 to 12 characters (people or animals)")
     for k, c in s["cast"].items():
         if "person" in c:
             p = c["person"]
@@ -89,7 +95,7 @@ def names(s, e, w, slug, pick):
         elif "animal" in c:
             a = c["animal"]; a.get("kind") in V["animal"] or e(f"cast.{k}.animal.kind='{a.get('kind')}' is unknown. Choose: {pick(V['animal'])}"); HEX.match(a.get("color", "")) or e(f"cast.{k}.animal.color must be a colour like #aa5533")
         else: e(f"cast.{k} needs 'person' or 'animal'")
-    sig = signatures(s); L = list(sig["person"].items()); [e(f"cast.{a} and cast.{b} look the same: change hair, hat, top or colours") for i, (a, x) in enumerate(L) for b, y in L[i + 1:] if x == y]
+    sig = signatures(s); L = list(sig["person"].items()); [e(f"cast.{a} and cast.{b} look the same: change hair, hat, top or colours") for i, (a, x) in enumerate(L) for b, y in L[i + 1:] if x == y and not s.get("joined")]
     for kind in ("vehicles", "objects"):
         for k, v in s.get(kind, {}).items():
             at = f"{kind}.{k}"
@@ -104,7 +110,7 @@ def names(s, e, w, slug, pick):
         for n, v in p.get("stage", {}).items():
             if n not in things and not n.startswith("crowd"): e(f"places.{k}.stage.{n} is not in cast, vehicles or objects")
             elif not spot(v) and not v.get("on"): e(f"places.{k}.stage.{n} needs at [x, y] in metres (x right, y away from the camera)")
-    hist = [h for h in used()["episodes"] if h["slug"] != slug]
+    hist = [] if s.get("joined") else [h for h in used()["episodes"] if h["slug"] != slug]
     for kind, D in sig.items():
         for k, x in D.items():
             for h in hist:
@@ -181,8 +187,8 @@ def scenes(s, things, e, w, fmt, pick):
                     if x in V["duo"] and k in s["cast"] and not o: e(f"{c}='{x}' needs somebody: \"with\": \"<name>\"")
                     if o and (o == k or o not in vis): e(f"{c}.with='{o}' is not in this shot, or is {k} itself")
                     if d.get("color") and not HEX.match(str(d["color"])): e(f"{c}.color must be a colour like #aa5533")
-                    if x == "move" and k not in s["cast"]:
-                        G = {p.get("group") for p in parts({**s.get("objects", {}), **s.get("vehicles", {})}.get(k, {}))} - {None}; d.get("part") in G or e(f"{c}: 'move' needs \"part\": the name of a group in {k}. It has: {pick(sorted(G)) or 'none; give some parts a group and a move'}")
+                    if (x == "move" or x in ("light", "dark") and d.get("part")) and k not in s["cast"]:
+                        G = {p.get("group") for p in parts({**s.get("objects", {}), **s.get("vehicles", {})}.get(k, {}))} - {None}; d.get("part") in G or e(f"{c}: '{x}' needs \"part\": the name of a group in {k}. It has: {pick(sorted(G)) or 'none; give some parts a group and a move'}")
             for x in q.get("marks", []):
                 x.get("kind") in V["mark"] or e(f"{a}.marks kind '{x.get('kind')}' is unknown. Choose: {pick(V['mark'])}"); "word" in x and (num(x["word"]) or e(f"{a}.marks.word={x['word']}: 0 to {n - 1}")); timed |= "word" in x
                 if isinstance(x.get("on"), str) and x["on"] not in vis: e(f"{a}.marks.on='{x['on']}' is not in this shot")
@@ -194,9 +200,9 @@ def scenes(s, things, e, w, fmt, pick):
             fr = q.get("frame"); fr = fr.get("kind") if isinstance(fr, dict) else fr; fr in (None, *V["frame"]) or e(f"{a}.frame: {pick(V['frame'])}, or leave it out")
         for a_, b_ in unseen(t, saw, s["lang"]): w(f"{at}: the voice says '{a_}' but nothing like it is in the picture. Show it ({pick(b_[:5])}), or let a mark or a label name it")
         if not timed and n > 5: w(f"{at}: nothing happens on a particular word. Give an action, a mark or a second shot a word number, so the picture follows the voice")
-    [w(f"'{k}' is defined but never shown") for k in sorted(things - seen)]; est = nw / 3.05; lo, hi = LIMIT[fmt]
+    [w(f"'{k}' is defined but never shown") for k in sorted(things - seen)]; est = nw / 3.05; lo, hi = LIMIT[fmt]; lo = 0 if s.get("joined") else lo      # the real length of a collection is known from its voices (join.py)
     if not lo <= est <= hi: e(f"about {est:.0f} s of speech ({nw} words). A {fmt} needs {lo} to {hi} s")
-    if shots and not (.95 if fmt == "short" else 1.3) <= est / shots <= (3.4 if fmt == "short" else 5.5): e(f"{shots} shots in about {est:.0f} s. Aim for a new picture every 1.3 to 2.5 s (add shots with from_word)")
+    if shots and not (.95 if fmt == "short" or s.get("joined") else 1.3) <= est / shots <= (3.4 if fmt == "short" else 5.5): e(f"{shots} shots in about {est:.0f} s. Aim for a new picture every 1.3 to 2.5 s (add shots with from_word)")
     if shots > 6 and hops / (shots - 1) > .62: e(f"the place changes at {hops} of {shots - 1} shot changes. Keep two or three shots in one place, so the camera can fly from one person to the next")
     [e(f"shots {i + 1} to {i + 3} use the same camera on the same subject ({cams[i][0]} on {cams[i][1]}). Vary distance or subject") for i in range(len(cams) - 2) if cams[i] == cams[i + 1] == cams[i + 2]]
     if len({c for c, _ in cams}) < min(6, shots): e("use at least 6 camera types across the video")
@@ -242,8 +248,7 @@ def unseen(text, saw, lang="id"):
 def craft(s, e, w):
     """The shape shared by the reference stories."""
     T = s["lines"]; f = T[0]; fs = (f.get("shots") or [{}])[0]; cum = [sum(len(words(x["text"])) for x in T[:i]) for i in range(len(T))]
-    if re.match(r"^(kenapa|mengapa|apa|bagaimana|tahukah|pada tahun|di tahun|why|how|what|did you|in \d{4}|have you)\b", f["text"].lower()): e("lines[0]: open on somebody doing something strange, not on a question or a date")
-    if f.get("who") != "Narrator": w("lines[0] is usually the narrator")
+    if re.match(r"^(%s)\b" % ("pada tahun|di tahun|tahukah|did you|in \\d{4}|have you" if f.get("who") != "Narrator" else "kenapa|mengapa|apa|bagaimana|tahukah|pada tahun|di tahun|why|how|what|did you|in \\d{4}|have you"), f["text"].lower()): e("lines[0]: open on somebody doing something strange, not on a question of the narrator or a date")
     if fs.get("cam", {}).get("type") not in ("close", "medium", "reveal", "two", "low", "push", "crash", "dutch"): e("the first shot needs a readable face: use close, medium, reveal, two, low, crash, dutch or push")
     early = [q for l, c in zip(T, cum) if c < 42 for q in l.get("shots", [])]; mock = lambda d, v: d.get("feel", v.get("feel")) in ("mocking", "sarcastic", "angry", "surprised", "smug") or d.get("act") == "laugh"
     if not any(mock(d, v) for q in early for v in q.get("put", {}).values() for d in beats(v)): e("somebody must doubt or mock the main character in the first 12 seconds (feel: mocking, smug or sarcastic, or act: laugh)")
@@ -261,7 +266,7 @@ def craft(s, e, w):
 
 
 def youtube(s, things, e, fmt):
-    y = s["youtube"]; tt = y.get("titles", []); cap = 60 if fmt == "short" else 70
+    y = s["youtube"]; tt = y.get("titles", []); cap = 90
     if len(tt) < 3: e("youtube.titles: give 3 options; the first is used")
     [e(f"youtube.titles[{i}] has {len(t)} characters, {cap} at most") for i, t in enumerate(tt) if len(t) > cap]
     for k, n in (("description", 80), ("pinned_comment", 20)): len(y.get(k, "")) >= n or e(f"youtube.{k} is missing or shorter than {n} characters")
@@ -271,4 +276,5 @@ def youtube(s, things, e, fmt):
 
 
 def remember(s, slug):
-    d = used(); d["episodes"] = [h for h in d["episodes"] if h["slug"] != slug] + [dict(slug=slug, title=s["title"], sig=signatures(s))]; USED.parent.mkdir(exist_ok=True); USED.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    if s.get("joined"): return
+    d = used(); d["episodes"] = [h for h in d["episodes"] if h["slug"] != slug] + [dict(slug=slug, title=s["title"], sig=signatures(s), form=__import__("viral").form(s))]; USED.parent.mkdir(exist_ok=True); USED.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

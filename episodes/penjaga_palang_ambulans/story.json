@@ -1,0 +1,4448 @@
+{
+ "title": "Sirene Ambulans Meraung, Penjaga Ini Malah Nutup Palang",
+ "lang": "id",
+ "format": "short",
+ "music": "tense",
+ "setup_word": "belum",
+ "clue": "panel",
+ "spoiler": [
+  "kedua",
+  "relnya dua",
+  "ngumpet"
+ ],
+ "research": {
+  "references": [
+   {
+    "url": "https://www.youtube.com/shorts/5TdE9VaxchI",
+    "title": "Hari Pertama Kerja, Akmal Ngelarang Bosnya Ngerem di Tol",
+    "views": 6700000,
+    "why_it_works": "Karyawan baru melarang bosnya: dua hal yang tidak cocok di satu judul, dan semua orang bisa membayangkan marahnya."
+   },
+   {
+    "url": "https://www.youtube.com/shorts/6TfpmZi_cjg",
+    "title": "Tiap Banjir, Bapak Ini Malah Berdiri di Tengah Jalan. Satu Jalan Ngeklaksonin Dia",
+    "views": 6300000,
+    "why_it_works": "Satu orang melawan satu jalan. Alasannya baru dibuka setelah dia kalah dua kali."
+   },
+   {
+    "url": "https://www.youtube.com/shorts/9NaqPpL4vFU",
+    "title": "Istrinya Mau Lahiran, Kereta Reza Malah Disetop di Tengah Sawah",
+    "views": 7900000,
+    "why_it_works": "Nyawa dan waktu dipertaruhkan, dan orang yang menghalangi ternyata benar."
+   }
+  ],
+  "sources": [
+   {
+    "url": "https://dandapala.com/article/detail/penjaga-lintasan-kereta-dibui-25-tahun-dalam-kasus-kereta-tabrak-8-pengemudi-motor",
+    "title": "Putusan PN Magetan: penjaga palang di jalur ganda (Dandapala)",
+    "confirms": "Di jalur ganda, penjaga wajib menunggu kereta kedua selesai lewat sebelum membuka palang. Pernah ada yang lupa, dan pengendara motor tertabrak."
+   },
+   {
+    "url": "https://indonesiabaik.id/infografis/simulasi-jarak-yang-dibutuhkan-lokomotif-untuk-berhenti",
+    "title": "Jarak yang dibutuhkan lokomotif untuk berhenti (Indonesia Baik)",
+    "confirms": "Pada 100 km/jam kereta baru berhenti setelah sekitar 505 meter."
+   },
+   {
+    "url": "https://www.kompas.com/tren/read/2024/03/04/203000665/kereta-api-atau-ambulans-mana-yang-lebih-diprioritaskan-untuk-melintas?page=all",
+    "title": "Kereta api atau ambulans, mana yang didahulukan? (Kompas.com)",
+    "confirms": "Di perlintasan sebidang, ambulans pun wajib mendahulukan kereta."
+   }
+  ],
+  "angle": "Bukan soal aturan mendahulukan kereta, tetapi soal kereta kedua yang tersembunyi di belakang kereta pertama, dilihat dari orang yang dimaki satu jalan karena tidak mau membuka palang.",
+  "invented": "Pak Darmo, sopir, istri pasien, pengemudi ojek, dan semua dialog adalah rekaan. Panel dua lampu disederhanakan. Aturannya dan jarak pengereman nyata."
+ },
+ "cast": {
+  "darmo": {
+   "person": {
+    "hair": "bald_side",
+    "hair_color": "#d2cec6",
+    "mustache": "walrus",
+    "hat": "cap",
+    "hat_color": "#1f3a6a",
+    "top": "uniform",
+    "top_color": "#2f4f86",
+    "accent": "#e88a20",
+    "girth": 1.14,
+    "boots": "#22242c"
+   },
+   "voice": "Algenib, old man, gruff but warm"
+  },
+  "sopir": {
+   "person": {
+    "hair": "spiky",
+    "hair_color": "#1f1a18",
+    "top": "jacket",
+    "top_color": "#f2f0ea",
+    "under_color": "#d8302a",
+    "accent": "#d8302a",
+    "girth": 0.96,
+    "boots": "#3a2a26"
+   },
+   "voice": "man"
+  },
+  "istri": {
+   "person": {
+    "hair": "none",
+    "hair_color": "#2a201c",
+    "hat": "hijab",
+    "hat_color": "#d8688a",
+    "top": "tunic",
+    "top_color": "#6a3f7a",
+    "accent": "#f0d8a0",
+    "lashes": true,
+    "girth": 1.0
+   },
+   "voice": "woman"
+  },
+  "ojol": {
+   "person": {
+    "hair": "messy",
+    "hair_color": "#2a201c",
+    "hat": "helmet",
+    "hat_color": "#2fae4a",
+    "top": "hoodie",
+    "top_color": "#2f9a48",
+    "accent": "#f4f2ea",
+    "girth": 1.05,
+    "beard": "goatee"
+   },
+   "voice": "young man, cheeky"
+  },
+  "pasien": {
+   "person": {
+    "hair": "curly",
+    "hair_color": "#3a2e28",
+    "mustache": "classic",
+    "top": "tshirt",
+    "top_color": "#8fb8d8",
+    "accent": "#f4f2ea",
+    "girth": 1.08,
+    "skin": "#c9d3ea"
+   }
+  },
+  "orang_baru": {
+   "person": {
+    "hair": "slick",
+    "hair_color": "#4a2e1e",
+    "glasses": "sun",
+    "top": "suit",
+    "top_color": "#b8862a",
+    "accent": "#3a2a1a",
+    "girth": 1.2
+   },
+   "voice": "man"
+  },
+  "ibu_pasar": {
+   "person": {
+    "hair": "topknot",
+    "hair_color": "#2a211e",
+    "top": "kebaya",
+    "top_color": "#3a9a8a",
+    "accent": "#f0c040",
+    "lashes": true,
+    "girth": 1.1
+   }
+  }
+ },
+ "vehicles": {
+  "ambulans": {
+   "kind": "ambulance",
+   "add": [
+    {
+     "s": "label",
+     "look": "paint",
+     "text": "AMBULANS",
+     "at": [
+      0,
+      2.66,
+      1.62
+     ],
+     "size": [
+      1.3,
+      0.26
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ],
+     "m": "#d8302a"
+    },
+    {
+     "s": "label",
+     "look": "paint",
+     "text": "AMBULANS",
+     "at": [
+      -1.13,
+      0.9,
+      1.5
+     ],
+     "size": [
+      1.5,
+      0.26
+     ],
+     "rot": [
+      0,
+      0,
+      -90
+     ],
+     "m": "#d8302a"
+    },
+    {
+     "s": "label",
+     "look": "paint",
+     "text": "AMBULANS",
+     "at": [
+      1.13,
+      0.9,
+      1.5
+     ],
+     "size": [
+      1.5,
+      0.26
+     ],
+     "rot": [
+      0,
+      0,
+      90
+     ],
+     "m": "#d8302a"
+    }
+   ]
+  },
+  "motor": {
+   "kind": "motorbike",
+   "body": "#2f9a48",
+   "trim": "#22242c"
+  },
+  "angkot": {
+   "kind": "minibus",
+   "body": "#2a8ac8",
+   "trim": "#f2ede0"
+  },
+  "sedan": {
+   "kind": "hatchback",
+   "body": "#d8a030"
+  },
+  "truk": {
+   "kind": "pickup",
+   "body": "#8a5a3a"
+  },
+  "lok": {
+   "kind": "diesel_train",
+   "body": "#8a1f26",
+   "trim": "#f0dca0"
+  },
+  "gerbong": {
+   "kind": "tram",
+   "body": "#efe9dc",
+   "trim": "#d8702a",
+   "repeat": 8
+  },
+  "lok2": {
+   "kind": "diesel_train",
+   "body": "#1f4f8a",
+   "trim": "#f2ede0"
+  },
+  "gerbong2": {
+   "kind": "coal_car",
+   "body": "#4a5058",
+   "trim": "#d8a83a",
+   "repeat": 10
+  },
+  "mobil_baru": {
+   "kind": "jeep",
+   "body": "#c8a22a",
+   "trim": "#22242c"
+  },
+  "bus": {
+   "kind": "bus",
+   "body": "#d86a2a",
+   "trim": "#f4ecd4"
+  },
+  "motor2": {
+   "kind": "motorbike",
+   "body": "#c8302a"
+  }
+ },
+ "objects": {
+  "palang": {
+   "kind": "barrier"
+  },
+  "palang_jauh": {
+   "kind": "barrier"
+  },
+  "panel": {
+   "build": [
+    {
+     "s": "cyl",
+     "m": "castiron",
+     "at": [
+      0,
+      0,
+      0.55
+     ],
+     "size": [
+      0.05,
+      1.1
+     ]
+    },
+    {
+     "s": "box",
+     "m": "concrete",
+     "at": [
+      0,
+      0,
+      0.05
+     ],
+     "size": [
+      0.42,
+      0.42,
+      0.1
+     ]
+    },
+    {
+     "s": "box",
+     "m": "#2a5aa0",
+     "at": [
+      0,
+      0,
+      1.42
+     ],
+     "size": [
+      0.98,
+      0.22,
+      0.72
+     ]
+    },
+    {
+     "s": "box",
+     "m": "#e88a20",
+     "at": [
+      0,
+      0,
+      1.8
+     ],
+     "size": [
+      1.04,
+      0.28,
+      0.05
+     ]
+    },
+    {
+     "s": "label",
+     "look": "board",
+     "text": "SINYAL",
+     "at": [
+      0,
+      -0.125,
+      1.68
+     ],
+     "size": [
+      0.62,
+      0.14
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "lamp",
+     "at": [
+      -0.25,
+      -0.13,
+      1.42
+     ],
+     "size": 0.25,
+     "m": "#ff3a24",
+     "group": "satu"
+    },
+    {
+     "s": "kit",
+     "kind": "lamp",
+     "at": [
+      0.25,
+      -0.13,
+      1.42
+     ],
+     "size": 0.25,
+     "m": "#ff3a24",
+     "group": "dua"
+    },
+    {
+     "s": "label",
+     "look": "plate",
+     "text": "1",
+     "at": [
+      -0.25,
+      -0.118,
+      1.17
+     ],
+     "size": [
+      0.15,
+      0.12
+     ]
+    },
+    {
+     "s": "label",
+     "look": "plate",
+     "text": "2",
+     "at": [
+      0.25,
+      -0.118,
+      1.17
+     ],
+     "size": [
+      0.15,
+      0.12
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "lamp",
+     "at": [
+      0.25,
+      0.13,
+      1.42
+     ],
+     "size": 0.25,
+     "m": "#ff3a24",
+     "group": "satu",
+     "rot": [
+      0,
+      0,
+      180
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "lamp",
+     "at": [
+      -0.25,
+      0.13,
+      1.42
+     ],
+     "size": 0.25,
+     "m": "#ff3a24",
+     "group": "dua",
+     "rot": [
+      0,
+      0,
+      180
+     ]
+    },
+    {
+     "s": "label",
+     "look": "plate",
+     "text": "1",
+     "at": [
+      0.25,
+      0.118,
+      1.17
+     ],
+     "size": [
+      0.15,
+      0.12
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ]
+    },
+    {
+     "s": "label",
+     "look": "plate",
+     "text": "2",
+     "at": [
+      -0.25,
+      0.118,
+      1.17
+     ],
+     "size": [
+      0.15,
+      0.12
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ]
+    },
+    {
+     "s": "label",
+     "look": "board",
+     "text": "SINYAL",
+     "at": [
+      0,
+      0.125,
+      1.68
+     ],
+     "size": [
+      0.62,
+      0.14
+     ],
+     "rot": [
+      0,
+      0,
+      180
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "bolts",
+     "at": [
+      0,
+      -0.12,
+      1.42
+     ],
+     "size": 0.02,
+     "pts": [
+      [
+       -0.44,
+       -0.12,
+       1.12
+      ],
+      [
+       0.44,
+       -0.12,
+       1.12
+      ]
+     ]
+    }
+   ]
+  },
+  "meja": {
+   "build": [
+    {
+     "s": "box",
+     "m": "wood",
+     "at": [
+      0,
+      0,
+      0.72
+     ],
+     "size": [
+      0.72,
+      0.5,
+      0.05
+     ]
+    },
+    {
+     "s": "box",
+     "m": "darkwood",
+     "at": [
+      -0.3,
+      0,
+      0.36
+     ],
+     "size": [
+      0.06,
+      0.44,
+      0.7
+     ]
+    },
+    {
+     "s": "box",
+     "m": "darkwood",
+     "at": [
+      0.3,
+      0,
+      0.36
+     ],
+     "size": [
+      0.06,
+      0.44,
+      0.7
+     ]
+    },
+    {
+     "s": "box",
+     "m": "wood",
+     "at": [
+      0,
+      0,
+      0.2
+     ],
+     "size": [
+      0.62,
+      0.4,
+      0.04
+     ]
+    },
+    {
+     "s": "label",
+     "look": "paper",
+     "text": "JADWAL|KERETA",
+     "at": [
+      0.05,
+      -0.256,
+      0.5
+     ],
+     "size": [
+      0.4,
+      0.28
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "cup",
+     "at": [
+      -0.08,
+      -0.05,
+      0.745
+     ],
+     "size": 0.17,
+     "m": "#f4f0e6",
+     "group": "gelas",
+     "move": {
+      "turn": [
+       0,
+       86,
+       0
+      ],
+      "time": 0.22
+     }
+    },
+    {
+     "s": "kit",
+     "kind": "books",
+     "at": [
+      0.22,
+      0.05,
+      0.745
+     ],
+     "size": 0.16
+    }
+   ]
+  },
+  "tandu": {
+   "build": [
+    {
+     "s": "box",
+     "m": "steel",
+     "at": [
+      0,
+      0,
+      0.55
+     ],
+     "size": [
+      2.1,
+      0.72,
+      0.06
+     ]
+    },
+    {
+     "s": "box",
+     "m": "#f4f2ea",
+     "at": [
+      0,
+      0,
+      0.66
+     ],
+     "size": [
+      2.0,
+      0.66,
+      0.14
+     ]
+    },
+    {
+     "s": "box",
+     "m": "#f4f2ea",
+     "at": [
+      -0.78,
+      0,
+      0.79
+     ],
+     "size": [
+      0.4,
+      0.56,
+      0.12
+     ]
+    },
+    {
+     "s": "box",
+     "m": "#d86a2a",
+     "at": [
+      0.35,
+      0,
+      0.74
+     ],
+     "size": [
+      0.12,
+      0.7,
+      0.03
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "steel",
+     "at": [
+      -0.9,
+      0.3,
+      0.28
+     ],
+     "size": [
+      0.03,
+      0.55
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "steel",
+     "at": [
+      0.9,
+      0.3,
+      0.28
+     ],
+     "size": [
+      0.03,
+      0.55
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "steel",
+     "at": [
+      -0.9,
+      -0.3,
+      0.28
+     ],
+     "size": [
+      0.03,
+      0.55
+     ]
+    },
+    {
+     "s": "cyl",
+     "m": "steel",
+     "at": [
+      0.9,
+      -0.3,
+      0.28
+     ],
+     "size": [
+      0.03,
+      0.55
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "tank",
+     "at": [
+      -1.35,
+      0.25,
+      0
+     ],
+     "size": [
+      0.22,
+      0.95
+     ],
+     "m": "#3a9a5a"
+    },
+    {
+     "s": "label",
+     "look": "plate",
+     "text": "OKSIGEN",
+     "at": [
+      -1.35,
+      0.01,
+      0.62
+     ],
+     "size": [
+      0.3,
+      0.12
+     ]
+    },
+    {
+     "s": "kit",
+     "kind": "gauge",
+     "at": [
+      -1.35,
+      0.0,
+      0.36
+     ],
+     "size": 0.16,
+     "name": "O2",
+     "value": 0.16
+    }
+   ]
+  }
+ },
+ "places": {
+  "palang_desa": {
+   "kind": "level_crossing",
+   "time": "morning",
+   "stage": {
+    "palang": {
+     "at": [
+      -3.95,
+      3.05
+     ]
+    },
+    "palang_jauh": {
+     "at": [
+      3.95,
+      14.4
+     ],
+     "turn": 180
+    },
+    "panel": {
+     "at": [
+      -3.05,
+      2.0
+     ],
+     "turn": -12
+    },
+    "meja": {
+     "at": [
+      -4.75,
+      1.15
+     ],
+     "turn": -20
+    },
+    "ambulans": {
+     "at": [
+      2.35,
+      -2.7
+     ],
+     "turn": 180
+    },
+    "darmo": {
+     "at": [
+      -1.95,
+      1.35
+     ]
+    },
+    "sopir": {
+     "at": [
+      -0.45,
+      1.15
+     ],
+     "feel": "angry"
+    },
+    "istri": {
+     "at": [
+      0.25,
+      -0.35
+     ],
+     "feel": "sad"
+    },
+    "ojol": {
+     "at": [
+      -1.75,
+      -1.55
+     ],
+     "feel": "smug"
+    },
+    "motor": {
+     "at": [
+      -2.55,
+      -2.5
+     ],
+     "turn": 168
+    },
+    "angkot": {
+     "at": [
+      -1.75,
+      -8.0
+     ],
+     "turn": 180
+    },
+    "sedan": {
+     "at": [
+      1.75,
+      -9.6
+     ],
+     "turn": 180
+    },
+    "truk": {
+     "at": [
+      -1.75,
+      -13.6
+     ],
+     "turn": 180
+    },
+    "crowd": {
+     "n": 6,
+     "at": [
+      -5.3,
+      -3.6
+     ],
+     "spread": [
+      0.9,
+      1.9
+     ],
+     "do": "look"
+    },
+    "crowd2": {
+     "n": 5,
+     "at": [
+      5.2,
+      -1.6
+     ],
+     "spread": [
+      0.7,
+      2.0
+     ],
+     "do": "look"
+    }
+   }
+  },
+  "rumah_sakit": {
+   "kind": "hospital",
+   "time": "day",
+   "stage": {
+    "tandu": {
+     "at": [
+      0,
+      0.4
+     ]
+    },
+    "pasien": {
+     "on": "tandu",
+     "offset": [
+      -0.2,
+      -0.15,
+      0.3
+     ],
+     "do": "sit"
+    },
+    "istri": {
+     "at": [
+      -1.25,
+      0.9
+     ]
+    },
+    "sopir": {
+     "at": [
+      1.35,
+      0.8
+     ]
+    }
+   }
+  },
+  "jalan_kota": {
+   "kind": "city_street",
+   "time": "golden",
+   "stage": {
+    "bus": {
+     "at": [
+      -1.55,
+      5.2
+     ],
+     "turn": 0
+    },
+    "ibu_pasar": {
+     "at": [
+      -1.3,
+      1.1
+     ]
+    },
+    "motor2": {
+     "at": [
+      1.9,
+      -9
+     ],
+     "turn": 180
+    }
+   }
+  },
+  "rel_jauh": {
+   "kind": "railway",
+   "time": "day",
+   "stage": {
+    "lok": {
+     "at": [
+      0,
+      16
+     ],
+     "turn": 0
+    },
+    "gerbong": {
+     "at": [
+      0,
+      27.5
+     ],
+     "turn": 0
+    }
+   }
+  },
+  "palang_sore": {
+   "kind": "level_crossing",
+   "time": "golden",
+   "stage": {
+    "palang": {
+     "at": [
+      -3.95,
+      3.05
+     ],
+     "open": 1
+    },
+    "palang_jauh": {
+     "at": [
+      3.95,
+      14.4
+     ],
+     "turn": 180,
+     "open": 1
+    },
+    "panel": {
+     "at": [
+      -3.05,
+      2.0
+     ],
+     "turn": -12
+    },
+    "meja": {
+     "at": [
+      -4.75,
+      1.15
+     ],
+     "turn": -20
+    },
+    "ambulans": {
+     "at": [
+      2.3,
+      -3.0
+     ],
+     "turn": 180
+    },
+    "darmo": {
+     "at": [
+      -1.5,
+      1.3
+     ]
+    },
+    "sopir": {
+     "at": [
+      0.15,
+      1.1
+     ]
+    },
+    "mobil_baru": {
+     "at": [
+      -1.75,
+      -5.6
+     ],
+     "turn": 180
+    },
+    "orang_baru": {
+     "at": [
+      -0.6,
+      0.1
+     ]
+    }
+   }
+  }
+ },
+ "lines": [
+  {
+   "who": "sopir",
+   "beat": "act+doubt",
+   "feel": "angry",
+   "text": "Pak! Kok palangnya malah ditutup? Ini ambulans, Pak!",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "two",
+      "on": [
+       "sopir",
+       "darmo"
+      ],
+      "from": 200
+     },
+     "put": {
+      "sopir": {
+       "do": [
+        {
+         "act": "rage",
+         "feel": "angry"
+        },
+        {
+         "act": "in_face",
+         "with": "darmo",
+         "word": 3,
+         "feel": "angry"
+        }
+       ]
+      },
+      "darmo": {
+       "do": {
+        "act": "stop",
+        "feel": "deadpan"
+       }
+      },
+      "palang": {
+       "do": {
+        "act": "shake"
+       }
+      },
+      "ambulans": {
+       "do": "siren"
+      }
+     },
+     "sfx": [
+      {
+       "name": "siren",
+       "word": 0
+      },
+      {
+       "name": "crossing",
+       "word": 3
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 5,
+     "cam": {
+      "type": "medium",
+      "on": "ambulans",
+      "from": 186
+     },
+     "put": {
+      "ambulans": {
+       "do": "siren"
+      },
+      "sopir": {
+       "do": {
+        "act": "point",
+        "feel": "angry"
+       },
+       "toward": "ambulans",
+       "look": "camera"
+      }
+     },
+     "marks": [
+      {
+       "kind": "arrow",
+       "on": "ambulans",
+       "word": 6
+      }
+     ],
+     "sfx": [
+      {
+       "name": "honks",
+       "word": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "darmo",
+   "beat": "act",
+   "feel": "deadpan",
+   "text": "Maaf, Mas. Nggak bisa lewat dulu.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "close",
+      "on": "darmo",
+      "from": 190
+     },
+     "put": {
+      "darmo": {
+       "at": [
+        -1.95,
+        1.35
+       ],
+       "do": [
+        {
+         "act": "stand",
+         "feel": "deadpan"
+        },
+        {
+         "act": "no",
+         "word": 2,
+         "feel": "deadpan"
+        }
+       ],
+       "look": "sopir"
+      }
+     },
+     "sfx": [
+      {
+       "name": "crossing",
+       "word": 1
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 4,
+     "cam": {
+      "type": "insert",
+      "on": "panel",
+      "from": 172
+     },
+     "put": {
+      "darmo": {
+       "do": {
+        "act": "look",
+        "feel": "tense"
+       },
+       "look": "panel"
+      }
+     },
+     "marks": [
+      {
+       "kind": "circle",
+       "on": "panel",
+       "word": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "sopir",
+   "beat": "stake+doubt",
+   "feel": "urgent",
+   "text": "Di belakang ada orang sesak napas! Telat dua menit, habis dia!",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "medium",
+      "on": "sopir",
+      "from": 170
+     },
+     "put": {
+      "sopir": {
+       "do": [
+        {
+         "act": "point",
+         "toward": "ambulans",
+         "feel": "fear"
+        },
+        {
+         "act": "panic",
+         "word": 4,
+         "feel": "fear"
+        }
+       ]
+      },
+      "ambulans": {
+       "do": "siren"
+      }
+     }
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 4,
+     "cam": {
+      "type": "medium",
+      "on": "pasien",
+      "from": 4
+     },
+     "put": {
+      "tandu": {
+       "at": [
+        2.35,
+        -6.1
+       ]
+      },
+      "sedan": {
+       "hidden": true
+      },
+      "truk": {
+       "hidden": true
+      },
+      "angkot": {
+       "hidden": true
+      },
+      "pasien": {
+       "on": "tandu",
+       "offset": [
+        -0.1,
+        -0.1,
+        0.33
+       ],
+       "do": [
+        {
+         "act": "sit",
+         "feel": "pain"
+        },
+        {
+         "act": "sit",
+         "word": 4,
+         "feel": "pain"
+        }
+       ]
+      },
+      "ambulans": {
+       "do": "siren"
+      }
+     },
+     "marks": [
+      {
+       "kind": "arrow",
+       "on": "pasien",
+       "word": 5
+      }
+     ],
+     "sfx": [
+      {
+       "name": "heartbeat",
+       "word": 4
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 6,
+     "cam": {
+      "type": "dutch",
+      "on": [
+       "sopir",
+       "darmo"
+      ],
+      "from": 200
+     },
+     "put": {
+      "sopir": {
+       "at": [
+        -0.95,
+        1.15
+       ],
+       "do": {
+        "act": "in_face",
+        "with": "darmo",
+        "feel": "angry"
+       }
+      },
+      "darmo": {
+       "do": {
+        "act": "gulp",
+        "word": 8,
+        "feel": "fear"
+       }
+      }
+     },
+     "marks": [
+      {
+       "kind": "number",
+       "text": "2 MENIT",
+       "on": "sopir",
+       "word": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "istri",
+   "beat": "doubt",
+   "feel": "fear",
+   "text": "Pak, suami saya udah biru bibirnya! Tolong, Pak!",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "medium",
+      "on": "istri",
+      "from": 188
+     },
+     "put": {
+      "istri": {
+       "at": [
+        0.25,
+        0.35
+       ],
+       "do": {
+        "act": "panic",
+        "feel": "cry"
+       }
+      },
+      "ambulans": {
+       "do": "siren"
+      },
+      "sopir": {
+       "at": [
+        -0.95,
+        0.5
+       ]
+      }
+     }
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 3,
+     "cam": {
+      "type": "close",
+      "on": "pasien",
+      "from": 8
+     },
+     "put": {
+      "tandu": {
+       "at": [
+        2.35,
+        -6.1
+       ]
+      },
+      "sedan": {
+       "hidden": true
+      },
+      "truk": {
+       "hidden": true
+      },
+      "angkot": {
+       "hidden": true
+      },
+      "pasien": {
+       "on": "tandu",
+       "offset": [
+        -0.1,
+        -0.1,
+        0.33
+       ],
+       "do": [
+        {
+         "act": "sit",
+         "feel": "pain"
+        },
+        {
+         "act": "shiver",
+         "word": 3,
+         "feel": "pain"
+        }
+       ]
+      },
+      "ambulans": {
+       "do": "siren"
+      }
+     },
+     "sfx": [
+      {
+       "name": "heartbeat",
+       "word": 3
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 6,
+     "cam": {
+      "type": "two",
+      "on": [
+       "istri",
+       "darmo"
+      ],
+      "from": 196
+     },
+     "put": {
+      "istri": {
+       "at": [
+        -0.95,
+        1.25
+       ],
+       "do": {
+        "act": "tug",
+        "with": "darmo",
+        "word": 6,
+        "feel": "cry"
+       },
+       "feel": "cry"
+      },
+      "darmo": {
+       "do": {
+        "act": "stand",
+        "feel": "sad"
+       }
+      },
+      "sopir": {
+       "at": [
+        0.9,
+        0.5
+       ],
+       "do": "facepalm"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "who": "ojol",
+   "beat": "doubt",
+   "feel": "mocking",
+   "text": "Keretanya aja belum kelihatan! Bapak takut sama siapa, sih?",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "medium",
+      "on": "ojol",
+      "from": 176
+     },
+     "put": {
+      "ojol": {
+       "at": [
+        1.35,
+        1.3
+       ],
+       "do": {
+        "act": "shrug",
+        "feel": "mocking"
+       }
+      },
+      "istri": {
+       "at": [
+        0.1,
+        -0.9
+       ]
+      },
+      "sopir": {
+       "at": [
+        0.35,
+        0.2
+       ]
+      }
+     }
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 2,
+     "cam": {
+      "type": "two",
+      "on": [
+       "ojol",
+       "palang"
+      ],
+      "from": 112
+     },
+     "put": {
+      "ojol": {
+       "at": [
+        1.35,
+        1.3
+       ],
+       "do": {
+        "act": "peek",
+        "feel": "mocking"
+       },
+       "look": "right"
+      },
+      "istri": {
+       "at": [
+        0.1,
+        -0.9
+       ]
+      },
+      "sopir": {
+       "at": [
+        0.35,
+        0.2
+       ]
+      }
+     },
+     "marks": [
+      {
+       "kind": "question",
+       "on": "ojol",
+       "word": 3
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 4,
+     "cam": {
+      "type": "two",
+      "on": [
+       "ojol",
+       "darmo"
+      ],
+      "from": 188
+     },
+     "put": {
+      "ojol": {
+       "at": [
+        -0.95,
+        1.0
+       ],
+       "do": [
+        {
+         "act": "laugh",
+         "feel": "mocking"
+        },
+        {
+         "act": "poke",
+         "with": "darmo",
+         "word": 6,
+         "feel": "mocking"
+        }
+       ]
+      },
+      "istri": {
+       "at": [
+        0.1,
+        -0.9
+       ]
+      },
+      "sopir": {
+       "at": [
+        0.6,
+        0.3
+       ]
+      }
+     },
+     "sfx": [
+      {
+       "name": "laugh",
+       "word": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "beat": "back",
+   "feel": "curious",
+   "text": "Jadi gini. Pak Darmo sudah dua puluh tahun menjaga palang ini, dan belum pernah membukanya demi siapa pun.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "push",
+      "on": "darmo",
+      "from": 10
+     },
+     "put": {
+      "ojol": {
+       "hidden": true
+      },
+      "motor": {
+       "hidden": true
+      },
+      "istri": {
+       "hidden": true
+      },
+      "darmo": {
+       "do": {
+        "act": "salute",
+        "word": 2,
+        "feel": "proud"
+       },
+       "look": "camera"
+      },
+      "sopir": {
+       "at": [
+        1.2,
+        0.6
+       ]
+      }
+     },
+     "marks": [
+      {
+       "kind": "label",
+       "text": "PAK DARMO",
+       "on": "darmo",
+       "word": 2
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 6,
+     "cam": {
+      "type": "low",
+      "on": "darmo",
+      "from": -12
+     },
+     "put": {
+      "ojol": {
+       "hidden": true
+      },
+      "motor": {
+       "hidden": true
+      },
+      "istri": {
+       "hidden": true
+      },
+      "darmo": {
+       "do": {
+        "act": "crossarms",
+        "feel": "proud"
+       }
+      }
+     },
+     "marks": [
+      {
+       "kind": "number",
+       "text": "20 TAHUN",
+       "on": "darmo",
+       "word": 6
+      }
+     ],
+     "sfx": [
+      {
+       "name": "crossing",
+       "word": 8
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 12,
+     "cam": {
+      "type": "two",
+      "on": [
+       "darmo",
+       "istri"
+      ],
+      "from": 188
+     },
+     "put": {
+      "istri": {
+       "at": [
+        -0.85,
+        1.1
+       ],
+       "do": {
+        "act": "clap",
+        "feel": "cry"
+       }
+      },
+      "darmo": {
+       "do": [
+        {
+         "act": "crossarms",
+         "feel": "deadpan"
+        },
+        {
+         "act": "no",
+         "word": 13,
+         "feel": "deadpan"
+        }
+       ],
+       "look": "camera"
+      },
+      "sopir": {
+       "at": [
+        1.0,
+        0.6
+       ]
+      },
+      "ojol": {
+       "at": [
+        -1.75,
+        -1.55
+       ]
+      }
+     },
+     "marks": [
+      {
+       "kind": "ban",
+       "on": "darmo",
+       "word": 13
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "beat": "lose",
+   "feel": "tense",
+   "text": "Satu jalan mulai membunyikan klakson. Ada yang turun, ada yang merekam pakai HP.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "drone",
+      "on": "angkot",
+      "from": 188
+     },
+     "put": {
+      "angkot": {
+       "do": {
+        "act": "shake",
+        "word": 2
+       }
+      },
+      "sedan": {
+       "do": {
+        "act": "shake",
+        "word": 3
+       }
+      },
+      "ambulans": {
+       "do": "siren"
+      }
+     },
+     "fx": [
+      {
+       "name": "hits",
+       "on": "angkot",
+       "word": 2
+      },
+      {
+       "name": "hits",
+       "on": "sedan",
+       "word": 3
+      }
+     ],
+     "sfx": [
+      {
+       "name": "honks",
+       "word": 2
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 5,
+     "cam": {
+      "type": "medium",
+      "on": [
+       "istri",
+       "ojol",
+       "sopir"
+      ],
+      "from": 182
+     },
+     "put": {
+      "crowd": {
+       "do": "rage"
+      },
+      "ojol": {
+       "at": [
+        -1.5,
+        0.3
+       ],
+       "do": {
+        "act": "rage",
+        "word": 6,
+        "feel": "angry"
+       }
+      },
+      "sopir": {
+       "at": [
+        0.75,
+        0.8
+       ],
+       "do": {
+        "act": "stomp",
+        "feel": "angry"
+       }
+      },
+      "istri": {
+       "at": [
+        -0.4,
+        0.3
+       ],
+       "do": "plug_ears",
+       "feel": "cry"
+      }
+     },
+     "sfx": [
+      {
+       "name": "crowd",
+       "word": 6
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 8,
+     "cam": {
+      "type": "medium",
+      "on": "darmo",
+      "from": 188
+     },
+     "put": {
+      "darmo": {
+       "do": {
+        "act": "wipe_brow",
+        "feel": "fear"
+       }
+      }
+     },
+     "frame": "phone"
+    }
+   ]
+  },
+  {
+   "who": "darmo",
+   "beat": "act",
+   "feel": "tense",
+   "text": "Sebentar lagi, Bu. Sebentar.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "close",
+      "on": "darmo",
+      "from": 20
+     },
+     "put": {
+      "ojol": {
+       "hidden": true
+      },
+      "motor": {
+       "hidden": true
+      },
+      "istri": {
+       "hidden": true
+      },
+      "darmo": {
+       "do": [
+        {
+         "act": "check_watch",
+         "feel": "tense"
+        },
+        {
+         "act": "look",
+         "look": "panel",
+         "word": 3,
+         "feel": "fear"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "beat": "test",
+   "feel": "excited",
+   "text": "Lalu kereta itu lewat. Delapan gerbong, kencang sekali, sampai kopi Pak Darmo tumpah.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "two",
+      "on": [
+       "sopir",
+       "darmo"
+      ],
+      "from": 0
+     },
+     "put": {
+      "lok": {
+       "at": [
+        -16,
+        6.2
+       ],
+       "to": [
+        22,
+        6.2
+       ],
+       "turn": 90,
+       "do": "drive"
+      },
+      "gerbong": {
+       "at": [
+        -27.6,
+        6.2
+       ],
+       "to": [
+        10.4,
+        6.2
+       ],
+       "turn": 90,
+       "do": "drive"
+      },
+      "angkot": {
+       "hidden": true
+      },
+      "motor": {
+       "hidden": true
+      },
+      "ojol": {
+       "hidden": true
+      },
+      "istri": {
+       "hidden": true
+      },
+      "sedan": {
+       "hidden": true
+      },
+      "truk": {
+       "hidden": true
+      },
+      "sopir": {
+       "at": [
+        -0.45,
+        1.15
+       ],
+       "do": {
+        "act": "jaw_drop",
+        "word": 1,
+        "feel": "surprised"
+       },
+       "look": "lok"
+      },
+      "darmo": {
+       "do": {
+        "act": "salute",
+        "word": 1,
+        "feel": "proud"
+       }
+      }
+     },
+     "sfx": [
+      {
+       "name": "horn",
+       "word": 0
+      },
+      {
+       "name": "train_pass",
+       "word": 1
+      }
+     ],
+     "fx": [
+      {
+       "name": "leaves",
+       "on": "sopir",
+       "word": 2
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 4,
+     "cam": {
+      "type": "wide",
+      "on": [
+       "sopir",
+       "darmo"
+      ],
+      "from": 180
+     },
+     "put": {
+      "palang_jauh": {
+       "hidden": true
+      },
+      "lok": {
+       "hidden": true
+      },
+      "gerbong": {
+       "at": [
+        9,
+        6.2
+       ],
+       "to": [
+        52,
+        6.2
+       ],
+       "turn": 90,
+       "do": "drive"
+      },
+      "sopir": {
+       "do": {
+        "act": "jaw_drop",
+        "feel": "surprised"
+       }
+      },
+      "darmo": {
+       "do": {
+        "act": "plug_ears",
+        "feel": "calm"
+       }
+      }
+     },
+     "marks": [
+      {
+       "kind": "number",
+       "text": "8 GERBONG",
+       "on": "sopir",
+       "word": 4
+      }
+     ],
+     "sfx": [
+      {
+       "name": "train_pass",
+       "word": 5
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 8,
+     "cam": {
+      "type": "insert",
+      "on": "meja",
+      "from": -38
+     },
+     "put": {
+      "darmo": {
+       "hidden": true
+      },
+      "lok": {
+       "hidden": true
+      },
+      "gerbong": {
+       "hidden": true
+      },
+      "meja": {
+       "do": [
+        {
+         "act": "shake",
+         "word": 8
+        },
+        {
+         "act": "move",
+         "part": "gelas",
+         "word": 11
+        }
+       ]
+      }
+     },
+     "fx": [
+      {
+       "name": "splash",
+       "on": "meja",
+       "word": 12
+      }
+     ],
+     "sfx": [
+      {
+       "name": "clink",
+       "word": 11
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "sopir",
+   "beat": "turn+doubt",
+   "feel": "relieved",
+   "text": "Nah! Udah lewat, kan? Buka, Pak!",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "medium",
+      "on": "sopir",
+      "from": 174
+     },
+     "put": {
+      "sopir": {
+       "at": [
+        -0.45,
+        1.15
+       ],
+       "do": [
+        {
+         "act": "cheer",
+         "feel": "excited"
+        },
+        {
+         "act": "point",
+         "toward": "palang",
+         "word": 4,
+         "feel": "urgent"
+        }
+       ]
+      },
+      "darmo": {
+       "at": [
+        -1.95,
+        1.35
+       ]
+      },
+      "istri": {
+       "at": [
+        0.6,
+        -0.3
+       ],
+       "do": "clap"
+      },
+      "ojol": {
+       "at": [
+        -1.1,
+        -0.9
+       ],
+       "do": "cheer"
+      }
+     },
+     "marks": [
+      {
+       "kind": "arrow",
+       "on": "palang",
+       "word": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "darmo",
+   "beat": "doubt",
+   "feel": "tense",
+   "text": "Belum, Mas.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "two",
+      "on": [
+       "panel",
+       "darmo"
+      ],
+      "from": 170
+     },
+     "put": {
+      "panel": {
+       "do": {
+        "act": "dark",
+        "part": "satu",
+        "word": 0
+       }
+      },
+      "darmo": {
+       "do": {
+        "act": "no",
+        "word": 1,
+        "feel": "tense"
+       },
+       "look": "panel"
+      }
+     },
+     "sfx": [
+      {
+       "name": "click",
+       "word": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "beat": "lose",
+   "feel": "surprised",
+   "text": "Palangnya tetap turun. Dan sekarang semua orang benar-benar ngamuk.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "medium",
+      "on": "sopir",
+      "from": 184
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "sopir": {
+       "do": {
+        "act": "jaw_drop",
+        "word": 0,
+        "feel": "surprised"
+       }
+      },
+      "istri": {
+       "at": [
+        0.6,
+        -0.3
+       ],
+       "do": "cry",
+       "feel": "cry"
+      },
+      "ojol": {
+       "at": [
+        -1.5,
+        0.1
+       ],
+       "do": "jaw_drop"
+      }
+     },
+     "marks": [
+      {
+       "kind": "cross",
+       "on": "palang",
+       "word": 1
+      }
+     ],
+     "sfx": [
+      {
+       "name": "crossing",
+       "word": 0
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 3,
+     "cam": {
+      "type": "medium",
+      "on": [
+       "istri",
+       "sopir",
+       "ojol"
+      ],
+      "from": 182
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "crowd": {
+       "do": "rage"
+      },
+      "crowd2": {
+       "do": "rage"
+      },
+      "ojol": {
+       "at": [
+        -1.5,
+        0.4
+       ],
+       "do": {
+        "act": "rage",
+        "word": 4,
+        "feel": "angry"
+       }
+      },
+      "sopir": {
+       "do": {
+        "act": "headbang",
+        "word": 5,
+        "feel": "angry"
+       }
+      },
+      "istri": {
+       "at": [
+        0.6,
+        0.5
+       ],
+       "do": "cry",
+       "feel": "cry"
+      }
+     },
+     "fx": [
+      {
+       "name": "angries",
+       "on": "sopir",
+       "word": 7
+      }
+     ],
+     "sfx": [
+      {
+       "name": "honks",
+       "word": 4
+      },
+      {
+       "name": "crowd",
+       "word": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ojol",
+   "beat": "doubt",
+   "feel": "angry",
+   "text": "Keretanya udah lewat, Pak! Bapak tidur, ya?",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "two",
+      "on": [
+       "ojol",
+       "darmo"
+      ],
+      "from": 188
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "ojol": {
+       "at": [
+        -0.9,
+        1.1
+       ],
+       "do": [
+        {
+         "act": "wave",
+         "feel": "angry"
+        },
+        {
+         "act": "in_face",
+         "with": "darmo",
+         "word": 2,
+         "feel": "angry"
+        }
+       ]
+      },
+      "sopir": {
+       "at": [
+        1.1,
+        0.6
+       ],
+       "do": "crossarms"
+      },
+      "istri": {
+       "at": [
+        0.3,
+        -0.4
+       ]
+      }
+     }
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 4,
+     "cam": {
+      "type": "close",
+      "on": "ojol",
+      "from": 178
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "ojol": {
+       "at": [
+        -0.9,
+        1.1
+       ],
+       "do": {
+        "act": "roll_eyes",
+        "word": 5,
+        "feel": "mocking"
+       },
+       "look": "camera"
+      },
+      "sopir": {
+       "at": [
+        1.1,
+        0.6
+       ]
+      },
+      "istri": {
+       "at": [
+        0.3,
+        -0.4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "who": "istri",
+   "beat": "stake+doubt",
+   "feel": "sad",
+   "text": "Kalau dia meninggal, Bapak yang tanggung jawab!",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "close",
+      "on": "istri",
+      "from": 184
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "istri": {
+       "at": [
+        -0.1,
+        0.7
+       ],
+       "do": {
+        "act": "cry",
+        "feel": "cry"
+       }
+      },
+      "ojol": {
+       "at": [
+        -1.7,
+        -1.5
+       ]
+      },
+      "sopir": {
+       "at": [
+        1.35,
+        0.2
+       ]
+      }
+     }
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 3,
+     "cam": {
+      "type": "two",
+      "on": [
+       "istri",
+       "darmo"
+      ],
+      "from": 14
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "ojol": {
+       "hidden": true
+      },
+      "motor": {
+       "hidden": true
+      },
+      "angkot": {
+       "hidden": true
+      },
+      "istri": {
+       "at": [
+        -0.6,
+        0.95
+       ],
+       "do": {
+        "act": "point",
+        "toward": "darmo",
+        "word": 3,
+        "feel": "cry"
+       }
+      },
+      "darmo": {
+       "do": {
+        "act": "shrink",
+        "word": 4,
+        "feel": "sad"
+       }
+      },
+      "sopir": {
+       "at": [
+        1.3,
+        0.9
+       ],
+       "do": "crossarms",
+       "feel": "angry"
+      }
+     },
+     "sfx": [
+      {
+       "name": "slide_down",
+       "word": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "beat": "lose",
+   "feel": "tense",
+   "text": "Sopir itu nekat mengangkat palangnya sendiri. Pak Darmo menggantung di ujungnya, biar turun lagi.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "medium",
+      "on": "sopir",
+      "from": 178
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "sopir": {
+       "at": [
+        -0.2,
+        2.45
+       ],
+       "do": {
+        "act": "hold_up",
+        "feel": "angry"
+       }
+      },
+      "palang": {
+       "do": {
+        "act": "open",
+        "value": 0.17,
+        "time": 1.0,
+        "word": 3
+       }
+      },
+      "darmo": {
+       "do": {
+        "act": "panic",
+        "word": 3,
+        "feel": "fear"
+       }
+      },
+      "ojol": {
+       "at": [
+        -1.75,
+        -1.5
+       ]
+      },
+      "istri": {
+       "at": [
+        0.9,
+        -0.2
+       ]
+      }
+     },
+     "sfx": [
+      {
+       "name": "creak",
+       "word": 3
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 6,
+     "cam": {
+      "type": "medium",
+      "on": "darmo",
+      "from": 186
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "sopir": {
+       "at": [
+        -0.9,
+        2.45
+       ],
+       "do": {
+        "act": "hold_up",
+        "feel": "angry"
+       }
+      },
+      "palang": {
+       "do": {
+        "act": "open",
+        "value": 0.3,
+        "time": 0.12,
+        "word": 6
+       }
+      },
+      "darmo": {
+       "on": "palang",
+       "offset": [
+        5.25,
+        -0.3,
+        0.95
+       ],
+       "turn": 180,
+       "do": "hang",
+       "feel": "fear"
+      },
+      "ojol": {
+       "at": [
+        -1.75,
+        -1.5
+       ],
+       "do": "laugh"
+      },
+      "istri": {
+       "at": [
+        0.1,
+        -0.8
+       ]
+      }
+     },
+     "sfx": [
+      {
+       "name": "boing",
+       "word": 8
+      }
+     ],
+     "marks": [
+      {
+       "kind": "arrow",
+       "on": "darmo",
+       "word": 8
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 11,
+     "cam": {
+      "type": "two",
+      "on": [
+       "darmo",
+       "sopir"
+      ],
+      "from": 184
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "sopir": {
+       "at": [
+        -1.3,
+        1.6
+       ],
+       "do": {
+        "act": "facepalm",
+        "feel": "angry"
+       }
+      },
+      "palang": {
+       "do": {
+        "act": "close",
+        "word": 11
+       }
+      },
+      "darmo": {
+       "on": "palang",
+       "offset": [
+        3.9,
+        -0.3,
+        0.62
+       ],
+       "turn": 180,
+       "do": "sit",
+       "feel": "smug"
+      },
+      "ojol": {
+       "at": [
+        -1.5,
+        -1.5
+       ]
+      },
+      "istri": {
+       "at": [
+        0.8,
+        -0.4
+       ]
+      }
+     },
+     "sfx": [
+      {
+       "name": "thud",
+       "word": 11
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "beat": "act",
+   "feel": "urgent",
+   "text": "Si ojol malah menyelinap dari samping, dan mendorong motornya ke atas rel.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "track",
+      "on": "ojol",
+      "from": 150
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "ojol": {
+       "at": [
+        3.0,
+        0.4
+       ],
+       "to": [
+        [
+         4.0,
+         2.6
+        ],
+        [
+         3.3,
+         4.6
+        ]
+       ],
+       "do": {
+        "act": "sneak",
+        "feel": "smug"
+       }
+      },
+      "motor": {
+       "at": [
+        3.5,
+        -0.2
+       ],
+       "to": [
+        [
+         4.5,
+         2.2
+        ],
+        [
+         3.7,
+         4.4
+        ]
+       ],
+       "do": "drive",
+       "turn": 180
+      },
+      "darmo": {
+       "at": [
+        -1.95,
+        1.35
+       ],
+       "do": {
+        "act": "stand",
+        "feel": "tense"
+       }
+      }
+     },
+     "sfx": [
+      {
+       "name": "footsteps",
+       "word": 3
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 6,
+     "cam": {
+      "type": "track",
+      "on": "ojol",
+      "from": 138
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "ojol": {
+       "at": [
+        3.3,
+        4.6
+       ],
+       "to": [
+        2.3,
+        8.7
+       ],
+       "do": {
+        "act": "push",
+        "feel": "smug"
+       }
+      },
+      "motor": {
+       "at": [
+        3.7,
+        4.4
+       ],
+       "to": [
+        2.7,
+        9.1
+       ],
+       "do": "drive",
+       "turn": 180
+      }
+     },
+     "marks": [
+      {
+       "kind": "question",
+       "on": "ojol",
+       "word": 9
+      }
+     ],
+     "sfx": [
+      {
+       "name": "creak",
+       "word": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "darmo",
+   "beat": "test",
+   "feel": "fear",
+   "text": "Mundur! MUNDUR, MAS!",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "crash",
+      "on": "darmo",
+      "from": 182
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "motor": {
+       "at": [
+        2.7,
+        9.1
+       ],
+       "turn": 180
+      },
+      "darmo": {
+       "at": [
+        -1.2,
+        1.6
+       ],
+       "do": [
+        {
+         "act": "panic",
+         "feel": "fear"
+        },
+        {
+         "act": "run",
+         "word": 1,
+         "feel": "fear"
+        }
+       ]
+      },
+      "ojol": {
+       "at": [
+        2.3,
+        8.7
+       ],
+       "do": "push"
+      }
+     },
+     "sfx": [
+      {
+       "name": "whistle",
+       "word": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "beat": "test",
+   "feel": "whisper",
+   "text": "Angin kencang menampar mukanya, dan sesuatu melesat setengah meter dari roda depannya.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "close",
+      "on": "ojol",
+      "from": 186
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "motor": {
+       "at": [
+        2.7,
+        9.1
+       ],
+       "turn": 180
+      },
+      "ojol": {
+       "at": [
+        2.3,
+        8.7
+       ],
+       "do": [
+        {
+         "act": "stand",
+         "feel": "smug"
+        },
+        {
+         "act": "eye_pop",
+         "word": 1,
+         "feel": "fear"
+        }
+       ],
+       "look": "left"
+      }
+     },
+     "fx": [
+      {
+       "name": "leaves",
+       "on": "ojol",
+       "word": 0
+      },
+      {
+       "name": "dust",
+       "on": "ojol",
+       "word": 2
+      }
+     ],
+     "sfx": [
+      {
+       "name": "wind",
+       "word": 0
+      },
+      {
+       "name": "horn",
+       "word": 2
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 4,
+     "cam": {
+      "type": "two",
+      "on": [
+       "ojol",
+       "motor"
+      ],
+      "from": 74,
+      "move": "whip"
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "motor": {
+       "at": [
+        2.7,
+        9.1
+       ],
+       "turn": 180
+      },
+      "lok2": {
+       "at": [
+        20,
+        11.2
+       ],
+       "to": [
+        -34,
+        11.2
+       ],
+       "turn": -90,
+       "do": "drive"
+      },
+      "gerbong2": {
+       "at": [
+        31.6,
+        11.2
+       ],
+       "to": [
+        -22.4,
+        11.2
+       ],
+       "turn": -90,
+       "do": "drive"
+      },
+      "ojol": {
+       "at": [
+        2.3,
+        8.7
+       ],
+       "do": {
+        "act": "stumble",
+        "word": 4,
+        "feel": "fear"
+       },
+       "look": "lok2"
+      },
+      "darmo": {
+       "at": [
+        1.0,
+        7.4
+       ],
+       "do": {
+        "act": "panic",
+        "feel": "fear"
+       }
+      }
+     },
+     "marks": [
+      {
+       "kind": "measure",
+       "text": "50 CM",
+       "on": "motor",
+       "word": 7
+      }
+     ],
+     "sfx": [
+      {
+       "name": "train_pass",
+       "word": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "beat": "proof",
+   "feel": "deadpan",
+   "text": "Satu jalan langsung diam. Klakson pun nggak ada yang berani bunyi.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "two",
+      "on": [
+       "istri",
+       "sopir"
+      ],
+      "from": 184,
+      "move": "melt"
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0,
+        "dua": 0
+       }
+      },
+      "darmo": {
+       "hidden": true
+      },
+      "motor": {
+       "at": [
+        -3.0,
+        -2.9
+       ],
+       "turn": 168
+      },
+      "istri": {
+       "at": [
+        0.75,
+        1.0
+       ],
+       "do": {
+        "act": "jaw_drop",
+        "word": 0,
+        "feel": "surprised"
+       }
+      },
+      "sopir": {
+       "at": [
+        -0.45,
+        1.15
+       ],
+       "do": {
+        "act": "frozen",
+        "word": 1,
+        "feel": "fear"
+       }
+      },
+      "crowd": {
+       "do": "jaw_drop"
+      },
+      "crowd2": {
+       "do": "jaw_drop"
+      },
+      "ojol": {
+       "hidden": true
+      }
+     }
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 4,
+     "cam": {
+      "type": "low",
+      "on": "angkot",
+      "from": 190
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0,
+        "dua": 0
+       }
+      },
+      "darmo": {
+       "hidden": true
+      },
+      "motor": {
+       "hidden": true
+      },
+      "angkot": {
+       "do": {
+        "act": "dark",
+        "word": 5
+       }
+      },
+      "ojol": {
+       "hidden": true
+      },
+      "istri": {
+       "hidden": true
+      },
+      "sopir": {
+       "hidden": true
+      }
+     },
+     "marks": [
+      {
+       "kind": "icon",
+       "text": "🔇",
+       "on": "angkot",
+       "word": 6
+      }
+     ],
+     "sfx": [
+      {
+       "name": "click",
+       "word": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "ojol",
+   "beat": "ask",
+   "feel": "fear",
+   "text": "Itu... tadi datang dari mana, Pak?",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "two",
+      "on": [
+       "ojol",
+       "darmo"
+      ],
+      "from": 186
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0,
+        "dua": 0
+       }
+      },
+      "darmo": {
+       "at": [
+        -1.95,
+        1.35
+       ],
+       "do": {
+        "act": "pat",
+        "with": "ojol",
+        "word": 3,
+        "feel": "relieved"
+       }
+      },
+      "motor": {
+       "at": [
+        -3.0,
+        -2.9
+       ],
+       "turn": 168
+      },
+      "ojol": {
+       "at": [
+        -0.95,
+        1.2
+       ],
+       "do": {
+        "act": "shiver",
+        "feel": "fear"
+       }
+      },
+      "sopir": {
+       "at": [
+        1.0,
+        0.8
+       ],
+       "do": "stand",
+       "feel": "fear"
+      },
+      "istri": {
+       "at": [
+        0.1,
+        -0.3
+       ],
+       "feel": "fear"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "who": "darmo",
+   "beat": "answer",
+   "feel": "calm",
+   "text": "Relnya dua, Mas. Yang kedua ngumpet di belakang yang pertama.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "medium",
+      "on": "darmo",
+      "from": 176
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0,
+        "dua": 0
+       }
+      },
+      "darmo": {
+       "at": [
+        -1.95,
+        1.35
+       ],
+       "do": {
+        "act": "show",
+        "word": 0,
+        "feel": "calm"
+       }
+      },
+      "motor": {
+       "at": [
+        -3.0,
+        -2.9
+       ],
+       "turn": 168
+      },
+      "ojol": {
+       "at": [
+        -0.75,
+        0.3
+       ],
+       "feel": "surprised"
+      },
+      "istri": {
+       "at": [
+        0.4,
+        -0.3
+       ],
+       "feel": "surprised"
+      },
+      "sopir": {
+       "at": [
+        1.1,
+        0.8
+       ],
+       "feel": "surprised"
+      }
+     },
+     "marks": [
+      {
+       "kind": "number",
+       "text": "2 REL",
+       "on": "darmo",
+       "word": 1
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 3,
+     "cam": {
+      "type": "top",
+      "on": [
+       "palang",
+       "palang_jauh"
+      ],
+      "from": 0
+     },
+     "put": {
+      "lok": {
+       "at": [
+        -13,
+        6.2
+       ],
+       "to": [
+        3,
+        6.2
+       ],
+       "turn": 90,
+       "do": "drive"
+      },
+      "gerbong": {
+       "at": [
+        -24.6,
+        6.2
+       ],
+       "to": [
+        -8.6,
+        6.2
+       ],
+       "turn": 90,
+       "do": "drive"
+      },
+      "lok2": {
+       "at": [
+        15,
+        11.2
+       ],
+       "to": [
+        -2,
+        11.2
+       ],
+       "turn": -90,
+       "do": "drive"
+      },
+      "gerbong2": {
+       "at": [
+        26.6,
+        11.2
+       ],
+       "to": [
+        9.6,
+        11.2
+       ],
+       "turn": -90,
+       "do": "drive"
+      },
+      "palang_jauh": {
+       "at": [
+        3.95,
+        14.4
+       ]
+      }
+     },
+     "marks": [
+      {
+       "kind": "number",
+       "text": "2",
+       "on": "lok2",
+       "word": 4
+      },
+      {
+       "kind": "number",
+       "text": "1",
+       "on": "lok",
+       "word": 8
+      }
+     ],
+     "sfx": [
+      {
+       "name": "train",
+       "word": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "beat": "answer",
+   "feel": "curious",
+   "text": "Makanya dia melirik panel itu terus. Lampu kedua belum padam.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "two",
+      "on": [
+       "panel",
+       "darmo"
+      ],
+      "from": 170
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "darmo": {
+       "at": [
+        -1.95,
+        1.35
+       ],
+       "do": {
+        "act": "peek",
+        "word": 2,
+        "feel": "tense"
+       },
+       "look": "panel"
+      },
+      "istri": {
+       "at": [
+        1.0,
+        -0.3
+       ]
+      }
+     }
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 6,
+     "cam": {
+      "type": "insert",
+      "on": "panel",
+      "from": 176
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       }
+      },
+      "darmo": {
+       "do": {
+        "act": "look",
+        "feel": "tense"
+       },
+       "look": "panel"
+      }
+     },
+     "marks": [
+      {
+       "kind": "circle",
+       "on": "panel",
+       "word": 6
+      }
+     ],
+     "sfx": [
+      {
+       "name": "crossing",
+       "word": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "beat": "like",
+   "feel": "curious",
+   "text": "Sama seperti menyeberang di belakang bus yang baru lewat. Motor dari arah sana tidak kelihatan.",
+   "shots": [
+    {
+     "place": "jalan_kota",
+     "cam": {
+      "type": "medium",
+      "on": "ibu_pasar",
+      "from": 8
+     },
+     "put": {
+      "bus": {
+       "at": [
+        -1.55,
+        4.6
+       ],
+       "to": [
+        -1.55,
+        9.4
+       ],
+       "do": "drive",
+       "turn": 180
+      },
+      "ibu_pasar": {
+       "at": [
+        -2.3,
+        -1.5
+       ],
+       "to": [
+        -1.1,
+        -1.3
+       ],
+       "do": {
+        "act": "walk",
+        "feel": "calm"
+       },
+       "hold": "basket"
+      }
+     },
+     "sfx": [
+      {
+       "name": "engine",
+       "word": 3
+      }
+     ]
+    },
+    {
+     "place": "jalan_kota",
+     "from_word": 9,
+     "cam": {
+      "type": "two",
+      "on": [
+       "ibu_pasar",
+       "motor2"
+      ],
+      "from": 24
+     },
+     "put": {
+      "bus": {
+       "at": [
+        -1.55,
+        9.4
+       ],
+       "turn": 180
+      },
+      "ibu_pasar": {
+       "at": [
+        -1.1,
+        -1.3
+       ],
+       "to": [
+        -0.7,
+        -1.25
+       ],
+       "do": {
+        "act": "eye_pop",
+        "word": 11,
+        "feel": "fear"
+       },
+       "hold": "basket",
+       "look": "motor2"
+      },
+      "motor2": {
+       "at": [
+        0.95,
+        12
+       ],
+       "to": [
+        0.95,
+        -1.4
+       ],
+       "do": "drive",
+       "turn": 0
+      }
+     },
+     "sfx": [
+      {
+       "name": "horn",
+       "word": 10
+      }
+     ],
+     "marks": [
+      {
+       "kind": "arrow",
+       "on": "motor2",
+       "word": 9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "sopir",
+   "beat": "ask",
+   "feel": "sad",
+   "text": "Tapi keretanya kan bisa ngerem, Pak?",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "medium",
+      "on": "sopir",
+      "from": 172
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0,
+        "dua": 0
+       }
+      },
+      "darmo": {
+       "at": [
+        -1.95,
+        1.35
+       ]
+      },
+      "motor": {
+       "at": [
+        -3.0,
+        -2.9
+       ],
+       "turn": 168
+      },
+      "sopir": {
+       "at": [
+        -0.45,
+        1.15
+       ],
+       "do": {
+        "act": "scratch",
+        "word": 1,
+        "feel": "curious"
+       }
+      },
+      "ojol": {
+       "at": [
+        -1.6,
+        0.2
+       ]
+      },
+      "istri": {
+       "at": [
+        0.9,
+        0.1
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "who": "darmo",
+   "beat": "answer",
+   "feel": "deadpan",
+   "text": "Bisa, Mas. Berhentinya lima ratus meter lagi. Hampir lima lapangan bola.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "close",
+      "on": "darmo",
+      "from": 188
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0,
+        "dua": 0
+       }
+      },
+      "darmo": {
+       "at": [
+        -1.95,
+        1.35
+       ],
+       "do": {
+        "act": "nod",
+        "word": 0,
+        "feel": "deadpan"
+       },
+       "look": "camera"
+      },
+      "motor": {
+       "at": [
+        -3.0,
+        -2.9
+       ],
+       "turn": 168
+      },
+      "ojol": {
+       "at": [
+        -0.7,
+        -0.9
+       ]
+      }
+     }
+    },
+    {
+     "place": "rel_jauh",
+     "from_word": 2,
+     "cam": {
+      "type": "low",
+      "on": "lok",
+      "from": 24
+     },
+     "put": {
+      "lok": {
+       "at": [
+        0,
+        16
+       ],
+       "to": [
+        0,
+        4
+       ],
+       "turn": 0,
+       "do": "drive"
+      },
+      "gerbong": {
+       "at": [
+        0,
+        27.5
+       ],
+       "to": [
+        0,
+        15.5
+       ],
+       "turn": 0,
+       "do": "drive"
+      }
+     },
+     "marks": [
+      {
+       "kind": "number",
+       "text": "505 METER",
+       "on": "lok",
+       "word": 3
+      }
+     ],
+     "fx": [
+      {
+       "name": "sparks",
+       "on": "lok",
+       "word": 2
+      }
+     ],
+     "sfx": [
+      {
+       "name": "squeak",
+       "word": 2
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 7,
+     "cam": {
+      "type": "two",
+      "on": [
+       "darmo",
+       "sopir"
+      ],
+      "from": 192
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0,
+        "dua": 0
+       }
+      },
+      "darmo": {
+       "at": [
+        -1.95,
+        1.35
+       ],
+       "do": {
+        "act": "measure",
+        "word": 7,
+        "feel": "deadpan"
+       }
+      },
+      "motor": {
+       "at": [
+        -3.0,
+        -2.9
+       ],
+       "turn": 168
+      },
+      "sopir": {
+       "at": [
+        -0.6,
+        1.15
+       ],
+       "do": {
+        "act": "gulp",
+        "word": 9,
+        "feel": "fear"
+       }
+      },
+      "ojol": {
+       "at": [
+        -1.3,
+        -0.9
+       ]
+      }
+     },
+     "marks": [
+      {
+       "kind": "icon",
+       "text": "⚽",
+       "on": "darmo",
+       "word": 9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "beat": "proof",
+   "feel": "excited",
+   "text": "Lampu terakhir padam, palang naik, dan kali ini satu jalan minggir semua.",
+   "shots": [
+    {
+     "place": "palang_desa",
+     "cam": {
+      "type": "insert",
+      "on": "panel",
+      "from": 172
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0
+       },
+       "do": {
+        "act": "dark",
+        "part": "dua",
+        "word": 2
+       }
+      },
+      "darmo": {
+       "at": [
+        -1.95,
+        1.35
+       ],
+       "do": {
+        "act": "thumbs",
+        "word": 2,
+        "feel": "relieved"
+       }
+      }
+     },
+     "sfx": [
+      {
+       "name": "ding",
+       "word": 2
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 3,
+     "cam": {
+      "type": "two",
+      "on": [
+       "sopir",
+       "darmo"
+      ],
+      "from": 184
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0,
+        "dua": 0
+       }
+      },
+      "darmo": {
+       "at": [
+        -1.95,
+        1.35
+       ],
+       "do": {
+        "act": "salute",
+        "word": 4,
+        "feel": "proud"
+       }
+      },
+      "motor": {
+       "at": [
+        -3.0,
+        -2.9
+       ],
+       "turn": 168
+      },
+      "palang": {
+       "do": {
+        "act": "open",
+        "word": 3
+       }
+      },
+      "palang_jauh": {
+       "do": {
+        "act": "open",
+        "word": 3
+       }
+      },
+      "sopir": {
+       "at": [
+        -0.45,
+        1.15
+       ],
+       "do": {
+        "act": "cheer",
+        "word": 4,
+        "feel": "excited"
+       }
+      },
+      "ojol": {
+       "at": [
+        -3.2,
+        -0.6
+       ]
+      }
+     },
+     "marks": [
+      {
+       "kind": "icon",
+       "text": "✅",
+       "on": "darmo",
+       "word": 4
+      }
+     ]
+    },
+    {
+     "place": "palang_desa",
+     "from_word": 7,
+     "cam": {
+      "type": "low",
+      "on": "ambulans",
+      "from": 176
+     },
+     "put": {
+      "panel": {
+       "lits": {
+        "satu": 0,
+        "dua": 0
+       }
+      },
+      "darmo": {
+       "at": [
+        -2.9,
+        0.9
+       ],
+       "do": {
+        "act": "salute",
+        "feel": "proud"
+       }
+      },
+      "motor": {
+       "at": [
+        -3.0,
+        -2.9
+       ],
+       "turn": 168
+      },
+      "palang": {
+       "open": 1
+      },
+      "palang_jauh": {
+       "open": 1
+      },
+      "ambulans": {
+       "at": [
+        1.7,
+        -7.0
+       ],
+       "to": [
+        1.5,
+        2.0
+       ],
+       "do": "drive",
+       "turn": 180,
+       "siren": 1
+      },
+      "crowd": {
+       "do": "cheer"
+      },
+      "crowd2": {
+       "do": "cheer"
+      },
+      "ojol": {
+       "at": [
+        -3.4,
+        -0.6
+       ],
+       "do": "cheer"
+      },
+      "sopir": {
+       "hidden": true
+      },
+      "istri": {
+       "hidden": true
+      },
+      "sedan": {
+       "hidden": true
+      },
+      "angkot": {
+       "hidden": true
+      }
+     },
+     "sfx": [
+      {
+       "name": "siren",
+       "word": 7
+      },
+      {
+       "name": "applause",
+       "word": 9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "beat": "proof",
+   "feel": "relieved",
+   "text": "Ambulans itu telat empat menit. Tapi sampai.",
+   "shots": [
+    {
+     "place": "jalan_kota",
+     "cam": {
+      "type": "low",
+      "on": "ambulans",
+      "from": 18
+     },
+     "put": {
+      "ambulans": {
+       "at": [
+        1.6,
+        13
+       ],
+       "to": [
+        1.6,
+        2.5
+       ],
+       "do": "drive",
+       "turn": 0,
+       "siren": 1
+      },
+      "bus": {
+       "at": [
+        -1.55,
+        9
+       ],
+       "turn": 180
+      },
+      "ibu_pasar": {
+       "at": [
+        -4.6,
+        -0.5
+       ],
+       "do": "wave"
+      }
+     },
+     "marks": [
+      {
+       "kind": "number",
+       "text": "+4 MENIT",
+       "on": "ambulans",
+       "word": 2
+      }
+     ],
+     "sfx": [
+      {
+       "name": "siren",
+       "word": 0,
+       "gain": 0.45
+      }
+     ]
+    },
+    {
+     "place": "rumah_sakit",
+     "from_word": 5,
+     "cam": {
+      "type": "two",
+      "on": [
+       "pasien",
+       "istri"
+      ],
+      "from": 0
+     },
+     "put": {
+      "pasien": {
+       "do": [
+        {
+         "act": "sit",
+         "feel": "relieved"
+        },
+        {
+         "act": "sit",
+         "word": 6,
+         "feel": "smug"
+        }
+       ],
+       "look": "camera"
+      },
+      "istri": {
+       "do": {
+        "act": "cheer",
+        "word": 5,
+        "feel": "relieved"
+       }
+      }
+     },
+     "sfx": [
+      {
+       "name": "ding",
+       "word": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "Narrator",
+   "beat": "act",
+   "feel": "curious",
+   "text": "Sebulan kemudian, palang itu turun lagi, dan mobil di belakangnya ngamuk.",
+   "shots": [
+    {
+     "place": "palang_sore",
+     "cam": {
+      "type": "two",
+      "on": [
+       "sopir",
+       "darmo"
+      ],
+      "from": 184
+     },
+     "put": {
+      "sopir": {
+       "do": {
+        "act": "sip",
+        "feel": "calm"
+       },
+       "hold": "mug"
+      },
+      "darmo": {
+       "do": {
+        "act": "sip",
+        "feel": "relieved"
+       },
+       "hold": "mug"
+      },
+      "palang": {
+       "do": {
+        "act": "close",
+        "word": 3
+       }
+      }
+     },
+     "sfx": [
+      {
+       "name": "crossing",
+       "word": 3
+      }
+     ]
+    },
+    {
+     "place": "palang_sore",
+     "from_word": 6,
+     "cam": {
+      "type": "medium",
+      "on": "orang_baru",
+      "from": 186
+     },
+     "put": {
+      "palang": {
+       "open": 0
+      },
+      "orang_baru": {
+       "at": [
+        -0.6,
+        0.1
+       ],
+       "do": [
+        {
+         "act": "stomp",
+         "feel": "angry"
+        },
+        {
+         "act": "rage",
+         "word": 8,
+         "feel": "angry"
+        }
+       ]
+      },
+      "mobil_baru": {
+       "do": {
+        "act": "shake",
+        "word": 7
+       }
+      },
+      "sopir": {
+       "at": [
+        1.5,
+        1.1
+       ]
+      },
+      "darmo": {
+       "at": [
+        -3.0,
+        1.2
+       ]
+      }
+     },
+     "sfx": [
+      {
+       "name": "honks",
+       "word": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "who": "sopir",
+   "beat": "end",
+   "feel": "mocking",
+   "text": "Sabar, Mas! Belum tentu cuma satu!",
+   "shots": [
+    {
+     "place": "palang_sore",
+     "cam": {
+      "type": "medium",
+      "on": "sopir",
+      "from": 178
+     },
+     "put": {
+      "palang": {
+       "open": 0
+      },
+      "sopir": {
+       "at": [
+        0.15,
+        1.1
+       ],
+       "do": {
+        "act": "stop",
+        "word": 0,
+        "feel": "smug"
+       },
+       "hold": {
+        "L": "mug"
+       },
+       "look": "camera"
+      },
+      "darmo": {
+       "at": [
+        -1.5,
+        1.3
+       ]
+      },
+      "orang_baru": {
+       "at": [
+        -0.6,
+        0.1
+       ],
+       "do": "rage"
+      }
+     }
+    },
+    {
+     "place": "palang_sore",
+     "from_word": 2,
+     "cam": {
+      "type": "two",
+      "on": [
+       "sopir",
+       "darmo"
+      ],
+      "from": 196
+     },
+     "put": {
+      "palang": {
+       "open": 0
+      },
+      "sopir": {
+       "do": {
+        "act": "hips",
+        "feel": "smug"
+       }
+      },
+      "darmo": {
+       "at": [
+        -1.5,
+        1.3
+       ],
+       "do": {
+        "act": "smile",
+        "word": 3,
+        "feel": "proud"
+       },
+       "look": "camera"
+      },
+      "orang_baru": {
+       "at": [
+        -0.6,
+        0.1
+       ],
+       "do": "jaw_drop"
+      }
+     },
+     "marks": [
+      {
+       "kind": "number",
+       "text": "2?",
+       "on": "darmo",
+       "word": 4
+      }
+     ],
+     "sfx": [
+      {
+       "name": "crossing",
+       "word": 3
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "titles": [
+   "Sirene Ambulans Meraung, Penjaga Ini Malah Nutup Palang. Satu Jalan Ngamuk",
+   "Ambulans Dicegat Palang, Penjaganya Malah Geleng-Geleng",
+   "Satu Jalan Memaki Penjaga Palang Ini, Padahal Ada Ambulans"
+  ],
+  "fight": [
+   "ambulans",
+   "palang"
+  ],
+  "description": "Ada ambulans, ada orang sesak napas, dan Pak Darmo tetap tidak mau membuka palang. Satu jalan memaki dia, sampai angin itu lewat di depan hidung seorang pengemudi ojek. Kalau kereta pertama sudah lewat, tunggu palangnya naik: di jalur ganda bisa ada satu lagi dari arah sebaliknya. Tokoh dan dialognya rekaan; aturan dan jarak pengeremannya nyata.",
+  "tags": [
+   "palang kereta",
+   "penjaga palang",
+   "ambulans",
+   "perlintasan kereta",
+   "kereta api indonesia",
+   "jalur ganda",
+   "cerita animasi"
+  ],
+  "hashtags": [
+   "#KeretaApi",
+   "#CeritaAnimasi",
+   "#Shorts"
+  ],
+  "pinned_comment": "Jujur: kalau kamu sopir ambulansnya, kamu bakal nunggu atau nekat?",
+  "thumbnail": {
+   "line": 0,
+   "text": "BUKA, PAK!",
+   "highlight": "BUKA",
+   "shot": {
+    "place": "palang_desa",
+    "cam": {
+     "type": "two",
+     "on": [
+      "sopir",
+      "darmo"
+     ],
+     "from": 200
+    },
+    "put": {
+     "sopir": {
+      "do": {
+       "act": "rage",
+       "feel": "angry"
+      },
+      "look": "darmo"
+     },
+     "darmo": {
+      "do": {
+       "act": "stop",
+       "feel": "deadpan"
+      }
+     },
+     "ambulans": {
+      "do": "siren"
+     }
+    }
+   }
+  }
+ }
+}
