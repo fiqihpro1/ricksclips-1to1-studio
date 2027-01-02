@@ -308,7 +308,7 @@ def packaging(s, e, w, title, short, see, slug=""):
         m = [f for f in F if not has(title, f)]
         if m: e(f"youtube.titles[0] must contain both sides of the fight; missing: {', '.join(m)}")
     if EXPLAINS.search(title): e("youtube.titles[0] explains something. Say who does what, and who is against it")
-    first = s["lines"][0].get("shots", [{}])[0]; th = y.get("thumbnail", {}); q = th.get("shot")
+    first = (s["lines"][0].get("shots") or [{}])[0]; th = y.get("thumbnail", {}); q = th.get("shot")
     if q:
         A, B = s["places"].get(first.get("place"), {}).get("kind"), s["places"].get(q.get("place"), {}).get("kind"); on = S.lst(q.get("cam", {}).get("on")); lost = [k for k in on if k not in S.visible(s, first)]
         if A != B: e(f"thumbnail and first picture must be the same scene, or the click is wasted: the thumbnail is in '{B}', the film starts in '{A}'. Start the film there, or leave thumbnail.shot out (then the first picture is the thumbnail)")
@@ -322,20 +322,28 @@ def packaging(s, e, w, title, short, see, slug=""):
 
 def form(s):
     """How a film is built, so that the next one is not made from the same mould."""
-    L = s["lines"]; q = L[0].get("shots", [{}])[0]; B = [str(l.get("beat") or "-") for l in L]; return [L[0]["who"] == "Narrator", "".join(b[0] for i, b in enumerate(B) if not i or b != B[i - 1])[:14], q.get("cam", {}).get("type"), s.get("music") or "auto", L[-1]["who"] == "Narrator", s["places"].get(q.get("place"), {}).get("kind")]
+    L = s["lines"]; q = (L[0].get("shots") or [{}])[0]; B = [str(l.get("beat") or "-") for l in L]; return [L[0]["who"] == "Narrator", "".join(b[0] for i, b in enumerate(B) if not i or b != B[i - 1])[:14], q.get("cam", {}).get("type"), s.get("music") or "auto", L[-1]["who"] == "Narrator", s["places"].get(q.get("place"), {}).get("kind")]
 
 
 # ---------------------------------------------------------------- lessons from the own channel
 COLS = dict(title=r"judul video|video title", stayed=r"tetap menonton|stayed to watch|viewed \(vs", apv=r"persentase rata-rata|rata-rata persentase|average percentage", views=r"^penayangan$|^views$", ctr=r"rasio klik|click-through", id=r"^konten$|^content$")
 
 
+def number(x, whole=False):
+    """A number as YouTube Studio writes it, in either language: 1.234 or 1,234 views are 1234, while 83.12 and 83,12 percent are 83.12."""
+    x = re.sub(r"[^\d.,]", "", x or ""); k = max(x.rfind("."), x.rfind(","))
+    if not re.search(r"\d", x): return None
+    if whole and re.fullmatch(r"\d{1,3}([.,]\d{3})+", x) or k >= 0 and x.count(x[k]) > 1 or k < 0: return float(re.sub(r"[.,]", "", x))
+    return float((re.sub(r"[.,]", "", x[:k]) or "0") + "." + (x[k + 1:] or "0"))
+
+
 def studio_csv(p):
     """Reads the table that YouTube Studio exports (Analytics, advanced mode, download as .csv); Indonesian or English."""
     import csv
     with open(p, encoding="utf-8-sig", newline="") as f: R = list(csv.reader(f))
-    h = R[0]; C = {k: next((i for i, x in enumerate(h) if re.search(rx, x.strip(), re.I)), None) for k, rx in COLS.items()}; num = lambda x: float(re.sub(r"[^\d.]", "", x.replace(",", "." if x.count(",") == 1 and "." not in x and len(x.split(",")[1]) < 3 else "")) or 0) if x else None
+    h = R[0]; C = {k: next((i for i, x in enumerate(h) if re.search(rx, x.strip(), re.I)), None) for k, rx in COLS.items()}
     if C["title"] is None: raise ValueError("no column with the video titles. Export the table of the tab 'Konten' (Content)")
-    return [{k: (r[i] if k in ("title", "id") else num(r[i])) for k, i in C.items() if i is not None and i < len(r)} for r in R[1:] if len(r) > C["title"] and r[C["title"]].strip()]
+    return [{k: (r[i] if k in ("title", "id") else number(r[i], k == "views")) for k, i in C.items() if i is not None and i < len(r)} for r in R[1:] if len(r) > C["title"] and r[C["title"]].strip()]
 
 
 def learn(channel=None, csv_path=None, mark=None):

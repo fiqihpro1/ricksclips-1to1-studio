@@ -59,7 +59,7 @@ def plan():
         for n, d in ROUTERS.items():
             if (G / "skills" / n).exists(): o[G / "skills" / n / "SKILL.md"] = skill(n, d, studio())
         for p in sorted((PLUG / "automations").glob("*.md")):
-            f = G / "sidecars" / p.stem / "sidecar.json"; old = json.loads(text(f)) if f.exists() else {}; z = re.match(r"CRON_TZ=(\S+)", (old.get("args") or [""])[0]); o[f] = json.dumps(automation(p, z[1] if z else "Asia/Jakarta"), indent=2, ensure_ascii=False) + "\n"
+            f = G / "sidecars" / p.stem / "sidecar.json"; old = json.loads(text(f)) if f.exists() else {}; z = re.match(r"CRON_TZ=(\S+)", (old.get("args") or [""])[0]); o[f] = json.dumps({**old, **automation(p, z[1] if z else "Asia/Jakarta")}, indent=2, ensure_ascii=False) + "\n"
     if C.exists(): o[C / "skills/ricksclips3000-3d-shorts/SKILL.md"] = skill("ricksclips3000-3d-shorts", STUDIO, studio()); o[C / "skills/penonton-bertahan/SKILL.md"] = skill("penonton-bertahan", GENERAL, general())
     return o
 

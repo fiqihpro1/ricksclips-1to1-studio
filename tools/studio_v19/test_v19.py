@@ -180,15 +180,26 @@ class Stay(unittest.TestCase):
         import tempfile, viral as V
         for t, want in (("Konten,Judul video,Tetap menonton (%),Persentase rata-rata ditonton (%),Penayangan\nTotal,,,,9\nabcdefghijk,Kenapa Tank Kalah,\"61,5\",\"83,2\",2227\n", (61.5, 83.2)), ("Content,Video title,Stayed to watch (%),Average percentage viewed (%),Views\nabcdefghijk,Why Tanks Lose,61.5,83.2,2227\n", (61.5, 83.2))):
             with tempfile.TemporaryDirectory() as d: f = Path(d) / "t.csv"; f.write_text(t, encoding="utf-8-sig"); r = V.studio_csv(f); s.assertEqual([(x["stayed"], x["apv"], x["views"]) for x in r], [(*want, 2227)])
+    def test_numbers_of_both_languages_are_read(s):
+        """1.234 views once became 1.234, and 1.234.567 stopped the program."""
+        import viral as V; s.assertEqual([V.number(x, True) for x in ("2227", "1.234", "1,234", "1.234.567", "1,234,567", "")], [2227, 1234, 1234, 1234567, 1234567, None]); s.assertEqual([V.number(x) for x in ("83.12", "83,12", "83,1 %", "1.234,5", "1,234.5", "100", "0,875", "-")], [83.12, 83.12, 83.1, 1234.5, 1234.5, 100, .875, None])
+    def test_ideas_work_without_a_connection(s):
+        """Picks that were saved with their points can be judged again, and --offline asks nobody."""
+        import argparse, tempfile, viral as V; sys.path.append(str(ROOT)); import studio as O; no = lambda *a, **k: s.fail("the internet was asked")
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(V, "BOARD", Path(d) / "b.json"), mock.patch.object(V, "page", no), mock.patch.object(O, "topics", no), mock.patch.object(V, "titles_known", lambda skip=None: []), mock.patch.object(O, "ROOT", Path(d)), mock.patch("builtins.print"):
+            f = Path(d) / "i.json"; f.write_text(json.dumps([{**IDEA, "points": 3}]), encoding="utf-8"); O.ideas(argparse.Namespace(file=str(f), lang="id", format="short", offline=True)); r = json.loads((Path(d) / "plans/idea_picks.json").read_text(encoding="utf-8")); s.assertEqual(r[0]["title"], IDEA["title"]); s.assertGreater(r[0]["points"], 3)
+    def test_a_line_without_shots_is_reported(s): import viral as V; x = copy.deepcopy(EX); x["lines"][0]["shots"] = []; s.assertEqual(len(V.form(x)), 6); s.rule(lambda y: y["lines"][0].update(shots=[]), "lines[0] has no shots")
     def test_advice_follows_the_numbers(s):
         import viral as V; v = dict(format="short", title="Lampu", views=9); a = lambda **k: V.advise([{**v, **k}])[0]["change"]
         with mock.patch.object(V, "load", lambda p, d: d): s.assertIn("detik 5 sampai 15", a(s15=52)); s.assertIn("kalah dua kali", a(s15=88, apv=60)); s.assertIn("gambar pertama", a(s15=88, apv=80, stayed=50)); s.assertIn("--csv", a())
     def test_the_upload_sheet_says_everything(s):
         sys.path.append(str(ROOT)); import studio as O; a = O.upload_sheet(EX, "x"); b = O.upload_sheet({**EX, "format": "long", "lang": "en"}, "x"); [s.assertIn(t, a) for t in ("detik 15", "geser ke detik 0", "Tidak publik", "sintetis", "Indonesia")]; [s.assertIn(t, b) for t in ("Uji & bandingkan", "detik 30", "Layar akhir", "Inggris")]
     def test_the_automations_fit_antigravity(s):
-        sys.path.append(str(ROOT / "tools")); import install_ai as I
+        import tempfile; sys.path.append(str(ROOT / "tools")); import install_ai as I; T = tempfile.TemporaryDirectory(); s.addCleanup(T.cleanup); d = T.name
         for p in (ROOT / "autopilot-plugin/automations").glob("*.md"):
-            a = I.automation(p); L = a["args"]; s.assertRegex(L[0], r"^CRON_TZ=Asia/Jakarta [\d*/,-]+( [\d*/,-]+){4}$"); s.assertEqual(L[1:3], ["agentapi", "new-conversation"]); s.assertEqual(L[-2], "--"); s.assertNotIn("{REPO}", L[-1]); s.assertIn(str(ROOT), L[-1]); s.assertEqual(a["restart_policy"], "always"); s.assertNotIn("Users", p.read_text(encoding="utf-8"))
+            a = I.automation(p); L = a["args"]; s.assertNotIn("note", a)
+            with mock.patch.object(I, "G", Path(d)), mock.patch.object(I, "C", Path(d) / "none"): f = Path(d) / "sidecars" / p.stem / "sidecar.json"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(dict(args=["CRON_TZ=Asia/Makassar 1 1 * * *"], note="mine")), encoding="utf-8"); j = json.loads(I.plan()[f]); s.assertEqual(j["note"], "mine"); s.assertTrue(j["args"][0].startswith("CRON_TZ=Asia/Makassar "))      # settings of the owner stay
+            L = a["args"]; s.assertRegex(L[0], r"^CRON_TZ=Asia/Jakarta [\d*/,-]+( [\d*/,-]+){4}$"); s.assertEqual(L[1:3], ["agentapi", "new-conversation"]); s.assertEqual(L[-2], "--"); s.assertNotIn("{REPO}", L[-1]); s.assertIn(str(ROOT), L[-1]); s.assertEqual(a["restart_policy"], "always"); s.assertNotIn("Users", p.read_text(encoding="utf-8"))
             for c in re.findall(r"python studio\.py (\w+)", L[-1]): s.assertIn(f"  python studio.py {c}", (ROOT / "studio.py").read_text(encoding="utf-8"), c)
 
 
@@ -199,7 +210,7 @@ class Join(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(J, "ROOT", Path(d)):
             for i, k in enumerate(n):
                 e = Path(d) / "episodes" / k; (e / "audio").mkdir(parents=True); (e / "story.json").write_text(json.dumps({**EX, "title": f"Cerita {i}"}), encoding="utf-8"); (e / "audio/words.json").write_text(json.dumps([dict(w=w, a=j * .34, b=j * .34 + .3) for j, w in enumerate(W)]), encoding="utf-8"); sf.write(e / "audio/voice.wav", np.zeros(int(len(W) * .34 * 24000), np.float32), 24000)
-            x, sec = J.write("kumpulan", n); w = json.loads((Path(d) / "episodes/kumpulan/audio/words.json").read_text(encoding="utf-8")); s.assertRaises(ValueError, J.write, "dua", n[:2]); s.assertRaises(ValueError, J.write, "sama", [n[0]] * 3)
+            x, sec = J.write("kumpulan", n); w = json.loads((Path(d) / "episodes/kumpulan/audio/words.json").read_text(encoding="utf-8")); s.assertRaises(ValueError, J.write, "dua", n[:2]); s.assertRaises(ValueError, J.write, "sama", [n[0]] * 3); s.assertRaisesRegex(ValueError, "name of its own", J.write, n[0], n); s.assertRaisesRegex(ValueError, "only 2.5 minutes", J.write, "pendek", n[:3]); sf.write(Path(d) / "episodes" / n[4] / "audio/voice.wav", np.zeros(48000, np.float32), 48000); s.assertRaisesRegex(ValueError, "samples per second", J.write, "campur", n)
         s.assertEqual(S.check(x, "kumpulan")[0], []); s.assertEqual((x["format"], len(x["lines"]), len(x["cast"]), len(w)), ("long", 5 * len(EX["lines"]), 5 * len(EX["cast"]), 5 * len(W))); s.assertTrue(all(p["b"] <= q["a"] + 1e-6 for p, q in zip(w, w[1:]))); s.assertAlmostEqual(sec, 5 * (len(W) * .34 + J.GAP), delta=.1); s.assertEqual([c["line"] for c in x["youtube"]["chapters"]], [i * len(EX["lines"]) for i in range(5)])
         t = json.dumps(x["lines"] + [x["places"]]); [s.assertNotRegex(t, rf'"{k}"') for k in EX["cast"]]
 

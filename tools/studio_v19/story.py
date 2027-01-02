@@ -200,7 +200,7 @@ def scenes(s, things, e, w, fmt, pick):
             fr = q.get("frame"); fr = fr.get("kind") if isinstance(fr, dict) else fr; fr in (None, *V["frame"]) or e(f"{a}.frame: {pick(V['frame'])}, or leave it out")
         for a_, b_ in unseen(t, saw, s["lang"]): w(f"{at}: the voice says '{a_}' but nothing like it is in the picture. Show it ({pick(b_[:5])}), or let a mark or a label name it")
         if not timed and n > 5: w(f"{at}: nothing happens on a particular word. Give an action, a mark or a second shot a word number, so the picture follows the voice")
-    [w(f"'{k}' is defined but never shown") for k in sorted(things - seen)]; est = nw / 3.05; lo, hi = LIMIT[fmt]
+    [w(f"'{k}' is defined but never shown") for k in sorted(things - seen)]; est = nw / 3.05; lo, hi = LIMIT[fmt]; lo = 0 if s.get("joined") else lo      # the real length of a collection is known from its voices (join.py)
     if not lo <= est <= hi: e(f"about {est:.0f} s of speech ({nw} words). A {fmt} needs {lo} to {hi} s")
     if shots and not (.95 if fmt == "short" or s.get("joined") else 1.3) <= est / shots <= (3.4 if fmt == "short" else 5.5): e(f"{shots} shots in about {est:.0f} s. Aim for a new picture every 1.3 to 2.5 s (add shots with from_word)")
     if shots > 6 and hops / (shots - 1) > .62: e(f"the place changes at {hops} of {shots - 1} shot changes. Keep two or three shots in one place, so the camera can fly from one person to the next")

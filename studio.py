@@ -94,10 +94,10 @@ def ideas(a):
     import viral as V; f = Path(a.file) if Path(a.file).is_absolute() else ROOT / a.file; f.exists() or die(f"{a.file} not found")
     try: L = json.loads(f.read_text(encoding="utf-8"))
     except json.JSONDecodeError as e: die(f"{a.file} is not valid JSON: {e}")
-    V.load(V.BOARD, {}).get(f"{a.format}_{a.lang}") or topics(argparse.Namespace(lang=a.lang, format=a.format, channel=None)); known = V.titles_known(f); R = sorted(((*V.judge(x, a.lang, a.format, known, not a.offline), x) for x in (L if isinstance(L, list) else L.get("ideas", []))), key=lambda r: (bool(r[1]), -r[0])); ok = [r for r in R if not r[1]]
+    a.offline or V.load(V.BOARD, {}).get(f"{a.format}_{a.lang}") or topics(argparse.Namespace(lang=a.lang, format=a.format, channel=None)); known = V.titles_known(f); R = sorted(((*V.judge(x, a.lang, a.format, known, not a.offline), x) for x in (L if isinstance(L, list) else L.get("ideas", []))), key=lambda r: (bool(r[1]), -r[0])); ok = [r for r in R if not r[1]]
     for p, no, notes, x in R:
         print(f"\n{'REFUSED' if no else f'{p:3d} points'}  {x.get('title', '(no title)')}"); [print("   FIX :", n) for n in no]; [print("   note:", n) for n in notes]
-    print(f"\n{len(ok)} of {len(R)} ideas pass." + (f" Take: {ok[0][3]['title']}" + (f" ({ok[0][0]} points). 70 and more is strong; below 50 look for a better one." if ok else "") if ok else " Write better ones; do not argue with the gate.")); ok and V.save(ROOT / "plans/idea_picks.json", [dict(points=p, **x) for p, _, _, x in ok[:5]]); ok or sys.exit(1)
+    print(f"\n{len(ok)} of {len(R)} ideas pass." + (f" Take: {ok[0][3]['title']}" + (f" ({ok[0][0]} points). 70 and more is strong; below 50 look for a better one." if ok else "") if ok else " Write better ones; do not argue with the gate.")); ok and V.save(ROOT / "plans/idea_picks.json", [{**x, "points": p} for p, _, _, x in ok[:5]]); ok or sys.exit(1)
 
 
 def read(a):
